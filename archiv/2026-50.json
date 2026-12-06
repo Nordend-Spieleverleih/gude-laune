@@ -1,0 +1,163 @@
+{
+ "nr": 50,
+ "jahr": 2026,
+ "von": "2026-12-07",
+ "bis": "2026-12-13",
+ "anzeige": "schnitzeljagd",
+ "wochenende": {
+  "samstag": {
+   "stadtteil": "Altstadt",
+   "titel": "Papier schöpfen",
+   "gratis": false,
+   "drinnen": true,
+   "text": "Offene Werkstatt im Jungen Museum: eigenes Papier schöpfen, 14–17 Uhr, ab 8, ohne Anmeldung, Kinder frei.",
+   "link": "https://junges-museum-frankfurt.de/kalender",
+   "bild": "img/bib/historisches-museum.jpg",
+   "bildquelle": "Foto: Fred Romero, CC BY 2.0, Wikimedia Commons",
+   "motiv": "basteln",
+   "weitere": [
+    {
+     "titel": "Vorlesegeschichten",
+     "stadtteil": "Bornheim",
+     "text": "Lesefreund*innen lesen in der KiBi vor, 12.30 Uhr, ab 4, gratis, ohne Anmeldung.",
+     "link": "https://kuckuck-magazin.de/events/vorlesegeschichten/?occ_dtstart=2026-12-12t12:30",
+     "gratis": true,
+     "drinnen": true,
+     "motiv": "buch"
+    },
+    {
+     "titel": "Weihnachten um 1800",
+     "stadtteil": "Altstadt",
+     "text": "Familienführung im Goethe-Haus zu alten Weihnachtsbräuchen, 11 Uhr, ab 5, mit Anmeldung.",
+     "link": "https://www.rheinmain4family.de/events/show/event/weihnachtszeit-um-1800.html",
+     "gratis": false,
+     "drinnen": true,
+     "motiv": "museum"
+    }
+   ]
+  },
+  "sonntag": {
+   "stadtteil": "Westend",
+   "titel": "Familienführung Senckenberg",
+   "gratis": false,
+   "drinnen": true,
+   "text": "Dinos, Wale und Meteoriten: Highlight-Führung für Familien, 11 Uhr, 50 Min., im Eintritt, ohne Anmeldung.",
+   "link": "https://museumfrankfurt.senckenberg.de/de/kalender/",
+   "bild": "img/bib/senckenberg-diplodocus.jpg",
+   "bildquelle": "Foto: Yair Haklai, CC BY-SA 4.0, Wikimedia Commons",
+   "motiv": "dino",
+   "weitere": [
+    {
+     "titel": "Zeichenwerkstatt",
+     "stadtteil": "Altstadt",
+     "text": "Offene Werkstatt im Jungen Museum: Zeichnen, 14–17 Uhr, ab 8, Kinder frei.",
+     "link": "https://junges-museum-frankfurt.de/kalender",
+     "gratis": false,
+     "drinnen": true,
+     "motiv": "basteln"
+    }
+   ]
+  }
+ },
+ "woche": [
+  {
+   "datum": "2026-12-07",
+   "stadtteil": "Altstadt",
+   "titel": "Kinder-Weihnachtsmarkt",
+   "text": "Am Mainkai: Bastelstube 16–19 Uhr (5 €), um 16 Uhr Märchenkarussell auf dem Schiff.",
+   "gratis": false,
+   "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
+   "drinnen": false,
+   "motiv": "weihnacht"
+  },
+  {
+   "datum": "2026-12-08",
+   "stadtteil": "Nordend",
+   "titel": "Kinderbibliothek",
+   "text": "Im Holzhausenschlösschen Kinderbücher stöbern und leihen, 15–17.30 Uhr, gratis.",
+   "gratis": true,
+   "link": "https://www.frankfurter-buergerstiftung.de/programm/projekte/kinderbibliothek",
+   "drinnen": true,
+   "motiv": "buch"
+  },
+  {
+   "datum": "2026-12-09",
+   "stadtteil": "Bornheim",
+   "titel": "Kamishibai in der KiBi",
+   "text": "Papiertheater „Die Legende von der Tanne“, 16 Uhr, 4–6 J., Anmeldung per Mail.",
+   "gratis": true,
+   "link": "https://kuckuck-magazin.de/events/kamishibai-kibi/?occ_dtstart=2026-12-09t16:00",
+   "drinnen": true,
+   "motiv": "theater"
+  },
+  {
+   "datum": "2026-12-10",
+   "stadtteil": "Altstadt",
+   "titel": "Struwwelpeter-Museum",
+   "text": "Bilderbuch-Klassiker entdecken, 11–18 Uhr, Kinder ab 6: 4 €, unter 6 frei.",
+   "gratis": false,
+   "link": "https://struwwelpeter-museum.de/?p=1216",
+   "drinnen": true,
+   "motiv": "museum"
+  },
+  {
+   "datum": "2026-12-11",
+   "stadtteil": "Bornheim",
+   "titel": "TechnoTHEK in der KiBi",
+   "text": "MINT zum Anfassen: tüfteln mit Technik-Baukästen, 15–18 Uhr, ab 6, gratis.",
+   "gratis": true,
+   "link": "https://www.kindaling.de/sonstige-veranstaltungen/technothek-kibi/frankfurt-bornheim-ostend",
+   "drinnen": true,
+   "motiv": "roboter"
+  }
+ ],
+ "flohmarkt": [
+  {
+   "datum": "2026-12-12",
+   "titel": "Flohmarkt Museumsufer",
+   "stadtteil": "Sachsenhausen",
+   "text": "Schaumainkai, 9–14 Uhr – Trödel, oft mit Spielzeug und Kinderkleidung.",
+   "gratis": true,
+   "drinnen": false,
+   "link": "https://www.kindaling.de/flohmaerkte/samstagsflohmarkt/frankfurt-sachsenhausen"
+  }
+ ],
+ "wetter": [
+  {
+   "datum": "2026-12-07",
+   "temp": -1,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-08",
+   "temp": 0,
+   "symbol": "schnee"
+  },
+  {
+   "datum": "2026-12-09",
+   "temp": 4,
+   "symbol": "schnee"
+  },
+  {
+   "datum": "2026-12-10",
+   "temp": 8,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-11",
+   "temp": 8,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-12",
+   "temp": 1,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-13",
+   "temp": 0,
+   "symbol": "wolke"
+  }
+ ],
+ "wetter_echt": true
+}
