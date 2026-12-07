@@ -125,7 +125,7 @@
  "wetter": [
   {
    "datum": "2026-12-07",
-   "temp": 0,
+   "temp": -1,
    "symbol": "schnee"
   },
   {
@@ -135,7 +135,7 @@
   },
   {
    "datum": "2026-12-09",
-   "temp": 4,
+   "temp": 5,
    "symbol": "schnee"
   },
   {
