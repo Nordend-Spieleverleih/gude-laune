@@ -33,9 +33,9 @@ a{color:inherit;text-decoration:none}
 .wkgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
 .wk{padding:7px 0;border-bottom:1px solid #C9C4B8} .kh{font-weight:800;font-size:17px;line-height:1.2;margin:3px 0 2px} .kx{font-size:13px;line-height:1.4}
 .floh{margin-top:9px;background:#EFEAE0;border-radius:4px;padding:9px 11px} .fh{font-weight:800;font-size:15px;line-height:1.25;margin:3px 0 2px} .fx{font-size:12.5px;line-height:1.4}
-.ad{flex-shrink:0;margin-top:auto;background:#1B3B73;color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}
-.adimg{background-size:cover;background-position:center;min-height:118px}
-.adt{padding:12px 16px} .adh{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0} .adx{font-size:13.5px;line-height:1.4} .adl{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}
+.anz{flex-shrink:0;margin-top:auto;background:#1B3B73;color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}
+.anzbild{background-size:cover;background-position:center;min-height:118px}
+.anztx{padding:12px 16px} .anzh{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0} .anzx{font-size:13.5px;line-height:1.4} .anzl{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}
 .foot{margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#555;gap:8px}
 
 body{width:800px} .paper{width:800px;min-height:1130px}</style></head><body><div class="paper">
@@ -82,10 +82,10 @@ body{width:800px} .paper{width:800px;min-height:1130px}</style></head><body><div
 <circle cx="27.5" cy="22" r="1.5" fill="#161616"/><circle cx="36.5" cy="22" r="1.5" fill="#161616"/><circle cx="32" cy="27.5" r="1.6" fill="#161616"/>
 <path d="M46 38l9-3 3 8-9 3z" fill="#E25D4A" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="39" r="1" fill="#F5F2EA"/></svg><div class="k acc">Flohmarkt-Ecke</div><div class="fh">Sa 12.12. · <a href="https://www.kindaling.de/flohmaerkte/samstagsflohmarkt/frankfurt-sachsenhausen">Flohmarkt Museumsufer</a></div><div class="fx">Schaumainkai, 9–14 Uhr – Trödel, oft mit Spielzeug und Kinderkleidung.</div><div class="fx">Weitere Flohmärkte auf gude-laune.de</div></div></div></div>
 </div>
-<a class="ad" href="https://nordend-spieleverleih.de/schnitzeljagd/"><div class="adimg" role="img" aria-label="Titelseite der Schnitzeljagd „Park-Entdecker im Günthersburgpark“ mit Fuchs" style="background-image:url(ads/schnitzeljagd.jpg)"></div><div class="adt"><div class="k" style="opacity:.8">Anzeige · Nordend-Spieleverleih</div><div class="adh">Schnitzeljagd im Günthersburgpark</div><div class="adx">Mit Fips, dem Fuchs: 6 Themen, 2 Altersstufen – als PDF zum Ausdrucken für den nächsten Kindergeburtstag.</div><div class="adl">nordend-spieleverleih.de/schnitzeljagd</div></div></a>
+<a class="anz" href="https://nordend-spieleverleih.de/schnitzeljagd/"><div class="anzbild" role="img" aria-label="Titelseite der Schnitzeljagd „Park-Entdecker im Günthersburgpark“ mit Fuchs" style="background-image:url(produkte/schnitzeljagd.jpg)"></div><div class="anztx"><div class="k" style="opacity:.8">Anzeige · Nordend-Spieleverleih</div><div class="anzh">Schnitzeljagd im Günthersburgpark</div><div class="anzx">Mit Fips, dem Fuchs: 6 Themen, 2 Altersstufen – als PDF zum Ausdrucken für den nächsten Kindergeburtstag.</div><div class="anzl">nordend-spieleverleih.de/schnitzeljagd</div></div></a>
 <div class="foot"><span>Alle Termine: gude-laune.de</span><span>Angaben ohne Gewähr</span></div>
 </div><script>window.einpassen=function(){
-var p=document.querySelector('.paper'),ft=document.querySelector('.foot')||document.querySelector('.ad');
+var p=document.querySelector('.paper'),ft=document.querySelector('.foot')||document.querySelector('.anz');
 function voll(){return p.getBoundingClientRect().height>1360;}
 var els=[].slice.call(document.querySelectorAll('.t,.mx,.kx,.fx,.mt,.kh,.wh,.fh'));
 var orig=els.map(function(x){if(!x.dataset.fs)x.dataset.fs=parseFloat(getComputedStyle(x).fontSize);return +x.dataset.fs;});
