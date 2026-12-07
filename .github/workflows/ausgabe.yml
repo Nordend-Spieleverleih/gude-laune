@@ -3,7 +3,7 @@ name: Wochenausgabe bauen
 on:
   push:
     branches: [main]
-    paths: ["data/**", "build/**", "ads/**", "img/**", "fotos/**", ".github/workflows/**"]
+    paths: ["data/**", "build/**", "produkte/**", "img/**", "fotos/**", ".github/workflows/**"]
   workflow_dispatch:
 
 permissions:

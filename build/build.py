@@ -48,10 +48,10 @@ def wetter_holen():
 
 # ---------------------------------------------------------------- Bilder
 def spiele_laden():
-    """Lädt die Fotos aller Spiele vom Spieleverleih nach ads/spiele/ (verkleinert)."""
+    """Lädt die Fotos aller Spiele vom Spieleverleih nach produkte/spiele/ (verkleinert)."""
     from io import BytesIO
     from PIL import Image
-    ziel = ROOT / "ads" / "spiele"; ziel.mkdir(parents=True, exist_ok=True)
+    ziel = ROOT / "produkte" / "spiele"; ziel.mkdir(parents=True, exist_ok=True)
     for sp in SPIELE:
         f = ziel / f'{sp["id"]}.jpg'
         if not sp.get("quelle") or f.exists(): continue
@@ -121,10 +121,10 @@ def anzeige():
     key = D.get("anzeige") or ADS["reihenfolge"][D["nr"] % len(ADS["reihenfolge"])]
     a = ADS["anzeigen"][key]
     ziel = a.get("link", "https://nordend-spieleverleih.de/")
-    return (f'<a class="ad" href="{e(ziel)}"><div class="adimg" role="img" aria-label="{e(a["alt"])}" style="background-image:url({e(a["bild"])})"></div>'
-            f'<div class="adt"><div class="k" style="opacity:.8">Anzeige · Nordend-Spieleverleih</div>'
-            f'<div class="adh">{e(a["titel"])}</div><div class="adx">{e(a["text"])}</div>'
-            f'<div class="adl">{e(a.get("linktext", "nordend-spieleverleih.de"))}</div></div></a>')
+    return (f'<a class="anz" href="{e(ziel)}"><div class="anzbild" role="img" aria-label="{e(a["alt"])}" style="background-image:url({e(a["bild"])})"></div>'
+            f'<div class="anztx"><div class="k" style="opacity:.8">Anzeige · Nordend-Spieleverleih</div>'
+            f'<div class="anzh">{e(a["titel"])}</div><div class="anzx">{e(a["text"])}</div>'
+            f'<div class="anzl">{e(a.get("linktext", "nordend-spieleverleih.de"))}</div></div></a>')
 
 def zeitung():
     von, bis = d(D["von"]), d(D["bis"])
@@ -190,9 +190,9 @@ a{{color:inherit;text-decoration:none}}
 .wkgrid{{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}}
 .wk{{padding:7px 0;border-bottom:1px solid #C9C4B8}} .kh{{font-weight:800;font-size:17px;line-height:1.2;margin:3px 0 2px}} .kx{{font-size:13px;line-height:1.4}}
 .floh{{margin-top:9px;background:#EFEAE0;border-radius:4px;padding:9px 11px}} .fh{{font-weight:800;font-size:15px;line-height:1.25;margin:3px 0 2px}} .fx{{font-size:12.5px;line-height:1.4}}
-.ad{{flex-shrink:0;margin-top:auto;background:{B};color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}}
-.adimg{{background-size:cover;background-position:center;min-height:118px}}
-.adt{{padding:12px 16px}} .adh{{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0}} .adx{{font-size:13.5px;line-height:1.4}} .adl{{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}}
+.anz{{flex-shrink:0;margin-top:auto;background:{B};color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}}
+.anzbild{{background-size:cover;background-position:center;min-height:118px}}
+.anztx{{padding:12px 16px}} .anzh{{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0}} .anzx{{font-size:13.5px;line-height:1.4}} .anzl{{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}}
 .foot{{margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#555;gap:8px}}
 '''
 GOOGLE_CSS = "https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fraunces:ital,wght@1,400&family=Libre+Caslon+Text:ital@1&family=Nunito:wght@400;600;700;800;900&display=swap"
@@ -234,7 +234,7 @@ body{{width:800px}} .paper{{width:800px;min-height:1130px}}</style></head><body>
 # Die Zeitungsseite ist 800 px breit und mindestens 1130 px hoch; bei viel Text wächst sie mit
 # (bis 1360 px). Erst darüber werden Bilder flacher und Schriften etwas kleiner.
 EINPASSEN = '''<script>window.einpassen=function(){
-var p=document.querySelector('.paper'),ft=document.querySelector('.foot')||document.querySelector('.ad');
+var p=document.querySelector('.paper'),ft=document.querySelector('.foot')||document.querySelector('.anz');
 function voll(){return p.getBoundingClientRect().height>1360;}
 var els=[].slice.call(document.querySelectorAll('.t,.mx,.kx,.fx,.mt,.kh,.wh,.fh'));
 var orig=els.map(function(x){if(!x.dataset.fs)x.dataset.fs=parseFloat(getComputedStyle(x).fontSize);return +x.dataset.fs;});
@@ -257,7 +257,7 @@ def banner():
     return f"""<div class="banners">
 <a class="bn" href="https://nordend-spieleverleih.de/spieleauswahl/"><div class="bi" role="img" aria-label="{e(a["alt"])}" style="background-image:url({e(a["bild"])})"></div>
 <div class="bt"><div class="k blue">Nordend-Spieleverleih</div><div class="bh">Spiele für Geburtstag &amp; Gartenfest</div><div class="bx">Cornhole, Mölkky, Kubb &amp; mehr – im Paket ab 75 €, Abholung im Nordend oder Lieferung.</div><span class="bc">Zur Spieleauswahl →</span></div></a>
-<a class="bn sj" href="https://nordend-spieleverleih.de/schnitzeljagd/"><div class="bi" role="img" aria-label="Titelseite einer Schnitzeljagd für den Günthersburgpark mit Fuchs" style="background-image:url(ads/schnitzeljagd-cover.jpg)"></div>
+<a class="bn sj" href="https://nordend-spieleverleih.de/schnitzeljagd/"><div class="bi" role="img" aria-label="Titelseite einer Schnitzeljagd für den Günthersburgpark mit Fuchs" style="background-image:url(produkte/schnitzeljagd-cover.jpg)"></div>
 <div class="bt"><div class="k acc">Jetzt erhältlich</div><div class="bh">Schnitzeljagd für Frankfurter Parks</div><div class="bx">Günthersburgpark und Wasserpark – als PDF zum Ausdrucken, je 12,90 €.</div><span class="bc">Zum Schnitzeljagd-Shop →</span></div></a>
 </div>"""
 
@@ -485,12 +485,12 @@ def teilen_menue(url, png):
 
 def rotation_js(png):
     """Wechselndes Werbebanner (alle 5 Sekunden ein anderes Spiel) + Teilen-Menü."""
-    spiele = [dict(id=sp["id"], name=sp["name"], text=sp["text"], alt=sp["alt"], bild=f'ads/spiele/{sp["id"]}.jpg')
-              for sp in SPIELE if (ROOT / "ads" / "spiele" / f'{sp["id"]}.jpg').exists()]
+    spiele = [dict(id=sp["id"], name=sp["name"], text=sp["text"], alt=sp["alt"], bild=f'produkte/spiele/{sp["id"]}.jpg')
+              for sp in SPIELE if (ROOT / "produkte" / "spiele" / f'{sp["id"]}.jpg').exists()]
     return f"""<script>
 (function(){{
 var SP={json.dumps(spiele, ensure_ascii=False)};
-var ad=document.querySelector('.ad');
+var ad=document.querySelector('.anz');
 if(ad&&SP.length>1){{
  for(var i=SP.length-1;i>0;i--){{var j=Math.floor(Math.random()*(i+1));var t=SP[i];SP[i]=SP[j];SP[j]=t;}}
  SP.forEach(function(s){{var im=new Image();im.src=s.bild;}});
@@ -498,8 +498,8 @@ if(ad&&SP.length>1){{
  ad.href='https://nordend-spieleverleih.de/spieleauswahl/';
  setInterval(function(){{
   if(pause||document.hidden)return;var s=SP[n++%SP.length];ad.classList.add('wechsel');
-  setTimeout(function(){{var b=ad.querySelector('.adimg');b.style.backgroundImage='url('+s.bild+')';b.setAttribute('aria-label',s.alt);
-   ad.querySelector('.adh').textContent=s.name;ad.querySelector('.adx').textContent=s.text+' Im Paket mit weiteren Spielen ab 75 €.';ad.classList.remove('wechsel');}},350);
+  setTimeout(function(){{var b=ad.querySelector('.anzbild');b.style.backgroundImage='url('+s.bild+')';b.setAttribute('aria-label',s.alt);
+   ad.querySelector('.anzh').textContent=s.name;ad.querySelector('.anzx').textContent=s.text+' Im Paket mit weiteren Spielen ab 75 €.';var l=ad.querySelector('.anzl');if(l)l.textContent='nordend-spieleverleih.de/spieleauswahl';ad.classList.remove('wechsel');}},350);
  }},5000);
 }}
 var btn=document.getElementById('teilen'),m=document.getElementById('teilenmenue');
@@ -530,7 +530,7 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE):
 body{{background:#E9E4D8}}
 .wrap{{max-width:800px;margin:0 auto;padding:16px 0 40px}}
 .paper{{box-shadow:0 2px 18px rgba(0,0,0,.08)}}
-.ad{{margin-top:16px}}
+.anz{{margin-top:16px}}
 .dl{{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 12px 0}}
 .btn{{background:{B};color:#fff;font-weight:800;padding:11px 18px;border-radius:8px;border:0;font:inherit;font-weight:800;font-size:16px;cursor:pointer}} .btn.alt{{background:#25A366}} .btn.share{{background:{A}}}
 .sharebox{{position:relative;display:inline-block}}
@@ -539,7 +539,7 @@ body{{background:#E9E4D8}}
 .sharemenu a,.sharemenu button{{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:6px;font:inherit;font-weight:700;font-size:15px;color:#161616;background:none;border:0;cursor:pointer}}
 .sharemenu a:hover,.sharemenu button:hover{{background:#F5F2EA}}
 .sharemenu small{{display:block;padding:6px 12px 4px;color:#777;font-size:11.5px;line-height:1.35}}
-.ad{{transition:opacity .35s}} .ad.wechsel{{opacity:.15}}
+.anz{{transition:opacity .35s}} .anz.wechsel{{opacity:.15}}
 .legal{{text-align:center;font-size:12px;color:#666;margin-top:22px}} .legal a{{text-decoration:underline}}
 .strip{{display:block;background:{B};color:#fff;text-align:center;font-weight:700;font-size:14px;padding:9px 12px;border-radius:6px;margin:0 0 12px}}
 .strip b{{color:#FFC9BF}}
@@ -556,7 +556,7 @@ body{{background:#E9E4D8}}
  .paper{{padding:18px 14px}} .mast{{grid-template-columns:1fr}} .ear{{display:none}} .logo{{font-size:52px}}
  .dateline{{flex-direction:column;align-items:center;text-align:center}} .weather{{gap:1px}} .wd span{{display:block}}
  .wgrid,.wkgrid{{grid-template-columns:1fr}} .wcol+.wcol{{padding-left:0;border-left:0;border-top:1px solid #D8D2C6;margin-top:12px;padding-top:12px}} .wcol:first-child{{padding-right:0}}
- .ad{{grid-template-columns:110px 1fr}} .banners{{grid-template-columns:1fr}} .sharemenu{{left:auto;right:0;transform:none}} .wrap{{padding:10px 8px 30px}}
+ .anz{{grid-template-columns:110px 1fr}} .banners{{grid-template-columns:1fr}} .sharemenu{{left:auto;right:0;transform:none}} .wrap{{padding:10px 8px 30px}}
 }}
 </style></head><body><div class="wrap">
 <a class="strip" href="https://nordend-spieleverleih.de/">Kindergeburtstag oder Sommerfest geplant? <b>Outdoor-Spiele ausleihen beim Nordend-Spieleverleih →</b></a>

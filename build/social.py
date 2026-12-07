@@ -24,7 +24,7 @@ MON = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August
 FOLIE = """(function(teil, unten){
   window.einpassen && window.einpassen();
   var p = document.querySelector('.paper');
-  var weg = teil === 1 ? ['.week', '.ad', '.foot'] : ['.weather', '.weekend'];
+  var weg = teil === 1 ? ['.week', '.anz', '.foot'] : ['.weather', '.weekend'];
   weg.forEach(function(s){ document.querySelectorAll(s).forEach(function(x){ x.style.display = 'none'; }); });
   p.style.minHeight = '0';
   document.body.style.cssText = 'margin:0;width:%(W)dpx;height:%(H)dpx;overflow:hidden;background:%(PAPER)s;position:relative';

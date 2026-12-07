@@ -1,5 +1,5 @@
 {
-  "_info": "Alle Spiele des Nordend-Spieleverleihs für das wechselnde Werbebanner auf gude-laune.de. Spiele ohne 'quelle' (Foto) werden übersprungen. Der automatische Bau lädt die Fotos nach ads/spiele/.",
+  "_info": "Alle Spiele des Nordend-Spieleverleihs für das wechselnde Werbebanner auf gude-laune.de. Spiele ohne 'quelle' (Foto) werden übersprungen. Der automatische Bau lädt die Fotos nach produkte/spiele/.",
   "spiele": [
     {
       "id": "xxl-jenga",
