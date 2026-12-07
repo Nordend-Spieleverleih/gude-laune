@@ -7,15 +7,24 @@
   "wochenende": {
     "samstag": {
       "stadtteil": "Altstadt",
-      "titel": "Papier schöpfen",
+      "titel": "Weihnachtsfahrt mit Dampflok",
       "gratis": false,
-      "drinnen": true,
-      "text": "Offene Werkstatt im Jungen Museum: eigenes Papier schöpfen, 14–17 Uhr, ab 8, ohne Anmeldung, Kinder frei.",
-      "link": "https://junges-museum-frankfurt.de/kalender",
-      "bild": "img/bib/historisches-museum.jpg",
-      "bildquelle": "Foto: Fred Romero, CC BY 2.0, Wikimedia Commons",
-      "motiv": "basteln",
+      "drinnen": false,
+      "text": "Sa & So: Dampfzug der Historischen Eisenbahn ab Eiserner Steg, Abfahrten 11–17 Uhr, ab 10 €, online buchen.",
+      "link": "https://www.historische-eisenbahn-frankfurt.de",
+      "bild": "",
+      "bildquelle": "",
+      "motiv": "weihnacht",
       "weitere": [
+        {
+          "titel": "Papier schöpfen",
+          "stadtteil": "Altstadt",
+          "text": "Offene Werkstatt im Jungen Museum, 14–17 Uhr, ab 8, Kinder frei, ohne Anmeldung.",
+          "link": "https://junges-museum-frankfurt.de/kalender",
+          "gratis": false,
+          "drinnen": true,
+          "motiv": "basteln"
+        },
         {
           "titel": "Vorlesegeschichten",
           "stadtteil": "Bornheim",
@@ -24,15 +33,6 @@
           "gratis": true,
           "drinnen": true,
           "motiv": "buch"
-        },
-        {
-          "titel": "Weihnachten um 1800",
-          "stadtteil": "Altstadt",
-          "text": "Familienführung im Goethe-Haus zu alten Weihnachtsbräuchen, 11 Uhr, ab 5, mit Anmeldung.",
-          "link": "https://www.rheinmain4family.de/events/show/event/weihnachtszeit-um-1800.html",
-          "gratis": false,
-          "drinnen": true,
-          "motiv": "museum"
         }
       ]
     },

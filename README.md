@@ -27,3 +27,5 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 
 ## Redaktionelle Leitlinie
 Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster Stelle Robotik, Coding und KI für Kinder, danach Mitmachen, Forschen, Lesen, Kreativ-Workshops, Natur und Sprache. Konzerte, reine Unterhaltung und Dauerangebote, die ohnehin jede Woche stattfinden, nur als Lückenfüller.
+
+**Saison-Regel (vom Herausgeber):** In den Wochen vor großen Festen haben saisonale Familien-Events Vorrang und kommen auf jeden Fall in die Ausgabe – im Dezember alles rund um Weihnachten (Kinder-Weihnachtsmärkte, Plätzchenbacken, Nikolaus- und Weihnachtsmann-Aktionen, Weihnachtsbaum-Aktionen, Lichter-Events wie die Winterlichter im Palmengarten, Sonderfahrten mit Dampflok oder historischer Straßenbahn), vor Ostern Oster-Events, vor St. Martin Laternenumzüge und Martinsfeuer, dazu Fasching, Halloween usw.
