@@ -10,7 +10,7 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 3. Das Wochenbild liegt danach unter https://gude-laune.de/ausgabe.png
 
 - `data/anzeigen.json` – die Anzeigen für den Spieleverleih (wechseln wöchentlich)
-- `ads/` – Produktfotos aus dem Shop
+- `produkte/` – Produktfotos aus dem Shop (früher `ads/` – umbenannt, weil Werbeblocker mit EasyList Germany/AdGuard Deutsch alles unter `*.de/ads/` blockieren; Ordner- und CSS-Klassennamen deshalb nie mit „ad“/„ads“/„werbung“ beginnen lassen)
 - `img/` – Bilder der Wochenend-Tipps (nur freie Lizenzen oder eigene Fotos, mit Quellenangabe)
 - `build/build.py` – die Vorlage
 
@@ -19,7 +19,7 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `impressum.html`, `datenschutz.html` – Rechtstexte (werden mitgebaut)
 - `fonts/` – Schriften werden selbst ausgeliefert (keine Verbindung zu Google Fonts)
 - Werbebanner für den Nordend-Spieleverleih auf der Webseite (Funktion `banner()` in `build/build.py`), Link zum WhatsApp-Kanal: `WHATSAPP` in `build/build.py`
-- `data/spiele.json` – alle Spiele des Spieleverleihs für das wechselnde Werbebanner (alle 5 Sekunden ein anderes Spiel, nur auf der Webseite). Fotos lädt der Bau nach `ads/spiele/`.
+- `data/spiele.json` – alle Spiele des Spieleverleihs für das wechselnde Werbebanner (alle 5 Sekunden ein anderes Spiel, nur auf der Webseite). Fotos lädt der Bau nach `produkte/spiele/`.
 - Teilen-Button mit Menü (WhatsApp, Facebook, Telegram, E-Mail, Link kopieren, am Handy: Wochenbild direkt teilen)
 - `data/bilder.json` + `img/bib/` – Bildbibliothek: frei lizenzierte Fotos (Wikimedia Commons) von Orten, die oft vorkommen (Museen, Parks, Palmengarten, Zoo, Oper …), mit Urheber und Lizenz. Für die Wochenend-Haupt-Tipps zuerst hier nachsehen.
 - `build/motive.py` – eigene Illustrationen (SVG): Jeder Tipp bekommt automatisch ein kleines Motiv (Laterne, Theater, Dino, Teddy …), passend zu Titel und Text. Optional per `"motiv": "<name>"` im Eintrag festlegen. Hat ein Wochenend-Tipp kein Foto, erscheint eine große Illustration.
