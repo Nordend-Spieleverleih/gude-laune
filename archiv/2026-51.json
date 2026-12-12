@@ -1,0 +1,163 @@
+{
+ "nr": 51,
+ "jahr": 2026,
+ "von": "2026-12-14",
+ "bis": "2026-12-20",
+ "anzeige": "cornhole",
+ "wochenende": {
+  "samstag": {
+   "stadtteil": "Westend",
+   "titel": "Winterlichter im Palmengarten",
+   "gratis": false,
+   "drinnen": false,
+   "text": "Leuchtende Lichtkunst im abendlichen Park, 17–21 Uhr, Tickets mit Zeitfenster; 6–17 J. 5 €, unter 6 frei.",
+   "link": "https://www.palmengarten.de/de/index.html",
+   "bild": "img/bib/palmengarten-palmenhaus.jpg",
+   "bildquelle": "Foto: Dontworry, CC BY-SA 3.0, Wikimedia Commons",
+   "motiv": "weihnacht",
+   "weitere": [
+    {
+     "titel": "Vorlesegeschichten",
+     "stadtteil": "Bornheim",
+     "text": "Spannende und lustige Geschichten in der KiBi, 12.30 Uhr, ab 4, gratis, ohne Anmeldung.",
+     "link": "https://kuckuck-magazin.de/events/vorlesegeschichten/?occ_dtstart=2026-12-19t12:30",
+     "gratis": true,
+     "drinnen": true,
+     "motiv": "buch"
+    },
+    {
+     "titel": "Offene Werkstatt",
+     "stadtteil": "Altstadt",
+     "text": "Basteln und Werkeln im Jungen Museum, Sa & So 14–17 Uhr, Kinder frei, ohne Anmeldung.",
+     "link": "https://junges-museum-frankfurt.de/kalender",
+     "gratis": false,
+     "drinnen": true,
+     "motiv": "basteln"
+    }
+   ]
+  },
+  "sonntag": {
+   "stadtteil": "Altstadt",
+   "titel": "Kinder-Weihnachtsmarkt",
+   "gratis": false,
+   "drinnen": false,
+   "text": "Märchen auf dem Weihnachtsschiff am Eisernen Steg (13 & 15 Uhr), Bastelstube 12–19 Uhr: Karten gratis, Kerzen 5 €.",
+   "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
+   "bild": "img/bib/weihnachtsmarkt-roemerberg.jpg",
+   "bildquelle": "Foto: Dr. Thomas Liptak, CC BY-SA 4.0, Wikimedia Commons",
+   "motiv": "weihnacht",
+   "weitere": [
+    {
+     "titel": "Weihnachtsmärchen",
+     "stadtteil": "Sachsenhausen",
+     "text": "„Der Tag, an dem Weihnachten vergessen wurde“, Theater Alte Brücke, 13 Uhr, ab 3, 6 €.",
+     "link": "https://www.mvp.de/frankfurt-am-main/veranstaltungen/weihnachtsmaerchen-2026-der-tag-an-dem-weihnachten-vergessen-wurde/",
+     "gratis": false,
+     "drinnen": true,
+     "motiv": "theater"
+    }
+   ]
+  }
+ },
+ "woche": [
+  {
+   "datum": "2026-12-14",
+   "stadtteil": "Altstadt",
+   "titel": "Mitmach-Konzert",
+   "text": "Musik zum Mitmachen auf dem Weihnachtsschiff am Mainkai, 16 Uhr, ab 3; Bastelstube bis 19 Uhr.",
+   "gratis": false,
+   "drinnen": true,
+   "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
+   "motiv": "musik"
+  },
+  {
+   "datum": "2026-12-15",
+   "stadtteil": "Nordend",
+   "titel": "Kinderbibliothek",
+   "text": "Letzte Öffnung vor der Pause: Ferien-Lesestoff leihen, 15–16.45 Uhr, Holzhausenschlösschen.",
+   "gratis": true,
+   "drinnen": true,
+   "link": "https://www.frankfurter-buergerstiftung.de/programm/projekte/kinderbibliothek",
+   "motiv": "buch"
+  },
+  {
+   "datum": "2026-12-16",
+   "stadtteil": "Bornheim",
+   "titel": "Bilderbuchkino",
+   "text": "„Die verlorene Weihnachtspost“ in der KiBi, 16 Uhr, 4–6 J., Anmeldung per Mail.",
+   "gratis": true,
+   "drinnen": true,
+   "link": "https://kuckuck-magazin.de/events/bilderbuchkino_7/?occ_dtstart=2026-12-16t16:00",
+   "motiv": "weihnacht"
+  },
+  {
+   "datum": "2026-12-17",
+   "stadtteil": "Westend",
+   "titel": "Die Schneekönigin",
+   "text": "Märchen vom Papageno-Theater in der Alten Oper, 14.30 & 17 Uhr, ab 5, ab 23 €.",
+   "gratis": false,
+   "drinnen": true,
+   "link": "https://www.alteoper.de/de/programm/die-schneekonigin/18942",
+   "motiv": "theater"
+  },
+  {
+   "datum": "2026-12-18",
+   "stadtteil": "Bornheim",
+   "titel": "TechnoTHEK in der KiBi",
+   "text": "MINT zum Anfassen: tüfteln und bauen mit Technik, 15–18 Uhr, ab 6, gratis.",
+   "gratis": true,
+   "drinnen": true,
+   "link": "https://kuckuck-magazin.de/events/technothek-mint-zum-anfassen/?occ_dtstart=2026-12-18t15:00",
+   "motiv": "roboter"
+  }
+ ],
+ "flohmarkt": [
+  {
+   "datum": "2026-12-19",
+   "titel": "Flohmarkt am Osthafen",
+   "stadtteil": "Ostend",
+   "text": "Lindleystraße, 9–14 Uhr – Trödel, oft mit Spielzeug und Kinderkleidung.",
+   "gratis": true,
+   "drinnen": false,
+   "link": "https://www.kindaling.de/flohmaerkte/samstagsflohmarkt/frankfurt-sachsenhausen"
+  }
+ ],
+ "wetter": [
+  {
+   "datum": "2026-12-14",
+   "temp": 7,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-15",
+   "temp": 9,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-16",
+   "temp": 7,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-17",
+   "temp": 8,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-18",
+   "temp": 8,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-19",
+   "temp": 9,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-20",
+   "temp": 9,
+   "symbol": "regen"
+  }
+ ],
+ "wetter_echt": true
+}
