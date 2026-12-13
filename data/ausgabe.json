@@ -26,13 +26,13 @@
           "motiv": "buch"
         },
         {
-          "titel": "Offene Werkstatt",
-          "stadtteil": "Altstadt",
-          "text": "Basteln und Werkeln im Jungen Museum, Sa & So 14–17 Uhr, Kinder frei, ohne Anmeldung.",
-          "link": "https://junges-museum-frankfurt.de/kalender",
+          "titel": "hr3 Weihnachtssingen",
+          "stadtteil": "Niederrad",
+          "text": "Weihnachtslieder mitsingen im Deutsche Bank Park, Einlass 16, Beginn 17.30 Uhr; unter 4 frei.",
+          "link": "https://www.deutschebankpark.de/",
           "gratis": false,
-          "drinnen": true,
-          "motiv": "basteln"
+          "drinnen": false,
+          "motiv": "weihnacht"
         }
       ]
     },
