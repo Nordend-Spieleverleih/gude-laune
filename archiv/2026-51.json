@@ -125,7 +125,7 @@
  "wetter": [
   {
    "datum": "2026-12-14",
-   "temp": 7,
+   "temp": 8,
    "symbol": "regen"
   },
   {
@@ -140,22 +140,22 @@
   },
   {
    "datum": "2026-12-17",
+   "temp": 7,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-18",
+   "temp": 8,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-19",
    "temp": 8,
    "symbol": "regen"
   },
   {
-   "datum": "2026-12-18",
-   "temp": 7,
-   "symbol": "regen"
-  },
-  {
-   "datum": "2026-12-19",
-   "temp": 9,
-   "symbol": "regen"
-  },
-  {
    "datum": "2026-12-20",
-   "temp": 9,
+   "temp": 8,
    "symbol": "regen"
   }
  ],
