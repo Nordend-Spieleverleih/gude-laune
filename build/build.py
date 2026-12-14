@@ -15,6 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import motive
 import ratgeber
+import partner
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/ausgabe.json").read_text(encoding="utf-8"))
@@ -659,6 +660,7 @@ body{{background:#E9E4D8}}
 .themen{{text-align:center;font-size:13px;margin-top:10px;color:#444;line-height:1.8;padding:0 10px}} .themen a{{color:{B};text-decoration:underline;margin:0 4px}}
 .archivlink{{text-align:center;margin-top:16px;font-weight:800}} .archivlink a{{color:{B};text-decoration:underline}}
 .wk a:hover,.wh a:hover,.mt a:hover{{text-decoration:underline}}
+{partner.CSS}
 @media (max-width:640px){{
  .paper{{padding:18px 14px}} .mast{{grid-template-columns:1fr}} .ear{{display:none}} .logo{{font-size:52px}}
  .dateline{{flex-direction:column;align-items:center;text-align:center}} .weather{{gap:1px}} .wd span{{display:block}}
@@ -670,10 +672,11 @@ body{{background:#E9E4D8}}
 {zeitung()}
 <div class="dl"><a class="btn" href="{png}" download>Wochenbild herunterladen</a><a class="btn alt" href="{WHATSAPP}">WhatsApp-Kanal folgen</a>{teilen_menue(canonical, png)}</div>
 {banner()}
+{partner.banner()}
 <div class="archivlink"><a href="archiv/">Alle bisherigen Ausgaben im Archiv →</a></div>
 {themen_links()}
 <div class="legal">Ein Angebot von <a href="https://nordend-spieleverleih.de/">Nordend-Spieleverleih</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
-</div>{rotation_js(png)}{BEACON}</body></html>'''
+</div>{rotation_js(png)}{partner.JS}{BEACON}</body></html>'''
 
 if __name__ == "__main__":
     if "--wetter" in ARGS:

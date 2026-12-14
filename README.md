@@ -19,6 +19,7 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `impressum.html`, `datenschutz.html` – Rechtstexte (werden mitgebaut)
 - `fonts/` – Schriften werden selbst ausgeliefert (keine Verbindung zu Google Fonts)
 - Werbebanner für den Nordend-Spieleverleih auf der Webseite (Funktion `banner()` in `build/build.py`), Link zum WhatsApp-Kanal: `WHATSAPP` in `build/build.py`
+- `data/partner.json` + `build/partner.py` + `produkte/partner/<name>/` – Partner-Banner (Kooperationen, aktuell little raised): rotiert alle 2 Sekunden unter den Nordend-Kacheln, stoppt bei Maus darüber, Links mit `rel="sponsored"` und UTM-Kennung. Die Kennzeichnung „Anzeige“ bleibt drin (Kooperation mit Gegenleistung = Werbung). Produkte ändern = Eintrag in `partner.json` + Bild (ca. 240 px breit) in den Ordner legen.
 - `data/spiele.json` – alle Spiele des Spieleverleihs für das wechselnde Werbebanner (alle 5 Sekunden ein anderes Spiel, nur auf der Webseite). Fotos lädt der Bau nach `produkte/spiele/`.
 - Teilen-Button mit Menü (WhatsApp, Facebook, Telegram, E-Mail, Link kopieren, am Handy: Wochenbild direkt teilen)
 - `data/bilder.json` + `img/bib/` – Bildbibliothek: frei lizenzierte Fotos (Wikimedia Commons) von Orten, die oft vorkommen (Museen, Parks, Palmengarten, Zoo, Oper …), mit Urheber und Lizenz. Für die Wochenend-Haupt-Tipps zuerst hier nachsehen.

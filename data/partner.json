@@ -1,0 +1,24 @@
+{
+  "_hinweis": "Partner-Banner auf der Webseite (rotierend, alle 2 Sekunden, Pause bei Maus darüber). Kooperation mit Charlotte von little raised. Bilder liegen in produkte/partner/littleraised/. Reihenfolge = Reihenfolge im Banner.",
+  "littleraised": {
+    "name": "little raised",
+    "kicker": "Frankfurt-Fundstück · little raised",
+    "intervall_ms": 2000,
+    "utm": "?utm_source=gude-laune&utm_medium=banner&utm_campaign=kooperation",
+    "basis": "https://littleraised.de/products/",
+    "produkte": [
+      {"bild": "karte_roemer", "titel": "Weihnachtskarte Römer", "text": "Frohe Weihnachten aus Frankfurt – mit Römerberg-Motiv.", "preis": "ab 2,50 €", "slug": "weihnachtskarte-frankfurt-roemer", "alt": "Weihnachtskarte mit Römerberg-Häusern"},
+      {"bild": "entdecker", "titel": "Frankfurt-Entdecker-Set", "text": "Malbuch und 84 Sticker im Set – statt 21 € jetzt günstiger.", "preis": "18 €", "slug": "frankfurt-entdecker-set-frankfurt-malbuch-und-frankfurt-sticker-set", "alt": "Frankfurt-Malbuch mit Stickerbögen"},
+      {"bild": "playground", "titel": "Pulli „Frankfurt is my playground“", "text": "Aus Bio-Baumwolle, für Babys und Kinder.", "preis": "49 €", "slug": "kinderpullover-frankfurt-is-my-playground", "alt": "Kind in rosa Pullover mit Frankfurt-Aufdruck"},
+      {"bild": "holzhausen", "titel": "Print Holzhausenschlösschen", "text": "Das Nordend-Schlösschen als Kinderposter.", "preis": "ab 3 €", "slug": "print-raised-in-frankfurt-holzhause", "alt": "Poster mit dem Holzhausenschlösschen"},
+      {"bild": "malbuch", "titel": "Frankfurt-Malbuch", "text": "Römer, Palmengarten & Co. zum Ausmalen.", "preis": "12 €", "slug": "frankfurt-malbuch-kinder", "alt": "Frankfurt-Malbuch für Kinder"},
+      {"bild": "kidsclub", "titel": "Pulli „Frankfurt Kids Club“", "text": "Aus Bio-Baumwolle, für Babys und Kinder.", "preis": "49 €", "slug": "kinderpullover-frankfurt-kids-club", "alt": "Kind im Frankfurt-Kids-Club-Pullover"},
+      {"bild": "wasserhaeuschen", "titel": "Print Wasserhäuschen", "text": "Das Frankfurter Büdchen fürs Kinderzimmer.", "preis": "ab 3 €", "slug": "print-raised-in-frankfurt-kiosk-a5", "alt": "Poster mit einem Frankfurter Wasserhäuschen"},
+      {"bild": "sticker", "titel": "84 Frankfurt-Sticker", "text": "Die ganze Stadt zum Kleben und Sammeln.", "preis": "9 €", "slug": "sticker-frankfurt-kinder", "alt": "Frankfurt-Sticker mit Skyline"},
+      {"bild": "sweater", "titel": "„Frankfurt is my playground“ für Große", "text": "Der passende Sweater für Mama und Papa.", "preis": "59 €", "slug": "frankfurt-is-my-playground-sweater-fuer-erwachsene", "alt": "Vater und Kind in passenden Frankfurt-Sweatern"},
+      {"bild": "palmengarten", "titel": "Print Palmengarten", "text": "Das Tropenhaus als Kinderposter.", "preis": "ab 3 €", "slug": "print-raised-in-frankfurt-palmengarten-a5", "alt": "Poster mit dem Palmengarten"},
+      {"bild": "body", "titel": "Babybody mit Frankfurt-Motiv", "text": "Bio-Baumwolle fürs erste Frankfurt-Outfit.", "preis": "32 €", "slug": "body-raised-in-frankfurt", "alt": "Baby im Body mit Frankfurt-Motiv"},
+      {"bild": "poster", "titel": "Poster „Raised in Frankfurt“", "text": "Alle Wahrzeichen auf einem Bild.", "preis": "ab 9 €", "slug": "kinderposter-raised-in-frankfurt", "alt": "Bunte Frankfurt-Illustration als Poster"}
+    ]
+  }
+}
