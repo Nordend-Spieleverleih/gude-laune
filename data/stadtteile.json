@@ -1,0 +1,128 @@
+{
+ "_info": "Dauerhafte Texte für die Stadtteilseiten (stadtteil-*.html). Nur Dinge, die das ganze Jahr stimmen: Orte, Parks, Bibliotheken, feste Angebote. Keine Öffnungszeiten oder Preise (die ändern sich). 'stand' = Datum der letzten inhaltlichen Änderung (für die Sitemap). Stadtteile mit Text bekommen immer eine eigene Seite, auch mit wenigen Terminen.",
+ "stadtteile": {
+  "Nordend": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Das Nordend ist einer der kinderreichsten Stadtteile Frankfurts: Altbauten, breite Bürgersteige, viele Spielplätze und kurze Wege. Rund um die Berger Straße, den Friedberger Platz und den Merianplatz ist auch unter der Woche viel los, und an den Wochenenden treffen sich Familien in den Parks.",
+    "Hier sammelt Gude Laune alle Kinder-Events aus dem Nordend, die in unserer Wochenzeitung erschienen sind, dazu die Orte, an denen man mit Kindern im Viertel immer etwas unternehmen kann."
+   ],
+   "orte": [
+    ["Günthersburgpark", "Der große Familienpark im Nordend mit weiten Wiesen, alten Bäumen, Spielplätzen und dem Abenteuerspielplatz Günthersburg. Im Herbst findet hier das große Martinsfeuer statt, in der Orangerie gibt es immer wieder Mitmach-Konzerte für Familien, die schnell ausgebucht sind."],
+    ["Holzhausenpark und Holzhausenschlösschen", "Das kleine Wasserschloss im Holzhausenpark ist ein ruhiger Ort für einen Spaziergang mit Kinderwagen. Im Schlösschen finden regelmäßig Kinder-Veranstaltungen statt, etwa die Kinderbibliothek."],
+    ["Friedberger Platz", "Treffpunkt im Viertel, besonders zum Wochenmarkt. Hier ist auch das Spielmobil immer wieder mit Aktionen für Kinder zu Gast."],
+    ["Glauburgplatz und Berger Straße", "Kleine Plätze und Straßenfeste, im Advent zum Beispiel der Weihnachtsbasar am Glauburgplatz. Die Berger Straße verbindet Nordend und Bornheim und lädt zum Bummeln mit Eis oder Kakao ein."]
+   ],
+   "tipp": "Für Kindergeburtstage im Günthersburgpark gibt es eine fertige Schnitzeljagd zum Ausdrucken: <a href=\"https://nordend-spieleverleih.de/schnitzeljagd/\">Schnitzeljagd Günthersburgpark</a>. Outdoor-Spiele wie Cornhole oder Mölkky leiht der <a href=\"https://nordend-spieleverleih.de/spieleauswahl/\">Nordend-Spieleverleih</a> direkt im Viertel aus."
+  },
+  "Bornheim": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Bornheim nennt sich gern „das lustige Dorf“: Rund um die obere Berger Straße und das Uhrtürmchen fühlt sich Frankfurt fast wie eine Kleinstadt an. Für Familien gibt es kurze Wege, viele kleine Läden und eine der lebendigsten Kinderbibliotheken der Stadt.",
+    "Auf dieser Seite stehen alle Bornheimer Kinder-Events, die bei Gude Laune erschienen sind, und die Orte, die man mit Kindern in Bornheim kennen sollte."
+   ],
+   "orte": [
+    ["Kinderbibliothek (KiBi) Bornheim", "Fast jede Woche ein Programm: Vorlesegeschichten, Bilderbuchkino und Technik-Nachmittage wie die TechnoTHEK, bei der Kinder ab dem Grundschulalter Roboter und Programmieren ausprobieren. Viele Angebote sind gratis, manche brauchen eine Anmeldung."],
+    ["Obere Berger Straße und Uhrtürmchen", "Das Herz von Bornheim mit Wochenmarkt, Cafés und Straßenfesten. Im Sommer ist hier am Wochenende viel los."],
+    ["Panoramabad Bornheim", "Das Hallenbad in der Inheidener Straße ist eine gute Adresse für Regentage und Schwimmkurse."],
+    ["Günthersburgpark", "Liegt direkt an der Grenze zum Nordend und ist für viele Bornheimer Familien der Park um die Ecke."]
+   ],
+   "tipp": "Ein Kindergeburtstag im Park? Spiele wie Cornhole, Kubb oder Riesen-Jenga gibt es beim <a href=\"https://nordend-spieleverleih.de/spieleauswahl/\">Nordend-Spieleverleih</a> zum Ausleihen, gleich nebenan."
+  },
+  "Westend": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Im Westend liegen zwei der beliebtesten Ausflugsziele für Frankfurter Familien direkt nebeneinander: der Palmengarten und der Grüneburgpark. Dazu kommen Konzerte und Theater für Kinder in der Alten Oper und das Senckenberg Naturmuseum mit seinen Dinosauriern gleich an der Grenze zu Bockenheim.",
+    "Hier finden Sie alle Kinder-Events aus dem Westend, die bei Gude Laune erschienen sind, und die festen Adressen für einen Familientag im Viertel."
+   ],
+   "orte": [
+    ["Palmengarten", "Tropenhäuser für Regentage, Spielplatz und Ruderboote im Sommer, im Winter die Winterlichter. Für Kinder und Jugendliche ist der Eintritt deutlich günstiger als für Erwachsene."],
+    ["Grüneburgpark", "Großer, freier Park mit Wiesen zum Toben, Picknicken und Drachensteigen, direkt neben dem Palmengarten."],
+    ["Senckenberg Naturmuseum", "Dinosaurier-Skelette, ausgestopfte Tiere und Mitmach-Stationen: einer der Klassiker für Familien in Frankfurt, an der Senckenberganlage."],
+    ["Alte Oper", "Regelmäßig Familienkonzerte und Kindertheater, besonders in der Adventszeit."]
+   ],
+   "tipp": "Picknick im Grüneburgpark mit Spielen? Cornhole, Mölkky oder Kubb gibt es beim <a href=\"https://nordend-spieleverleih.de/spieleauswahl/\">Nordend-Spieleverleih</a>, auf Wunsch mit Lieferung."
+  },
+  "Altstadt": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Zwischen Römerberg, Dom und Mainufer liegt die Frankfurter Altstadt, und hier ist für Familien das ganze Jahr etwas los: Museen mit eigenem Kinderprogramm, Feste auf dem Römerberg und im Advent der Weihnachtsmarkt mit eigenem Bereich für Kinder.",
+    "Auf dieser Seite sammeln wir alle Altstadt-Tipps aus Gude Laune und die Orte, die man mit Kindern in der Altstadt nicht verpassen sollte."
+   ],
+   "orte": [
+    ["Junges Museum", "Das Kindermuseum im Historischen Museum am Römerberg mit Mitmach-Ausstellungen und Werkstätten, besonders gut für Kinder im Grundschulalter."],
+    ["Struwwelpeter-Museum", "Das Museum rund um den Struwwelpeter von Heinrich Hoffmann liegt in der Neuen Altstadt, nur ein paar Schritte vom Dom entfernt."],
+    ["Römerberg und Mainkai", "Bühne für Stadtfeste und den Weihnachtsmarkt. Am Mainkai liegt im Advent das Weihnachtsschiff mit Märchen und Bastelstube."],
+    ["Eiserner Steg", "Die Fußgängerbrücke über den Main verbindet die Altstadt mit dem Museumsufer in Sachsenhausen und ist für Kinder ein kleines Abenteuer, wenn die Schiffe darunter durchfahren."]
+   ],
+   "tipp": "Die städtischen Museen sind für Kinder und Jugendliche unter 18 Jahren in der Regel kostenlos. Weitere kostenlose Tipps stehen auf unserer Seite <a href=\"gratis-kinder-events-frankfurt.html\">Gratis-Kinder-Events in Frankfurt</a>."
+  },
+  "Sachsenhausen": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Sachsenhausen ist für Familien vor allem eines: das Museumsufer. Zwischen Eisernem Steg und Holbeinsteg reihen sich Museen mit Kinderprogramm aneinander, davor liegen die Mainwiesen. Weiter südlich wird es grün, mit dem Stadtwald und dem Goetheturm.",
+    "Hier stehen alle Sachsenhäuser Kinder-Events aus Gude Laune und die Orte, an denen man mit Kindern immer etwas findet."
+   ],
+   "orte": [
+    ["Museumsufer", "Filmmuseum, Museum für Kommunikation, Museum Angewandte Kunst, Städel und weitere Häuser bieten regelmäßig Familiensonntage, Ferienprogramme und Kinderführungen."],
+    ["Mainufer und Flohmarkt", "Am Mainufer findet samstags der große Flohmarkt statt (im Wechsel mit dem Osthafen), oft mit Spielzeug und Kinderkleidung."],
+    ["Theater Alte Brücke", "Kleines Theater mit Kindervorstellungen und Weihnachtsmärchen."],
+    ["Goetheturm und Stadtwald", "Am Goetheturm gibt es einen großen Spielplatz, rundherum Wege für Fahrrad- und Laufradtouren im Stadtwald."]
+   ],
+   "tipp": "Alle Flohmärkte mit Kindersachen stehen auf unserer Seite <a href=\"flohmaerkte-frankfurt.html\">Kinderflohmärkte in Frankfurt</a>."
+  },
+  "Ostend": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Im Ostend liegt der Frankfurter Zoo, und schon das macht den Stadtteil für Familien besonders. Dazu kommen der Ostpark mit seinem Weiher, der Hafenpark am Main und der Flohmarkt am Osthafen.",
+    "Hier sammelt Gude Laune alle Kinder-Events aus dem Ostend und die Orte, die man mit Kindern kennen sollte."
+   ],
+   "orte": [
+    ["Zoo Frankfurt", "Tausende Tiere, das Grzimekhaus mit nachtaktiven Tieren und ein Spielplatz. Gut mit U-Bahn und Straßenbahn erreichbar."],
+    ["Hafenpark", "Moderner Park am Main mit Skateanlage, Sportfeldern und Platz für Laufrad und Roller."],
+    ["Ostpark", "Großer Park mit Weiher, Wiesen und Spielplätzen, ideal für Picknick und Geburtstage im Grünen."],
+    ["Flohmarkt am Osthafen", "Samstags im Wechsel mit dem Museumsufer, mit viel Trödel, Spielzeug und Kinderkleidung."]
+   ],
+   "tipp": "Für einen Geburtstag im Ostpark gibt es Outdoor-Spiele beim <a href=\"https://nordend-spieleverleih.de/spieleauswahl/\">Nordend-Spieleverleih</a> zum Ausleihen."
+  },
+  "Innenstadt": {
+   "stand": "2026-12-14",
+   "intro": [
+    "In der Innenstadt rund um Hauptwache, Zeil und Konstablerwache finden viele Kinder-Events statt, die man gut mit einem Einkauf oder einem Spaziergang durch die Wallanlagen verbinden kann.",
+    "Auf dieser Seite stehen alle Innenstadt-Tipps aus Gude Laune und ein paar feste Orte für Familien."
+   ],
+   "orte": [
+    ["Stadtbücherei, Zentralbibliothek", "Die Zentralbibliothek in der Hasengasse hat eine große Auswahl an Kinder- und Jugendbüchern und lädt immer wieder zu Lesungen ein."],
+    ["Wallanlagen", "Der grüne Ring rund um die Innenstadt mit kleinen Spielplätzen, Teichen und Wegen für Laufrad und Roller."],
+    ["Bethmannpark", "Kleiner Park mit Chinesischem Garten an der Grenze zum Nordend, ein ruhiger Ort für eine Pause."]
+   ],
+   "tipp": "Was tun, wenn es regnet? Indoor-Tipps stehen auf unserer Seite <a href=\"regentag-mit-kind-frankfurt.html\">Mit Kind bei Regen in Frankfurt</a>."
+  },
+  "Bergen-Enkheim": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Bergen-Enkheim im Nordosten ist Frankfurts grüner Rand: Streuobstwiesen, Felder und das Naturschutzgebiet Enkheimer Ried liegen direkt vor der Haustür. Im Spätsommer feiert der Stadtteil den traditionellen Berger Markt.",
+    "Hier stehen alle Kinder-Events aus Bergen-Enkheim, die bei Gude Laune erschienen sind."
+   ],
+   "orte": [
+    ["Enkheimer Ried", "Naturschutzgebiet mit Weiher, Schilf und vielen Vögeln, schön für einen Spaziergang mit Fernglas."],
+    ["Berger Hang und Streuobstwiesen", "Wanderwege mit Blick über Frankfurt, im Herbst Apfelzeit."],
+    ["Riedbad", "Das Freibad des Stadtteils für heiße Sommertage."]
+   ],
+   "tipp": "Weitere Ideen für draußen und drinnen stehen auf unserer Seite <a href=\"gratis-kinder-events-frankfurt.html\">Gratis-Kinder-Events in Frankfurt</a>."
+  },
+  "Nordweststadt": {
+   "stand": "2026-12-14",
+   "intro": [
+    "Die Nordweststadt ist ein grüner Stadtteil mit viel Platz zwischen den Häusern. Mit dem Nordwestzentrum und den Titus Thermen gibt es Ziele für Regentage, mit dem Martin-Luther-King-Park und der nahen Nidda viel Grün.",
+    "Hier sammelt Gude Laune alle Kinder-Events aus der Nordweststadt."
+   ],
+   "orte": [
+    ["Titus Thermen", "Hallenbad am Nordwestzentrum, gut für Regentage und Schwimmkurse."],
+    ["Martin-Luther-King-Park", "Park mit Wiesen und Spielplätzen mitten im Stadtteil."],
+    ["Nidda-Ufer", "Rad- und Spazierwege entlang der Nidda, schön für Laufrad-Touren."]
+   ],
+   "tipp": "Was tun, wenn es regnet? Indoor-Tipps stehen auf unserer Seite <a href=\"regentag-mit-kind-frankfurt.html\">Mit Kind bei Regen in Frankfurt</a>."
+  }
+ }
+}

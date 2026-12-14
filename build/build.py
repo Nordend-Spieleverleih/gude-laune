@@ -14,6 +14,7 @@ import json, urllib.parse, sys, datetime, html, re, urllib.request, hashlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import motive
+import ratgeber
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/ausgabe.json").read_text(encoding="utf-8"))
@@ -292,11 +293,11 @@ IMPRESSUM = """<h1>Impressum</h1>
 <p>Fotos zu Veranstaltungen stammen, soweit angegeben, von Wikimedia Commons und stehen unter der jeweils genannten freien Lizenz (Urheber und Lizenz stehen direkt am Bild). Produktfotos: Nordend-Spieleverleih.</p>"""
 
 DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
-<p>Stand: November 2026</p>
+<p>Stand: Dezember 2026</p>
 <h2>1. Verantwortlicher</h2>
 <p>Sebastian Widuch, Nordend-Spieleverleih, Vogelsbergstraße 18, 60316 Frankfurt am Main<br>E-Mail: <a href="mailto:info@nordend-spieleverleih.de">info@nordend-spieleverleih.de</a>, Telefon: 069-87201148</p>
 <h2>2. Das Wichtigste in Kürze</h2>
-<p>gude-laune.de ist eine reine Informationsseite. Wir setzen keine Cookies und keine Werbenetzwerke ein und erstellen keine Nutzerprofile. Um zu wissen, wie viele Menschen die Seite lesen, nutzen wir eine cookielose Reichweitenmessung (siehe Abschnitt 4). Es gibt keine Formulare und keine Benutzerkonten. Schriften und Bilder werden direkt von dieser Seite geladen, nicht von Drittanbietern.</p>
+<p>gude-laune.de ist eine reine Informationsseite. Wir setzen keine Cookies und keine Werbenetzwerke ein und erstellen keine Nutzerprofile. Um zu wissen, wie viele Menschen die Seite lesen, nutzen wir eine cookielose Reichweitenmessung (siehe Abschnitt 4). Es gibt keine Benutzerkonten. Das einzige Formular ist „Termin melden“ für Veranstalter (siehe Abschnitt 6). Schriften und Bilder werden direkt von dieser Seite geladen, nicht von Drittanbietern.</p>
 <h2>3. Hosting und Server-Logfiles</h2>
 <p>Die Seite wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft Corporation). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Abrufs, die aufgerufene Seite und Angaben zum Browser, um die Seite auszuliefern und die Sicherheit des Dienstes zu gewährleisten. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Seite (Art. 6 Abs. 1 lit. f DSGVO). Dabei kann eine Übermittlung in die USA erfolgen; GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
 <h2>4. Reichweitenmessung mit Cloudflare Web Analytics</h2>
@@ -304,9 +305,12 @@ DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <p>Zweck ist, die Reichweite der Seite zu messen und das Angebot zu verbessern. Rechtsgrundlage ist unser berechtigtes Interesse daran (Art. 6 Abs. 1 lit. f DSGVO). Dabei kann eine Übermittlung in die USA erfolgen; Cloudflare ist nach dem EU-US Data Privacy Framework zertifiziert. Sie können der Messung widersprechen, etwa indem Sie Skripte von static.cloudflareinsights.com mit einem Inhaltsblocker sperren. Weitere Informationen: <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
 <h2>5. Kontakt per E-Mail oder Telefon</h2>
 <p>Wenn Sie uns kontaktieren, verarbeiten wir Ihre Angaben nur, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, sobald sie dafür nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-<h2>6. WhatsApp-Kanal und externe Links</h2>
+<h2>6. Formular „Termin melden“</h2>
+<p>Über das Formular unter <a href="termin-melden.html">gude-laune.de/termin-melden.html</a> können Veranstalter und Eltern uns Termine für Kinder vorschlagen. Dabei verarbeiten wir die Angaben zur Veranstaltung sowie Ihren Namen und Ihre E-Mail-Adresse, damit wir bei Rückfragen antworten können. Die Angaben zur Veranstaltung können in Gude Laune veröffentlicht werden; Name und E-Mail-Adresse veröffentlichen wir nicht.</p>
+<p>Für den Versand des Formulars per E-Mail nutzen wir den Dienst FormSubmit (formsubmit.co). Beim Absenden werden die eingegebenen Daten und Ihre IP-Adresse an die Server von FormSubmit übertragen und von dort als E-Mail an uns weitergeleitet. Dabei kann eine Übermittlung in Länder außerhalb der EU, insbesondere in die USA, erfolgen. Rechtsgrundlage ist Ihre Einwilligung, die Sie vor dem Absenden erteilen (Art. 6 Abs. 1 lit. a DSGVO, bei Übermittlung in Drittländer Art. 49 Abs. 1 lit. a DSGVO). Sie können die Einwilligung jederzeit per E-Mail an uns widerrufen. Wir löschen Ihre Angaben, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen. Weitere Informationen: <a href="https://formsubmit.co/">formsubmit.co</a>.</p>
+<h2>7. WhatsApp-Kanal und externe Links</h2>
 <p>Auf dieser Seite verlinken wir auf unseren WhatsApp-Kanal sowie auf Seiten von Veranstaltern und auf nordend-spieleverleih.de. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen; dafür gelten dessen Datenschutzbestimmungen. Für den WhatsApp-Kanal ist das die WhatsApp Ireland Limited (Meta). Als Betreiber des Kanals sehen wir die Telefonnummern der Abonnenten nicht.</p>
-<h2>7. Ihre Rechte</h2>
+<h2>8. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 15–21 DSGVO). Wenden Sie sich dazu an die oben genannte Kontaktadresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden.</p>"""
 
 
@@ -368,10 +372,29 @@ def jsonld():
 
 THEMEN = {}  # wird in archivieren() gefüllt: datei -> (titel, ...)
 
+STADTTEILE = json.loads((ROOT / "data/stadtteile.json").read_text(encoding="utf-8"))["stadtteile"] if (ROOT / "data/stadtteile.json").exists() else {}
+
 def themen_links():
     if not THEMEN: return ""
-    links = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items())
-    return f'<div class="themen"><b>Themen:</b> {links}</div>'
+    rat = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] == "ratgeber")
+    them = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] not in ("ratgeber", "stadtteil"))
+    st = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] == "stadtteil")
+    return (f'<div class="themen"><b>Ratgeber:</b> {rat}<br><b>Themen:</b> {them}<br><b>Stadtteile:</b> {st}</div>'
+            '<div class="archivlink"><a href="termin-melden.html">Sie veranstalten etwas für Kinder? Termin melden →</a></div>')
+
+def weitere_links(aktuell):
+    """Querverweise auf alle anderen Themen-, Ratgeber- und Stadtteilseiten (interne Verlinkung)."""
+    def gruppe(art, name):
+        links = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] == art and f != aktuell)
+        return f"<b>{name}:</b> {links}<br>" if links else ""
+    return ('<h2>Mehr bei Gude Laune</h2><p class="mehr">' + gruppe("ratgeber", "Ratgeber")
+            + gruppe("thema", "Themen") + gruppe("stadtteil", "Stadtteile") + "</p>")
+
+def im(st):
+    """'im Nordend', 'in der Altstadt', 'in Bornheim'."""
+    if st in ("Nordend", "Westend", "Ostend", "Gallus"): return f"im {st}"
+    if st in ("Altstadt", "Innenstadt", "Nordweststadt"): return f"in der {st}"
+    return f"in {st}"
 
 def themen_seiten(ausgaben):
     """Dauerhafte Themenseiten, die mit jeder Ausgabe wachsen."""
@@ -382,58 +405,140 @@ def themen_seiten(ausgaben):
         for t in alle_termine(a):
             k = (t["datum"], t["titel"])
             if k in seen: continue
-            seen.add(k); alle.append(t)
+            seen.add(k); alle.append(dict(t, _von=a["von"]))
     alle.sort(key=lambda t: t["datum"])
-    def liste(ts):
+    def liste(ts, titel_kommend="Demnächst"):
         kommend = [t for t in ts if t["datum"] >= heute]
-        vorbei = [t for t in reversed(ts) if t["datum"] < heute][:30]
+        vorbei = [t for t in reversed(ts) if t["datum"] < heute][:15]
         def li(t):
             dt_ = d(t["datum"])
             titel = f'<a href="{e(t["link"])}" rel="nofollow">{e(t["titel"])}</a>' if t.get("link") else e(t["titel"])
             return (f'<li><span class="dt">{WD[dt_.weekday()]}, {dt_.day}.{dt_.month}.{dt_.year}</span> · <b>{titel}</b>'
                     f'{" <span class=g>gratis</span>" if t.get("gratis") else ""}<br><span class="st">{e(t.get("stadtteil",""))}</span> – {e(t.get("text",""))}</li>')
-        h = '<h2>Demnächst</h2><ul>' + ("".join(li(t) for t in kommend) or "<li>Neue Termine erscheinen jeden Montag.</li>") + "</ul>"
+        h = f'<h2>{e(titel_kommend)}</h2><ul>' + ("".join(li(t) for t in kommend) or "<li>Neue Termine erscheinen jeden Montag mit der neuen Ausgabe.</li>") + "</ul>"
         if vorbei: h += '<h2>Zuletzt bei Gude Laune</h2><ul class="alt">' + "".join(li(t) for t in vorbei) + "</ul>"
         return h
     seiten = {
-        "flohmaerkte-frankfurt.html": ("Flohmärkte", "Kinderflohmärkte in Frankfurt – aktuelle Termine",
-            "Kinderflohmärkte und Flohmärkte mit Kindersachen in Frankfurt am Main: Termine nach Datum, mit Stadtteil.",
-            "Kinderkleidung, Spielzeug, Bücher und Fahrräder aus zweiter Hand: Hier sammeln wir jede Woche die Kinder- und Kindersachen-Flohmärkte in Frankfurt – von Kita-Basaren bis zum großen Flohmarkt am Mainufer.",
-            [t for t in alle if t["art"] == "flohmarkt"]),
-        "gratis-kinder-events-frankfurt.html": ("Gratis", "Kostenlose Kinder-Events in Frankfurt",
-            "Kostenlose Veranstaltungen für Kinder und Familien in Frankfurt am Main – jede Woche neu zusammengestellt.",
-            "Gute Ausflüge müssen nichts kosten: Museen mit freiem Eintritt für Kinder, Feste, Bibliotheken und Mitmach-Aktionen in Frankfurt, bei denen der Eintritt frei ist.",
-            [t for t in alle if t.get("gratis")]),
+        "flohmaerkte-frankfurt.html": dict(kurz="Flohmärkte", titel="Kinderflohmärkte in Frankfurt – aktuelle Termine",
+            desc="Kinderflohmärkte und Flohmärkte mit Kindersachen in Frankfurt am Main: Termine nach Datum, mit Stadtteil.",
+            intro="<p>Kinderkleidung, Spielzeug, Bücher und Fahrräder aus zweiter Hand: Hier sammeln wir jede Woche die Kinder- und Kindersachen-Flohmärkte in Frankfurt – von Kita-Basaren bis zum großen Flohmarkt am Mainufer.</p>",
+            ts=[t for t in alle if t["art"] == "flohmarkt"], extra=""),
+        "gratis-kinder-events-frankfurt.html": dict(kurz="Gratis", titel="Kostenlose Kinder-Events in Frankfurt",
+            desc="Kostenlose Veranstaltungen für Kinder und Familien in Frankfurt am Main – jede Woche neu zusammengestellt.",
+            intro="<p>Gute Ausflüge müssen nichts kosten: Museen mit freiem Eintritt für Kinder, Feste, Bibliotheken und Mitmach-Aktionen in Frankfurt, bei denen der Eintritt frei ist.</p>",
+            ts=[t for t in alle if t.get("gratis")], extra=""),
     }
     drinnen = [t for t in alle if t.get("drinnen")]
     if drinnen:
-        seiten["regentag-mit-kind-frankfurt.html"] = ("Bei Regen", "Mit Kind bei Regen in Frankfurt – Indoor-Tipps",
-            "Was tun mit Kindern bei Regenwetter in Frankfurt? Indoor-Veranstaltungen, Museen und Theater für Familien.",
-            "Wenn es draußen grau ist: Theater, Museen, Werkstätten und Konzerte für Kinder in Frankfurt, die drinnen stattfinden.", drinnen)
-    stadtteile = sorted({t.get("stadtteil") for t in alle if t.get("stadtteil")})
+        seiten["regentag-mit-kind-frankfurt.html"] = dict(kurz="Bei Regen", titel="Mit Kind bei Regen in Frankfurt – Indoor-Tipps",
+            desc="Was tun mit Kindern bei Regenwetter in Frankfurt? Indoor-Veranstaltungen, Museen und Theater für Familien.",
+            intro="<p>Wenn es draußen grau ist: Theater, Museen, Werkstätten und Konzerte für Kinder in Frankfurt, die drinnen stattfinden.</p>", ts=drinnen, extra="")
+    stadtteile = sorted({t.get("stadtteil") for t in alle if t.get("stadtteil")} | set(STADTTEILE))
     for st in stadtteile:
         ts = [t for t in alle if t.get("stadtteil") == st]
-        if len(ts) < 2: continue
-        seiten[f"stadtteil-{slug(st)}.html"] = (st, f"Kinder-Events in {st} – Frankfurt am Main",
-            f"Veranstaltungen für Kinder und Familien in Frankfurt-{st}: aktuelle Termine von Gude Laune.",
-            f"Was ist los mit Kindern in {st}? Hier stehen alle Tipps aus Frankfurt-{st}, die bei Gude Laune erschienen sind – Theater, Museen, Feste und Flohmärkte.", ts)
+        info = STADTTEILE.get(st)
+        if len(ts) < 2 and not info: continue
+        if info:
+            intro = "".join(f"<p>{e(x)}</p>" for x in info["intro"])
+            extra = (f'<h2>Mit Kindern {e(im(st))}: Orte, die man kennen sollte</h2><dl class="orte">'
+                     + "".join(f"<dt>{e(n)}</dt><dd>{e(t)}</dd>" for n, t in info["orte"]) + "</dl>"
+                     + (f'<p class="tipp">{info["tipp"]}</p>' if info.get("tipp") else ""))
+            desc = f"Kinder-Events und Familien-Tipps für Frankfurt-{st}: aktuelle Termine, Parks, Spielplätze, Bibliotheken und Museen – jede Woche neu von Gude Laune."
+        else:
+            intro = f"<p>Was ist los mit Kindern {e(im(st))}? Hier stehen alle Tipps aus Frankfurt-{e(st)}, die bei Gude Laune erschienen sind – Theater, Museen, Feste und Flohmärkte.</p>"
+            extra = ""
+            desc = f"Veranstaltungen für Kinder und Familien in Frankfurt-{st}: aktuelle Termine von Gude Laune."
+        seiten[f"stadtteil-{slug(st)}.html"] = dict(kurz=st, titel=f"Kinder-Events {im(st)} – Frankfurt mit Kind", desc=desc,
+            intro=intro, ts=ts, extra=extra, stand=(info or {}).get("stand", ""), art="stadtteil")
+    for datei, r in ratgeber.SEITEN.items():
+        ts = [t for t in alle if r["filter"](t)] if r.get("filter") else None
+        seiten[datei] = dict(kurz=r["kurz"], titel=r["titel"], desc=r["desc"], intro=r["html"], ts=ts, extra="",
+                             stand=r["stand"], art="ratgeber", termine_titel=r.get("termine_titel", "Demnächst"))
     THEMEN.clear()
-    for datei, (kurz, titel, desc, intro, ts) in seiten.items():
-        THEMEN[datei] = (kurz,)
+    for datei, p in seiten.items():
+        ts = p["ts"]
+        THEMEN[datei] = (p["kurz"], max([p.get("stand") or ""] + [t["_von"] for t in (ts or [])]) or heute, p.get("art", "thema"))
+    _sortiert = sorted(THEMEN.items(), key=lambda kv: (["ratgeber", "thema", "stadtteil"].index(kv[1][2]), kv[1][0]))
+    THEMEN.clear(); THEMEN.update(_sortiert)
+    for datei, p in seiten.items():
+        kurz, titel, desc, ts = p["kurz"], p["titel"], p["desc"], p["ts"]
+        intro = p["intro"]
+        termine = "" if ts is None else liste(ts, p.get("termine_titel", "Demnächst"))
+        mehr = weitere_links(datei)
         (ROOT / datei).write_text(f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(titel)} | Gude Laune</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{datei}">{FONTS}
 <style>{RECHT_CSS} .r ul{{list-style:none;padding:0}} .r li{{padding:10px 0;border-bottom:1px solid #D8D2C6;font-size:14px}} .r .alt li{{opacity:.75}}
+.r ul.tipps{{list-style:disc;padding-left:20px}} .r ul.tipps li{{border:0;padding:4px 0;font-size:15px}}
+.orte dt{{font-weight:800;margin-top:12px}} .orte dd{{margin:2px 0 0}} .tipp{{background:#fff;border-left:4px solid {A};padding:10px 14px}}
+.cta{{background:{B};color:#fff;border-radius:8px;padding:14px 16px;margin-top:22px}} .cta a{{color:#fff;font-weight:800}}
+.mehr{{font-size:14px;line-height:1.9}} .mehr a{{margin-right:10px}}
 .dt{{color:{A};font-weight:800}} .st{{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{B}}} .g{{font-size:11px;font-weight:800;color:#fff;background:{B};border-radius:3px;padding:1px 5px}}</style></head>
-<body><div class="r"><a class="logo" href="./">Gude Laune</a><h1>{e(titel)}</h1><p>{e(intro)}</p>{liste(ts)}
-<p style="margin-top:24px"><a href="./">Zur aktuellen Wochenausgabe</a> · <a href="archiv/">Archiv</a></p>
+<body><div class="r"><a class="logo" href="./">Gude Laune</a><h1>{e(titel)}</h1>{intro}{termine}{p.get("extra","")}
+<div class="cta">Jeden Montag die neuen Kinder-Events für Frankfurt aufs Handy: <a href="{WHATSAPP}">WhatsApp-Kanal folgen →</a></div>
+{mehr}
+<p style="margin-top:24px"><a href="./">Zur aktuellen Wochenausgabe</a> · <a href="archiv/">Archiv</a> · <a href="termin-melden.html">Termin melden</a></p>
 <p style="font-size:12px;color:#666">Alle Angaben ohne Gewähr. Maßgeblich sind die Seiten der Veranstalter. · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div>{BEACON}</body></html>""", encoding="utf-8")
 
-def sitemap(archiv_keys):
-    heute = datetime.date.today().isoformat()
-    urls = [(SITE, "weekly", "1.0"), (SITE + "archiv/", "weekly", "0.6")]
-    urls += [(SITE + f, "weekly", "0.8") for f in THEMEN]
-    urls += [(SITE + f"archiv/{k}.html", "yearly", "0.4") for k in archiv_keys]
-    body = "".join(f"<url><loc>{u}</loc><lastmod>{heute}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, c, p in urls)
+TERMIN_STAND = "2026-12-14"
+FORM_ZIEL = "https://formsubmit.co/info@nordend-spieleverleih.de"
+
+def termin_seiten():
+    """Formular 'Termin melden' (Versand per FormSubmit an info@nordend-spieleverleih.de) und Danke-Seite."""
+    stadtteile = sorted(set(STADTTEILE) | {"Bockenheim", "Gallus", "Höchst", "Niederrad", "Rödelheim", "Bonames", "Ginnheim", "Eschersheim", "Fechenheim", "Seckbach", "Riedberg", "Schwanheim", "Sossenheim", "Griesheim", "Preungesheim", "Heddernheim"})
+    opts = "".join(f"<option>{e(x)}</option>" for x in stadtteile) + "<option>Anderer Stadtteil / außerhalb</option>"
+    form = f"""<p>Sie veranstalten etwas für Kinder in Frankfurt – ein Theaterstück, einen Workshop, ein Fest, eine Lesung oder einen Kinderflohmarkt? Oder Sie haben als Mama oder Papa einen Tipp, der bei uns fehlt? Schicken Sie uns den Termin. Jeden Montag erscheint eine neue Ausgabe von Gude Laune, die Eltern in Frankfurter Kita- und Eltern-Gruppen weiterleiten.</p>
+<p>Die Aufnahme ist kostenlos. Wir wählen jede Woche die Termine aus, die am besten zu Familien passen; Vorrang haben Angebote, bei denen Kinder mitmachen, forschen und etwas lernen. Termine bitte mindestens eine Woche vorher melden.</p>
+<form class="tf" action="{FORM_ZIEL}" method="POST">
+<input type="hidden" name="_subject" value="Gude Laune: neuer Termin gemeldet">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="{SITE}termin-danke.html">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name der Veranstaltung *<input name="Veranstaltung" required maxlength="150"></label>
+<div class="zwei"><label>Datum *<input type="date" name="Datum" required></label>
+<label>Uhrzeit<input name="Uhrzeit" placeholder="z. B. 15–17 Uhr" maxlength="60"></label></div>
+<div class="zwei"><label>Stadtteil *<select name="Stadtteil" required><option value="">Bitte wählen</option>{opts}</select></label>
+<label>Ort / Adresse *<input name="Ort" required maxlength="200" placeholder="Name des Ortes, Straße und Hausnummer"></label></div>
+<div class="zwei"><label>Alter<input name="Alter" placeholder="z. B. ab 4 Jahren" maxlength="60"></label>
+<label>Preis<input name="Preis" placeholder="z. B. gratis oder 6 €" maxlength="60"></label></div>
+<label>Link zur Veranstaltung<input type="url" name="Link" placeholder="https://" maxlength="300"></label>
+<label>Kurzbeschreibung *<textarea name="Beschreibung" required rows="5" maxlength="1500" placeholder="Was erwartet die Kinder? Anmeldung nötig?"></textarea></label>
+<div class="zwei"><label>Ihr Name *<input name="Name" required maxlength="100"></label>
+<label>Ihre E-Mail *<input type="email" name="email" required maxlength="150"></label></div>
+<label class="cb"><input type="checkbox" name="Einwilligung" value="ja" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung über den Dienst FormSubmit per E-Mail an Gude Laune übermittelt werden (auch in die USA). Details in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span></label>
+<button class="btn" type="submit">Termin senden</button>
+<p class="klein">* Pflichtfeld. Angaben ohne Gewähr auf Veröffentlichung. Lieber per E-Mail? <a href="mailto:info@nordend-spieleverleih.de?subject=Termin%20f%C3%BCr%20Gude%20Laune">info@nordend-spieleverleih.de</a></p>
+</form>"""
+    css = f"""{RECHT_CSS}
+.tf label{{display:block;font-weight:800;font-size:14px;margin:12px 0 0}}
+.tf input,.tf select,.tf textarea{{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #BDB6A8;border-radius:6px;font:inherit;font-weight:400;background:#fff}}
+.tf .zwei{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+.tf .cb{{font-weight:400;display:flex;gap:10px;align-items:flex-start}} .tf .cb input{{width:auto;margin-top:4px}}
+.tf .hp{{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}}
+.btn{{margin-top:16px;background:{B};color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 22px;border:0;border-radius:8px;cursor:pointer}}
+.klein{{font-size:12.5px;color:#555}}
+@media (max-width:640px){{.tf .zwei{{grid-template-columns:1fr;gap:0}}}}"""
+    def seite(titel, desc, body, robots):
+        return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titel)} | Gude Laune</title><meta name="description" content="{e(desc)}">{robots}{FONTS}<style>{css}</style></head>
+<body><div class="r"><a class="logo" href="./">Gude Laune</a>{body}
+<p style="margin-top:24px"><a href="./">Zur aktuellen Wochenausgabe</a> · <a href="archiv/">Archiv</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div>{BEACON}</body></html>"""
+    (ROOT / "termin-melden.html").write_text(seite("Kinder-Event melden – Termin für Frankfurt eintragen",
+        "Sie veranstalten etwas für Kinder in Frankfurt? Melden Sie Ihren Termin kostenlos für Gude Laune, die Wochenzeitung für Frankfurter Familien.",
+        "<h1>Termin melden</h1>" + form, f'<link rel="canonical" href="{SITE}termin-melden.html">'), encoding="utf-8")
+    (ROOT / "termin-danke.html").write_text(seite("Danke für Ihren Termin", "Danke für Ihren Termin.",
+        f"""<h1>Danke!</h1><p>Ihr Termin ist bei uns angekommen. Wir schauen ihn uns für die nächste Ausgabe an und melden uns bei Rückfragen per E-Mail.</p>
+<p>Damit Sie sehen, wann Ihr Termin erscheint: <a href="{WHATSAPP}">Folgen Sie Gude Laune im WhatsApp-Kanal</a> – jeden Montag um 9:30 Uhr kommt die neue Ausgabe.</p>""",
+        '<meta name="robots" content="noindex">'), encoding="utf-8")
+
+def sitemap(archiv_keys, archiv_von):
+    """lastmod = echtes Datum der letzten inhaltlichen Änderung, nicht das Build-Datum."""
+    neu = max([D["von"]] + list(archiv_von.values()))
+    urls = [(SITE, D["von"], "weekly", "1.0"), (SITE + "archiv/", neu, "weekly", "0.6"),
+            (SITE + "termin-melden.html", TERMIN_STAND, "yearly", "0.5")]
+    urls += [(SITE + f, v[1], "weekly", "0.9" if v[2] == "ratgeber" else "0.8") for f, v in THEMEN.items()]
+    urls += [(SITE + f"archiv/{k}.html", archiv_von[k], "yearly", "0.4") for k in archiv_keys]
+    body = "".join(f"<url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, m, c, p in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /ausgabe.html\nDisallow: /data/\nDisallow: /build/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
 
@@ -450,18 +555,20 @@ def archivieren(png_vorhanden):
     themen_seiten(ausgaben)
     eintraege = []
     keys = []
+    archiv_von = {}
     for f in sorted(arch.glob("*.json"), reverse=True):
         D = json.loads(f.read_text(encoding="utf-8"))
         k = f.stem
         png = f"archiv/{k}.png" if (arch / f"{k}.png").exists() else "ausgabe.png"
-        keys.append(k)
+        keys.append(k); archiv_von[k] = D["von"]
         (arch / f"{k}.html").write_text(seite_web(base="../", png=png, canonical=f"{SITE}archiv/{k}.html"), encoding="utf-8")
         von, bis = d(D["von"]), d(D["bis"])
         sa = D["wochenende"]["samstag"]["titel"]; so = D["wochenende"]["sonntag"]["titel"]
         eintraege.append(f'<li><a href="archiv/{k}.html"><b>Ausgabe {D["nr"]} / {D["jahr"]}</b> · {von.day}.{von.month}. – {bis.day}.{bis.month}.{bis.year}</a><br><span>Wochenende: {e(sa)} · {e(so)}</span></li>')
     D = aktuell
     (ROOT / "index.html").write_text(seite_web(), encoding="utf-8")  # neu, damit die Themen-Links drin sind
-    sitemap(keys)
+    termin_seiten()
+    sitemap(keys, archiv_von)
     liste = "".join(eintraege)
     (arch / "index.html").write_text(f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="../"><title>Archiv – Gude Laune</title><link rel="canonical" href="https://gude-laune.de/archiv/"><meta name="description" content="Alle bisherigen Ausgaben von Gude Laune, der Wochenzeitung für Frankfurter Familien.">{FONTS}
