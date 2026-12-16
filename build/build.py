@@ -14,6 +14,7 @@ import json, urllib.parse, sys, datetime, html, re, urllib.request, hashlib
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import motive
+import illustrationen
 import ratgeber
 import partner
 
@@ -28,7 +29,7 @@ LOGO = "#14452F"  # Dunkelgrün aus dem Profilbild (Schriftzug Gude Laune)
 WD = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
 WDS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 MON = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
-e = lambda s: html.escape(str(s or ""))
+e = lambda s: html.escape(str(s or "")).replace(" €", "\u00a0€")  # Betrag und € nie trennen
 d = datetime.date.fromisoformat
 
 # ---------------------------------------------------------------- Wetter
@@ -103,7 +104,7 @@ def wetterleiste():
     return "".join(out)
 
 def wochenend_spalte(tag, ev, dt):
-    weitere = "".join(f'<div class="more">{motive.icon(x, 30)}<div class="mt">{link(x, e(x["titel"]))}{(" <span style='font-weight:600;color:#666;font-size:13px'>· " + e(x["stadtteil"]) + "</span>") if x.get("stadtteil") else ""}</div><div class="mx">{e(x["text"])}</div></div>' for x in ev.get("weitere", []))
+    weitere = "".join(f'<div class="more">{illustrationen.bild(x, D, illustrationen.zuordnen(D), "kl")}<div class="mt">{link(x, e(x["titel"]))}{(" <span style='font-weight:600;color:#666;font-size:13px'>· " + e(x["stadtteil"]) + "</span>") if x.get("stadtteil") else ""}</div><div class="mx">{e(x["text"])}</div></div>' for x in ev.get("weitere", []))
     bild = (f'<div class="pic"><img src="{e(ev["bild"])}" alt="{e(ev["titel"])}"></div><div class="credit">{e(ev.get("bildquelle"))}</div>'
             if ev.get("bild") else f'<div class="pic">{motive.illustration(ev)}</div><div class="credit">Illustration: Gude Laune</div>')
     return (f'<div class="wcol"><div class="k acc">{tag} · {e(ev["stadtteil"])}</div>{bild}'
@@ -112,7 +113,7 @@ def wochenend_spalte(tag, ev, dt):
 
 def woche_eintrag(ev):
     dt = d(ev["datum"])
-    return (f'<div class="wk">{motive.icon(ev, 32)}<div class="k blue">{WD[dt.weekday()]} · {e(ev["stadtteil"])}</div>'
+    return (f'<div class="wk">{illustrationen.bild(ev, D, illustrationen.zuordnen(D), "gr")}<div class="k blue">{WD[dt.weekday()]} · {e(ev["stadtteil"])}</div>'
             f'<div class="kh">{link(ev, e(ev["titel"]))}{gratis(ev.get("gratis"))}</div><div class="kx">{e(ev["text"])}</div></div>')
 
 def flohmarkt():
@@ -137,7 +138,9 @@ def zeitung():
     woche = D["woche"]
     half = (len(woche) + 1) // 2
     hinweis_wetter = "" if D.get("wetter_echt") else "Wetter: Beispielwerte · "
-    return f'''<div class="paper">
+    neu = D["von"] >= illustrationen.AB
+    ki = "Illustrationen: mit KI erstellt · " if illustrationen.zuordnen(D) else ""
+    return f'''<div class="paper{" neu" if neu else ""}">
 <div class="mast">
 <div class="ear"><div class="k blue">Diese Woche</div><div class="ex">{n_tipps} Tipps,<br>davon {n_gratis} gratis</div></div>
 <div class="logo-wrap"><div class="logo">Gude Laune</div><div class="claim">Die Wochenzeitung für Frankfurter Familien</div></div>
@@ -154,7 +157,7 @@ def zeitung():
 <div class="wkgrid"><div>{"".join(woche_eintrag(x) for x in woche[:half])}</div><div>{"".join(woche_eintrag(x) for x in woche[half:])}{flohmarkt()}</div></div>
 </div>
 {anzeige()}
-<div class="foot"><span>Alle Termine: gude-laune.de</span><span>{hinweis_wetter}Angaben ohne Gewähr</span></div>
+<div class="foot"><span>Alle Termine: gude-laune.de</span><span>{hinweis_wetter}{ki}Angaben ohne Gewähr</span></div>
 </div>'''
 
 CSS = f'''
@@ -186,7 +189,7 @@ a{{color:inherit;text-decoration:none}}
 .t{{font-size:13.5px;line-height:1.45;margin-top:4px}}
 .more{{border-top:1px dashed #B9B3A6;margin-top:10px;padding-top:8px}} .mt{{font-weight:800;font-size:16px;line-height:1.2}} .mx{{font-size:13px;line-height:1.4}}
 .mo{{float:right;margin:0 0 2px 8px}} .pic .illu{{width:100%;height:120px;display:block}}
-.gratis{{font-size:11px;font-weight:800;color:#fff;background:{B};border-radius:3px;padding:2px 6px;vertical-align:3px;letter-spacing:.04em}}
+{illustrationen.CSS}.gratis{{font-size:11px;font-weight:800;color:#fff;background:{B};border-radius:3px;padding:2px 6px;vertical-align:3px;letter-spacing:.04em}}
 .week{{margin-top:14px;margin-bottom:10px}}
 .weekhead{{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid #161616;padding-bottom:4px}} .weekhead .h{{font-weight:800;font-size:19px}}
 .wkgrid{{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}}
@@ -234,17 +237,17 @@ def seite_bild():
 body{{width:800px}} .paper{{width:800px;min-height:1130px}}</style></head><body>{zeitung()}{EINPASSEN}</body></html>'''
 
 # Die Zeitungsseite ist 800 px breit und mindestens 1130 px hoch; bei viel Text wächst sie mit
-# (bis 1360 px). Erst darüber werden Bilder flacher und Schriften etwas kleiner.
+# (bis 1360 px, ab Ausgabe 52/2026 mit Illustrationen bis 1480 px). Erst darüber werden Bilder flacher und Schriften etwas kleiner.
 EINPASSEN = '''<script>window.einpassen=function(){
 var p=document.querySelector('.paper'),ft=document.querySelector('.foot')||document.querySelector('.anz');
-function voll(){return p.getBoundingClientRect().height>1360;}
+function voll(){return p.getBoundingClientRect().height>(p.classList.contains('neu')?1480:1360);}
 var els=[].slice.call(document.querySelectorAll('.t,.mx,.kx,.fx,.mt,.kh,.wh,.fh'));
 var orig=els.map(function(x){if(!x.dataset.fs)x.dataset.fs=parseFloat(getComputedStyle(x).fontSize);return +x.dataset.fs;});
 els.forEach(function(x,i){x.style.fontSize=orig[i]+'px';});
 document.querySelectorAll('.pic,.pic img,.pic .illu').forEach(function(x){x.style.height='';});
 var n=0;
 while(voll()&&n<12){n++;
- if(n<=3){document.querySelectorAll('.pic,.pic img,.pic .illu').forEach(function(x){x.style.height=(120-n*10)+'px';});continue;}
+ if(n<=3){document.querySelectorAll('.pic,.pic img,.pic .illu').forEach(function(x){x.style.height=((p.classList.contains('neu')?165:120)-n*10)+'px';});continue;}
  var f=1-0.02*(n-3);els.forEach(function(x,i){x.style.fontSize=(orig[i]*f)+'px';});}
 document.body.setAttribute('data-einpassen',n);return voll()?-n:n;};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){window.einpassen();});</script>'''
@@ -291,7 +294,7 @@ IMPRESSUM = """<h1>Impressum</h1>
 <h2>Hinweis zu den Terminen</h2>
 <p>Alle Termine werden sorgfältig recherchiert, trotzdem ohne Gewähr. Maßgeblich sind die Angaben der jeweiligen Veranstalter, auf deren Seiten wir verlinken. Für die Inhalte verlinkter Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
 <h2>Bildnachweise</h2>
-<p>Fotos zu Veranstaltungen stammen, soweit angegeben, von Wikimedia Commons und stehen unter der jeweils genannten freien Lizenz (Urheber und Lizenz stehen direkt am Bild). Produktfotos: Nordend-Spieleverleih.</p>"""
+<p>Fotos zu Veranstaltungen stammen, soweit angegeben, von Wikimedia Commons und stehen unter der jeweils genannten freien Lizenz (Urheber und Lizenz stehen direkt am Bild). Produktfotos: Nordend-Spieleverleih. Die Illustrationen im Kinderbuch-Stil sind mit KI erstellt.</p>"""
 
 DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <p>Stand: Dezember 2026</p>

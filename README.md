@@ -23,11 +23,32 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `data/spiele.json` – alle Spiele des Spieleverleihs für das wechselnde Werbebanner (alle 5 Sekunden ein anderes Spiel, nur auf der Webseite). Fotos lädt der Bau nach `produkte/spiele/`.
 - Teilen-Button mit Menü (WhatsApp, Facebook, Telegram, E-Mail, Link kopieren, am Handy: Wochenbild direkt teilen)
 - `data/bilder.json` + `img/bib/` – Bildbibliothek: frei lizenzierte Fotos (Wikimedia Commons) von Orten, die oft vorkommen (Museen, Parks, Palmengarten, Zoo, Oper …), mit Urheber und Lizenz. Für die Wochenend-Haupt-Tipps zuerst hier nachsehen.
-- `build/motive.py` – eigene Illustrationen (SVG): Jeder Tipp bekommt automatisch ein kleines Motiv (Laterne, Theater, Dino, Teddy …), passend zu Titel und Text. Optional per `"motiv": "<name>"` im Eintrag festlegen. Hat ein Wochenend-Tipp kein Foto, erscheint eine große Illustration.
+- `build/illustrationen.py` + `data/illustrationen.json` + `img/illu/` – Illustrationen der kleinen Tipps (ab Ausgabe 52/2026, siehe „Bilder-Regel“).
+- `build/motive.py` – Piktogramme (SVG), seit Ausgabe 52 nur noch Rückfall: Jeder Tipp bekommt automatisch ein kleines Motiv (Laterne, Theater, Dino, Teddy …), passend zu Titel und Text. Optional per `"motiv": "<name>"` im Eintrag festlegen. Hat ein Wochenend-Tipp kein Foto, erscheint eine große Illustration.
 - Das Wochenbild ist 800 px breit und mindestens 1130 px hoch; bei viel Text wird es länger (bis 1360 px), damit Anzeige und Fußzeile nie abgeschnitten werden.
 
+## Bilder-Regel (vom Herausgeber, 16.12.2026) – gilt für jede Ausgabe
+1. **Wochenend-Haupt-Tipps: echtes, aktuelles Foto, das die VERANSTALTUNG zeigt** – nicht nur den Ort und nie in der falschen Jahreszeit (keine grünen Palmen zu den Winterlichtern, kein Sommerpark im Dezember). Zuerst `data/bilder.json`, dann gezielt Wikimedia Commons nach Veranstaltungsname + Jahr (z. B. „Winterlichter Palmengarten“, „Frankfurter Weihnachtsmarkt 2026“), neueste Aufnahmen zuerst. Nur CC0, gemeinfrei, CC BY, CC BY-SA. Keine erkennbaren Gesichter. Keine KI-Fotos.
+2. **Alle kleinen Tipps: eigene Illustration statt Piktogramm**, jede Woche passend zu den Terminen gezeichnet. Ein Canva-KI-Bild pro Woche reicht: ein Bogen mit 4×2 Feldern = 8 Motive. Im Eintrag `"illu": "<id>"` setzen.
+3. Kein KI-Guthaben? Dann passende Motive aus `data/illustrationen.json` wiederverwenden (geht auch automatisch über die Stichworte); was übrig bleibt, zeigt das Piktogramm auf einer Farbkachel. Die Ausgabe erscheint immer.
+4. Unten steht automatisch „Illustrationen: mit KI erstellt“. Nicht entfernen.
+
+**Ablauf Bogen:** Canva `generate-image` (Seitenverhältnis `LANDSCAPE_2_1`, Stilvorlage = Media-ID aus `stil_vorlage_canva` in `data/illustrationen.json`) → in voller Auflösung holen → `python build/illu_schneiden.py bogen.png 4x2 id1 … id8` → jedes Motiv ansehen → in `data/illustrationen.json` eintragen (id, datei, motiv, stichworte, monate, erste_ausgabe).
+
+**Stil-Prompt (immer wörtlich gleich, nur die 8 Motive austauschen):**
+> A clean 4 columns by 2 rows grid of eight separate square editorial illustrations, all exactly equal size, separated by plain cream gutters, no text, no letters, no numbers anywhere. All eight share exactly the same consistent style as the reference image: hand-made gouache and linocut print look like illustrations in a quality 1960s European children's picture book, visible paper grain, flat shapes, slightly imperfect edges, limited palette of warm cream, deep navy blue, coral red, dark forest green and mustard yellow. Warm, charming, calm, not glossy, not 3D. One clear large subject per square so it still reads at thumbnail size. Children with very simplified faces or seen from behind. No logos, no known characters, no real people. Row 1: (1) … (2) … (3) … (4) … Row 2: (5) … (6) … (7) … (8) …
+
+## Abwechslungs-Regel (vom Herausgeber, 16.12.2026) – gilt für jede Ausgabe
+Auslöser: Die TechnoTHEK war in 6 von 7 Ausgaben, die KiBi mit bis zu 3 Tipps in einer Ausgabe.
+- **Dasselbe Angebot höchstens alle 4 Wochen** – auch unter anderem Titel (TechnoTHEK, Vorlesegeschichten, Kinderbibliothek, offene Werkstätten, Dauerausstellungen, Kinder-Weihnachtsmarkt …).
+- **Pro Ausgabe höchstens ein Tipp vom selben Ort/Veranstalter.**
+- Möglichst: kein Ort in drei Ausgaben hintereinander, höchstens 2 Tipps pro Thema, mindestens 5 verschiedene Stadtteile, wechselnde Flohmärkte.
+- **Lieber ein neuer, einmaliger Termin als ein bewährtes Dauerangebot.** Die Abwechslung geht auch vor der Robotik-Priorität: Neue oder besondere Robotik-/Coding-/KI-Termine haben weiter Vorrang, das wöchentliche Dauerangebot nicht.
+- Ausnahmen nur für Merkliste, Orangerie und einmalige Sonderprogramme, im Eintrag begründet mit `"ausnahme": "…"`.
+- Prüfung: `python build/abwechslung.py --gesperrt JJJJ-MM-TT` (Montag der neuen Woche) zeigt, was pausiert; `python build/abwechslung.py` prüft die fertige Ausgabe und muss **0 Fehler** melden.
+
 ## Redaktionelle Leitlinie
-Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster Stelle Robotik, Coding und KI für Kinder, danach Mitmachen, Forschen, Lesen, Kreativ-Workshops, Natur und Sprache. Konzerte, reine Unterhaltung und Dauerangebote, die ohnehin jede Woche stattfinden, nur als Lückenfüller.
+Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster Stelle Robotik, Coding und KI für Kinder, danach Mitmachen, Forschen, Lesen, Kreativ-Workshops, Natur und Sprache. Konzerte, reine Unterhaltung und Dauerangebote, die ohnehin jede Woche stattfinden, nur als Lückenfüller und nur nach der Abwechslungs-Regel.
 
 **Saison-Regel (vom Herausgeber):** In den Wochen vor großen Festen haben saisonale Familien-Events Vorrang und kommen auf jeden Fall in die Ausgabe – im Dezember alles rund um Weihnachten (Kinder-Weihnachtsmärkte, Plätzchenbacken, Nikolaus- und Weihnachtsmann-Aktionen, Weihnachtsbaum-Aktionen, Lichter-Events wie die Winterlichter im Palmengarten, Sonderfahrten mit Dampflok oder historischer Straßenbahn), vor Ostern Oster-Events, vor St. Martin Laternenumzüge und Martinsfeuer, dazu Fasching, Halloween usw.
 

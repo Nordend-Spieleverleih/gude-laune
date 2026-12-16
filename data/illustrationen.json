@@ -1,0 +1,110 @@
+{
+ "_info": "Illustrations-Bibliothek im Gude-Laune-Stil (mit KI erstellt). Je Ausgabe werden die kleinen Tipps mit \"illu\": \"<id>\" verknüpft. monate = nur in diesen Monaten automatisch verwenden. Stil-Prompt und Ablauf: README.md, Abschnitt „Bilder-Regel“.",
+ "stil_vorlage_canva": "MAHd4h1lqZo",
+ "illustrationen": [
+  {
+   "id": "mitsingen-schiff",
+   "datei": "img/illu/mitsingen-schiff.jpg",
+   "motiv": "Mitsingen mit Gitarre auf dem Schiff, Kinder mit Wollmützen",
+   "stichworte": [
+    "mitmach-konzert",
+    "mitmachkonzert",
+    "mitsing",
+    "kinderlieder",
+    "singen",
+    "gitarre",
+    "konzert"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "lesen-lampe",
+   "datei": "img/illu/lesen-lampe.jpg",
+   "motiv": "Kind liest ein großes Bilderbuch unter der Leselampe",
+   "stichworte": [
+    "kinderbibliothek",
+    "bibliothek",
+    "bücher",
+    "lesen",
+    "vorlese",
+    "storytime",
+    "lesung"
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "bilderbuchkino",
+   "datei": "img/illu/bilderbuchkino.jpg",
+   "motiv": "Bilderbuchkino: Projektor, verschneiter Briefkasten, Kinder von hinten",
+   "stichworte": [
+    "bilderbuchkino",
+    "kinderkino",
+    "kino",
+    "film"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "maerchenbuehne",
+   "datei": "img/illu/maerchenbuehne.jpg",
+   "motiv": "Theaterbühne mit Königin und Schloss",
+   "stichworte": [
+    "schneekönigin",
+    "märchen",
+    "theater",
+    "bühne",
+    "oper",
+    "ballett"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "roboter-bauen",
+   "datei": "img/illu/roboter-bauen.jpg",
+   "motiv": "Zwei Kinder bauen einen Roboter",
+   "stichworte": [
+    "robot",
+    "technothek",
+    "coding",
+    "programmier",
+    "technik",
+    "mint"
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "weihnachtssingen",
+   "datei": "img/illu/weihnachtssingen.jpg",
+   "motiv": "Weihnachtssingen im Stadion mit Tannenbaum",
+   "stichworte": [
+    "weihnachtssingen",
+    "weihnachtslieder",
+    "adventssingen"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    12
+   ]
+  }
+ ]
+}

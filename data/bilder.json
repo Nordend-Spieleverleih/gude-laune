@@ -334,6 +334,39 @@
     "schlittschuh"
    ],
    "bildquelle": "Foto: Dontworry, CC BY-SA 3.0, Wikimedia Commons"
+  },
+  {
+   "id": "palmengarten-winterlichter",
+   "datei": "img/bib/palmengarten-winterlichter.jpg",
+   "ort": "Palmengarten, Winterlichter (Saison 2025/26)",
+   "stadtteil": "Westend",
+   "stichworte": [
+    "winterlichter",
+    "palmengarten",
+    "lichter",
+    "lichtkunst"
+   ],
+   "saison": "winter",
+   "bildquelle": "Foto: Dr. Thomas Liptak, CC BY-SA 4.0 (Zuschnitt), Wikimedia Commons",
+   "commons": "File:Frankfurt am Main - Palmengarten - Winterlichter (2025-2026) 06.jpg",
+   "breite": 900,
+   "hoehe": 470
+  },
+  {
+   "id": "weihnachtsmarkt-karussell",
+   "datei": "img/bib/weihnachtsmarkt-karussell.jpg",
+   "ort": "Frankfurter Weihnachtsmarkt, Karussell am Römerberg (2026)",
+   "stadtteil": "Altstadt",
+   "stichworte": [
+    "weihnachtsmarkt",
+    "karussell",
+    "römerberg"
+   ],
+   "saison": "weihnachten",
+   "bildquelle": "Foto: Dr. Thomas Liptak, CC BY-SA 4.0 (Zuschnitt), Wikimedia Commons",
+   "commons": "File:Frankfurter Weihnachtsmarkt 2026 (carousel).jpg",
+   "breite": 780,
+   "hoehe": 375
   }
  ]
 }
