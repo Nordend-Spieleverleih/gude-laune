@@ -165,7 +165,7 @@ def plan():
     kopf = f'Gude Laune Nr. {D["nr"]}: die Kinder-Tipps für Frankfurt vom {datum(D["von"], False)} bis {datum(D["bis"], False)}.\n\n{zeilen}\n\n'
     posts = [{"art": "karussell", "kanal": "instagram", "zeit": utc(start),
               "bilder": [f"{BASIS}{KEY}-woche.jpg"] + [f"{BASIS}{t}.jpg" for t, _ in alle],
-              "text": kopf + f"Alle Uhrzeiten und Links: Link in der Bio. Gern in die Kita-Gruppe weiterleiten!\n\n{tags}"},
+              "text": kopf + f"Alle Uhrzeiten und Links: gude-laune.de/heute (Link in der Bio). Gern in die Kita-Gruppe weiterleiten!\n\n{tags}"},
              {"art": "fotos", "kanal": "facebook", "zeit": utc(start),
               "bilder": [f"{BASIS}{KEY}-woche.jpg"] + [f"{BASIS}{t}.jpg" for t, _ in alle],
               "text": kopf + "Alle Uhrzeiten und Links: https://gude-laune.de/heute"}]
@@ -178,7 +178,7 @@ def plan():
     links = "\n".join(f'{x["titel"]}: {x["link"]}' for _, evs in we for x in evs if x.get("link"))
     fr = utc(d(D["bis"]) - datetime.timedelta(2))
     b = [f"{BASIS}{t}.jpg" for t, _ in we]
-    posts += [{"art": "karussell", "kanal": "instagram", "zeit": fr, "bilder": b, "text": f"{txt}\n\nLinks zu allen Tipps: Link in der Bio.\n\n{tags}"},
+    posts += [{"art": "karussell", "kanal": "instagram", "zeit": fr, "bilder": b, "text": f"{txt}\n\nAlle Links: gude-laune.de/heute (Link in der Bio)\n\n{tags}"},
               {"art": "fotos", "kanal": "facebook", "zeit": fr, "bilder": b, "text": f"{txt}\n\nLinks:\n{links}"}]
     (OUT / f"plan-{KEY}.json").write_text(json.dumps({"ausgabe": KEY, "posts": posts}, ensure_ascii=False, indent=1), encoding="utf-8")
 
