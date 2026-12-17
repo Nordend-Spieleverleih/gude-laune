@@ -27,6 +27,12 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `build/motive.py` – Piktogramme (SVG), seit Ausgabe 52 nur noch Rückfall: Jeder Tipp bekommt automatisch ein kleines Motiv (Laterne, Theater, Dino, Teddy …), passend zu Titel und Text. Optional per `"motiv": "<name>"` im Eintrag festlegen. Hat ein Wochenend-Tipp kein Foto, erscheint eine große Illustration.
 - Das Wochenbild ist 800 px breit und mindestens 1130 px hoch; bei viel Text wird es länger (bis 1360 px), damit Anzeige und Fußzeile nie abgeschnitten werden.
 
+## Tages-Posts (vom Herausgeber, 17.12.2026)
+- `build/tage.py` erzeugt nach jedem Bau: Tages-Storys (1080×1920), Karussell (Wochenüberblick + ein Bild je Tag, 1080×1350), `social/tage/plan-JJJJ-NN.json` (was wann mit welchem Text) und `heute.html`.
+- Rhythmus: alles sonntags vorbereiten; sonntags 19 Uhr Karussell, täglich 19 Uhr die Story für den NÄCHSTEN Tag, freitags 19 Uhr zusätzlich „Das Wochenende“. WhatsApp postet der Herausgeber selbst.
+- `https://gude-laune.de/heute` ist der feste Link für die Instagram-Bio (zeigt immer die aktuellen Tage mit allen Links, nie ändern).
+- Meldet `tage.py` „läuft über“: Texte des Tages kürzen.
+
 ## Bilder-Regel (vom Herausgeber, 16.12.2026) – gilt für jede Ausgabe
 1. **Wochenend-Haupt-Tipps: echtes, aktuelles Foto, das die VERANSTALTUNG zeigt** – nicht nur den Ort und nie in der falschen Jahreszeit (keine grünen Palmen zu den Winterlichtern, kein Sommerpark im Dezember). Zuerst `data/bilder.json`, dann gezielt Wikimedia Commons nach Veranstaltungsname + Jahr (z. B. „Winterlichter Palmengarten“, „Frankfurter Weihnachtsmarkt 2026“), neueste Aufnahmen zuerst. Nur CC0, gemeinfrei, CC BY, CC BY-SA. Keine erkennbaren Gesichter. Keine KI-Fotos.
 2. **Alle kleinen Tipps: eigene Illustration statt Piktogramm**, jede Woche passend zu den Terminen gezeichnet. Ein Canva-KI-Bild pro Woche reicht: ein Bogen mit 4×2 Feldern = 8 Motive. Im Eintrag `"illu": "<id>"` setzen.

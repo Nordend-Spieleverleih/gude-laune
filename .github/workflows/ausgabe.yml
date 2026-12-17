@@ -25,6 +25,8 @@ jobs:
         run: python build/build.py --wetter --fonts --bilder --png
       - name: Social-Media-Bilder und Bildtext (Instagram/Facebook)
         run: python build/social.py
+      - name: Tagesbilder, Post-Plan und Link-Seite /heute
+        run: python build/tage.py
       - name: Ergebnis speichern
         run: |
           git config user.name "gude-laune-bot"
