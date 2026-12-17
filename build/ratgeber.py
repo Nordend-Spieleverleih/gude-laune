@@ -30,7 +30,7 @@ KINDERGEBURTSTAG = f"""
 <li><b>Für Grundschulkinder:</b> <a href="{NV}cornhole-spielregeln/">Cornhole</a>, <a href="{NV}leitergolf-spielregeln/">Leitergolf</a>, Mölkky, Kubb und <a href="{NV}jenga-spielregeln/">Riesen-Jenga</a>.</li>
 <li><b>Für Größere:</b> <a href="{NV}spikeball-spielregeln/">Spikeball</a>, <a href="{NV}stakk-spielregeln/">STAKK</a> oder eine Schnitzeljagd mit Rätseln.</li>
 </ul>
-<p>Wer die großen Outdoor-Spiele nicht selbst kaufen will: Der <a href="{NV}spieleauswahl/">Nordend-Spieleverleih</a> verleiht Cornhole, Mölkky, Kubb, Riesen-Jenga und mehr als Paket für Geburtstag und Gartenfest, ab 75 €, mit Abholung im Nordend oder Lieferung.</p>
+<p>Wer die großen Outdoor-Spiele nicht selbst kaufen will: Der Nordend-Spieleverleih verleiht Cornhole, Mölkky, Kubb, Riesen-Jenga und mehr als Paket, ab 75 €, mit Abholung im Nordend oder Lieferung in den Park. Welche Spiele in welchem Alter passen und wie der Nachmittag ablaufen kann, steht hier: <a href="{NV}kindergeburtstag-frankfurt/">Spiele mieten für den Kindergeburtstag in Frankfurt</a>.</p>
 
 <h2>Schnitzeljagd im Park</h2>
 <p>Eine Schnitzeljagd ist der Klassiker für Kinder ab etwa 5 Jahren. Für zwei Frankfurter Parks gibt es fertige Hefte zum Ausdrucken, mit Stationen, Rätseln und Lösungen für die Eltern: <a href="{NV}schnitzeljagd/">Schnitzeljagd Günthersburgpark und Wasserpark</a>, je 12,90 € als PDF. Ausdrucken, Stifte einpacken, los geht's.</p>
@@ -69,7 +69,7 @@ SEITEN = {
         "kurz": "Kindergeburtstag",
         "titel": "Kindergeburtstag in Frankfurt – Ideen, Orte und Spiele",
         "desc": "Kindergeburtstag in Frankfurt feiern: die besten Parks, Spiele für jedes Alter, Schnitzeljagd zum Ausdrucken, Museen für drinnen und eine Checkliste.",
-        "stand": "2026-12-14",
+        "stand": "2026-12-17",
         "html": KINDERGEBURTSTAG,
         "filter": None,
     },

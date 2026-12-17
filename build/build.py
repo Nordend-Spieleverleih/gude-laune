@@ -671,7 +671,7 @@ body{{background:#E9E4D8}}
  .anz{{grid-template-columns:110px 1fr}} .banners{{grid-template-columns:1fr}} .sharemenu{{left:auto;right:0;transform:none}} .wrap{{padding:10px 8px 30px}}
 }}
 </style></head><body><div class="wrap">
-<a class="strip" href="https://nordend-spieleverleih.de/">Kindergeburtstag oder Sommerfest geplant? <b>Outdoor-Spiele ausleihen beim Nordend-Spieleverleih →</b></a>
+<a class="strip" href="https://nordend-spieleverleih.de/kindergeburtstag-frankfurt/">Kindergeburtstag in Frankfurt geplant? <b>Spiele ausleihen beim Nordend-Spieleverleih →</b></a>
 {zeitung()}
 <div class="dl"><a class="btn" href="{png}" download>Wochenbild herunterladen</a><a class="btn alt" href="{WHATSAPP}">WhatsApp-Kanal folgen</a>{teilen_menue(canonical, png)}</div>
 {banner()}
