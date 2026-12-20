@@ -1,59 +1,65 @@
 {
-  "nr": 51,
+  "nr": 52,
   "jahr": 2026,
-  "von": "2026-12-14",
-  "bis": "2026-12-20",
-  "anzeige": "cornhole",
+  "von": "2026-12-21",
+  "bis": "2026-12-27",
+  "anzeige": "moelkky",
   "wochenende": {
     "samstag": {
-      "stadtteil": "Westend",
-      "titel": "Winterlichter im Palmengarten",
+      "stadtteil": "Bornheim",
+      "titel": "Great Christmas Circus",
       "gratis": false,
-      "drinnen": false,
-      "text": "Leuchtende Lichtkunst im abendlichen Park, 17–21 Uhr, Tickets mit Zeitfenster; 6–17 J. 5 €, unter 6 frei.",
-      "link": "https://www.palmengarten.de/de/index.html",
-      "bild": "img/bib/palmengarten-winterlichter.jpg",
-      "bildquelle": "Foto: Dr. Thomas Liptak, CC BY-SA 4.0 (Zuschnitt), Wikimedia Commons",
+      "drinnen": true,
+      "text": "Weihnachtszirkus von Carl Busch am Festplatz Ratsweg, am 2. Feiertag 15 & 18.30 Uhr, ab 21,50 €; unter 3 frei.",
+      "link": "https://www.mvp.de/frankfurt-am-main/veranstaltungen/great-christmas-circus-frankfurt-2026-27-circus-carl-busch/",
+      "bild": "img/bib/circus-carl-busch.jpg",
+      "bildquelle": "Foto: www.sommer-in-hamburg.de, CC BY-SA 2.0 (Zuschnitt), Wikimedia Commons",
+      "ort": "Circus Carl Busch",
       "motiv": "weihnacht",
       "weitere": [
         {
-          "titel": "Vorlesegeschichten",
-          "stadtteil": "Bornheim",
-          "text": "Spannende und lustige Geschichten in der KiBi, 12.30 Uhr, ab 4, gratis, ohne Anmeldung.",
-          "link": "https://kuckuck-magazin.de/events/vorlesegeschichten/?occ_dtstart=2026-12-19t12:30",
-          "gratis": true,
+          "titel": "Hänsel und Gretel",
+          "stadtteil": "Innenstadt",
+          "text": "Märchenoper zum letzten Mal in dieser Spielzeit, Opernhaus, 18 Uhr – nur noch Restkarten.",
+          "link": "https://oper-frankfurt.de/de/spielplan/haensel-und-gretel_5/?id_datum=4841",
+          "gratis": false,
           "drinnen": true,
-          "motiv": "buch"
+          "ort": "Oper Frankfurt",
+          "illu": "maerchenbuehne",
+          "ausnahme": "Jahreskalender-Highlight (Weihnachtsmärchen der Oper, letzte Vorstellung)"
         },
         {
-          "titel": "hr3 Weihnachtssingen",
-          "stadtteil": "Niederrad",
-          "text": "Weihnachtslieder mitsingen im Deutsche Bank Park, Einlass 16, Beginn 17.30 Uhr; unter 4 frei.",
-          "link": "https://www.deutschebankpark.de/",
-          "gratis": false,
-          "drinnen": false,
-          "motiv": "weihnacht"
+          "titel": "Familienführung zum Mitmachen",
+          "stadtteil": "Innenstadt",
+          "text": "Jüdisches Museum mit Spiel und Geschichten, 11 Uhr, gratis zum SaTOURday, Online-Anmeldung.",
+          "link": "https://www.juedischesmuseum.de/besuch/detail/familienfuehrung-im-juedischen-museum-satourday-4",
+          "gratis": true,
+          "drinnen": true,
+          "ort": "Jüdisches Museum",
+          "motiv": "museum"
         }
       ]
     },
     "sonntag": {
-      "stadtteil": "Altstadt",
-      "titel": "Kinder-Weihnachtsmarkt",
+      "stadtteil": "Bad Homburg",
+      "titel": "Eiswinter im Kurpark",
       "gratis": false,
       "drinnen": false,
-      "text": "Märchen auf dem Weihnachtsschiff am Eisernen Steg (13 & 15 Uhr), Bastelstube 12–19 Uhr: Karten gratis, Kerzen 5 €.",
-      "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
-      "bild": "img/bib/weihnachtsmarkt-karussell.jpg",
-      "bildquelle": "Foto: Dr. Thomas Liptak, CC BY-SA 4.0 (Zuschnitt), Wikimedia Commons",
-      "motiv": "weihnacht",
+      "text": "Schlittschuhlaufen unter Bäumen, 10–21 Uhr; Kinder 4,50 €, Leihschuhe 3 €. Am Kurhaus Karussell und Krippe.",
+      "link": "https://www.bad-homburg.de/weihnachtsstadt",
+      "bild": "img/bib/bad-homburg-eiswinter.jpg",
+      "bildquelle": "Foto: 4spring, CC0 (Zuschnitt), Wikimedia Commons",
+      "ort": "Eiswinter Bad Homburg",
+      "motiv": "eis",
       "weitere": [
         {
-          "titel": "Weihnachtsmärchen",
-          "stadtteil": "Sachsenhausen",
-          "text": "„Der Tag, an dem Weihnachten vergessen wurde“, Theater Alte Brücke, 13 Uhr, ab 3, 6 €.",
-          "link": "https://www.mvp.de/frankfurt-am-main/veranstaltungen/weihnachtsmaerchen-2026-der-tag-an-dem-weihnachten-vergessen-wurde/",
+          "titel": "Dornröschen",
+          "stadtteil": "Nordweststadt",
+          "text": "Lustiges Märchentheater im Titusforum, 16 Uhr, ab 3, Kinder 12 €.",
+          "link": "https://www.rheinmain4family.de/events/show/event/dornroeschen-endlich-ausgeschlafen.html",
           "gratis": false,
           "drinnen": true,
+          "ort": "Titusforum",
           "motiv": "theater"
         }
       ]
@@ -61,101 +67,97 @@
   },
   "woche": [
     {
-      "datum": "2026-12-14",
-      "stadtteil": "Altstadt",
-      "titel": "Mitmach-Konzert",
-      "text": "Musik zum Mitmachen auf dem Weihnachtsschiff am Mainkai, 16 Uhr, ab 3; Bastelstube bis 19 Uhr.",
+      "datum": "2026-12-21",
+      "stadtteil": "Bockenheim",
+      "titel": "Jazz for Kids",
+      "text": "Weihnachtskonzert zum Mitmachen und Tanzen, 2OG:Dondorf, 16 Uhr, ab 3; Kinder 12 €.",
       "gratis": false,
       "drinnen": true,
-      "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
+      "link": "https://jazzforkids.online/termine",
+      "ort": "Jazz for Kids",
       "motiv": "musik"
     },
     {
-      "datum": "2026-12-15",
-      "stadtteil": "Nordend",
-      "titel": "Kinderbibliothek",
-      "text": "Letzte Öffnung vor der Pause: Ferien-Lesestoff leihen, 15–16.45 Uhr, Holzhausenschlösschen.",
-      "gratis": true,
-      "drinnen": true,
-      "link": "https://www.frankfurter-buergerstiftung.de/programm/projekte/kinderbibliothek",
-      "motiv": "buch"
+      "datum": "2026-12-22",
+      "stadtteil": "Altstadt",
+      "titel": "Kinder-Weihnachtsmarkt",
+      "text": "Letzter Tag am Mainkai: Karussell, Basteln, Bühne, 10–21 Uhr, Eintritt frei.",
+      "gratis": false,
+      "drinnen": false,
+      "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
+      "ort": "Weihnachtsmarkt Mainkai",
+      "motiv": "weihnacht",
+      "ausnahme": "Jahreskalender-Highlight (Kinder-Weihnachtsmarkt, letzter Tag 22.12.)"
     },
     {
-      "datum": "2026-12-16",
-      "stadtteil": "Bornheim",
-      "titel": "Bilderbuchkino",
-      "text": "„Die verlorene Weihnachtspost“ in der KiBi, 16 Uhr, 4–6 J., Anmeldung per Mail.",
-      "gratis": true,
+      "datum": "2026-12-23",
+      "stadtteil": "Sachsenhausen",
+      "titel": "Offene Ferienwerkstatt",
+      "text": "Basteln und Werken im Museum für Kommunikation, Slots ab 14 Uhr, ab 4, Tickets vor Ort.",
+      "gratis": false,
       "drinnen": true,
-      "link": "https://kuckuck-magazin.de/events/bilderbuchkino_7/?occ_dtstart=2026-12-16t16:00",
+      "link": "https://www.mfk-frankfurt.de/mc-events/kinderwerkstatt-offene-ferienwerkstatt-43/",
+      "ort": "Museum für Kommunikation",
+      "motiv": "basteln"
+    },
+    {
+      "datum": "2026-12-24",
+      "stadtteil": "Bockenheim",
+      "titel": "Die Weihnachtsgeschichte",
+      "text": "Mitspieltheater im Galli Theater, 11 & 14 Uhr, ab 4, Kinder 8 € – Kinder spielen mit.",
+      "gratis": false,
+      "drinnen": true,
+      "link": "https://galli-frankfurt.de/events/die-weihnachtsgeschichte-12/",
+      "ort": "Galli Theater",
       "motiv": "weihnacht"
     },
     {
-      "datum": "2026-12-17",
-      "stadtteil": "Westend",
-      "titel": "Die Schneekönigin",
-      "text": "Märchen vom Papageno-Theater in der Alten Oper, 14.30 & 17 Uhr, ab 5, ab 23 €.",
+      "datum": "2026-12-25",
+      "stadtteil": "Sachsenhausen",
+      "titel": "„Ein frohes Fest!“",
+      "text": "Weihnachtliche Familienführung im Städel, 15 Uhr, ab 4, Kinder unter 12 frei.",
       "gratis": false,
       "drinnen": true,
-      "link": "https://www.alteoper.de/de/programm/die-schneekonigin/18942",
-      "motiv": "theater"
-    },
-    {
-      "datum": "2026-12-18",
-      "stadtteil": "Bornheim",
-      "titel": "TechnoTHEK in der KiBi",
-      "text": "MINT zum Anfassen: tüfteln und bauen mit Technik, 15–18 Uhr, ab 6, gratis.",
-      "gratis": true,
-      "drinnen": true,
-      "link": "https://kuckuck-magazin.de/events/technothek-mint-zum-anfassen/?occ_dtstart=2026-12-18t15:00",
-      "motiv": "roboter"
+      "link": "https://www.staedelmuseum.de/de/programm/familienfuehrung",
+      "ort": "Städel",
+      "motiv": "museum"
     }
   ],
-  "flohmarkt": [
-    {
-      "datum": "2026-12-19",
-      "titel": "Flohmarkt am Osthafen",
-      "stadtteil": "Ostend",
-      "text": "Lindleystraße, 9–14 Uhr – Trödel, oft mit Spielzeug und Kinderkleidung.",
-      "gratis": true,
-      "drinnen": false,
-      "link": "https://www.kindaling.de/flohmaerkte/samstagsflohmarkt/frankfurt-sachsenhausen"
-    }
-  ],
+  "flohmarkt": [],
   "wetter": [
     {
-      "datum": "2026-12-14",
-      "temp": 5,
+      "datum": "2026-12-21",
+      "temp": 3,
       "symbol": "wolke"
     },
     {
-      "datum": "2026-12-15",
-      "temp": 5,
+      "datum": "2026-12-22",
+      "temp": 3,
       "symbol": "wolke"
     },
     {
-      "datum": "2026-12-16",
-      "temp": 5,
+      "datum": "2026-12-23",
+      "temp": 3,
       "symbol": "wolke"
     },
     {
-      "datum": "2026-12-17",
-      "temp": 5,
+      "datum": "2026-12-24",
+      "temp": 3,
       "symbol": "wolke"
     },
     {
-      "datum": "2026-12-18",
-      "temp": 5,
+      "datum": "2026-12-25",
+      "temp": 3,
       "symbol": "wolke"
     },
     {
-      "datum": "2026-12-19",
-      "temp": 5,
+      "datum": "2026-12-26",
+      "temp": 3,
       "symbol": "wolke"
     },
     {
-      "datum": "2026-12-20",
-      "temp": 5,
+      "datum": "2026-12-27",
+      "temp": 3,
       "symbol": "wolke"
     }
   ]

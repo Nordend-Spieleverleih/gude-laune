@@ -367,6 +367,38 @@
    "commons": "File:Frankfurter Weihnachtsmarkt 2026 (carousel).jpg",
    "breite": 780,
    "hoehe": 375
+  },
+  {
+   "id": "circus-carl-busch",
+   "datei": "img/bib/circus-carl-busch.jpg",
+   "ort": "Circus Carl Busch (Leuchtbögen am Zelt, nachts)",
+   "stadtteil": "Bornheim",
+   "stichworte": [
+    "zirkus",
+    "circus",
+    "carl busch",
+    "great christmas circus",
+    "weihnachtscircus"
+   ],
+   "saison": "winter",
+   "bildquelle": "Foto: www.sommer-in-hamburg.de, CC BY-SA 2.0 (Zuschnitt), Wikimedia Commons",
+   "commons": "https://commons.wikimedia.org/wiki/File:Circus_Carl_Busch_001.jpg"
+  },
+  {
+   "id": "bad-homburg-eiswinter",
+   "datei": "img/bib/bad-homburg-eiswinter.jpg",
+   "ort": "Eiswinter im Kurpark Bad Homburg",
+   "stadtteil": "Bad Homburg",
+   "stichworte": [
+    "eiswinter",
+    "eisbahn",
+    "schlittschuh",
+    "bad homburg",
+    "kurpark"
+   ],
+   "saison": "winter",
+   "bildquelle": "Foto: 4spring, CC0 (Zuschnitt), Wikimedia Commons",
+   "commons": "https://commons.wikimedia.org/wiki/File:171231_Bad_Homburg,_Kurpark,_Eiswinter_06.jpg"
   }
  ]
 }
