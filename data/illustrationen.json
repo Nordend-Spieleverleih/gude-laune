@@ -105,6 +105,130 @@
    "monate": [
     12
    ]
+  },
+  {
+   "id": "haensel-gretel-oper",
+   "datei": "img/illu/haensel-gretel-oper.jpg",
+   "motiv": "Opernbühne mit Lebkuchenhaus im verschneiten Wald, zwei Kinder von hinten",
+   "stichworte": [
+    "hänsel",
+    "gretel",
+    "märchenoper",
+    "lebkuchenhaus",
+    "oper",
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    11,
+    12,
+    1
+   ]
+  },
+  {
+   "id": "museum-fuehrung-familie",
+   "datei": "img/illu/museum-fuehrung-familie.jpg",
+   "motiv": "Familie folgt einer Museumsführerin, Kinder mit Bildkarten fürs Museumsspiel",
+   "stichworte": [
+    "familienführung",
+    "führung",
+    "museum",
+    "museumsspiel",
+    "rallye"
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "dornroeschen-buehne",
+   "datei": "img/illu/dornroeschen-buehne.jpg",
+   "motiv": "Schlafende Prinzessin im Bett hinter einer Rosenhecke auf der Bühne",
+   "stichworte": [
+    "dornröschen",
+    "märchentheater",
+    "märchen",
+    "prinzessin",
+    "theater"
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "jazz-kinder-tanzen",
+   "datei": "img/illu/jazz-kinder-tanzen.jpg",
+   "motiv": "Kinder tanzen vor einem Jazz-Trio mit Kontrabass, Saxofon und Schlagzeug, Weihnachtsbaum",
+   "stichworte": [
+    "jazz",
+    "konzert",
+    "tanzen",
+    "mitmach-konzert",
+    "weihnachtskonzert"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    12
+   ]
+  },
+  {
+   "id": "weihnachtsmarkt-karussell",
+   "datei": "img/illu/weihnachtsmarkt-karussell.jpg",
+   "motiv": "Nostalgisches Kinderkarussell auf dem Weihnachtsmarkt am Fluss in der Dämmerung",
+   "stichworte": [
+    "weihnachtsmarkt",
+    "kinder-weihnachtsmarkt",
+    "karussell",
+    "mainkai"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "ferienwerkstatt-basteln",
+   "datei": "img/illu/ferienwerkstatt-basteln.jpg",
+   "motiv": "Kinder basteln Tannenbaum und Stern am Werktisch, altes Wählscheibentelefon",
+   "stichworte": [
+    "werkstatt",
+    "ferienwerkstatt",
+    "basteln",
+    "werken",
+    "kommunikation"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    11,
+    12,
+    1
+   ]
+  },
+  {
+   "id": "krippenspiel-buehne",
+   "datei": "img/illu/krippenspiel-buehne.jpg",
+   "motiv": "Krippenspiel auf der Bühne: Hirte, Engel und Maria an der Krippe, großer Stern",
+   "stichworte": [
+    "weihnachtsgeschichte",
+    "krippenspiel",
+    "krippe",
+    "mitspieltheater"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    12
+   ]
+  },
+  {
+   "id": "museum-gemaelde-weihnacht",
+   "datei": "img/illu/museum-gemaelde-weihnacht.jpg",
+   "motiv": "Familie von hinten vor einem Gemälde im Goldrahmen, Weihnachtsbaum im Museumssaal",
+   "stichworte": [
+    "städel",
+    "gemälde",
+    "kunstmuseum",
+    "familienführung",
+    "museum",
+    "kunst"
+   ],
+   "erste_ausgabe": "2026-52"
   }
  ]
 }

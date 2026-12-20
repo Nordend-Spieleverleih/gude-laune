@@ -25,7 +25,7 @@
           "gratis": false,
           "drinnen": true,
           "ort": "Oper Frankfurt",
-          "illu": "maerchenbuehne",
+          "illu": "haensel-gretel-oper",
           "ausnahme": "Jahreskalender-Highlight (Weihnachtsmärchen der Oper, letzte Vorstellung)"
         },
         {
@@ -36,7 +36,8 @@
           "gratis": true,
           "drinnen": true,
           "ort": "Jüdisches Museum",
-          "motiv": "museum"
+          "motiv": "museum",
+          "illu": "museum-fuehrung-familie"
         }
       ]
     },
@@ -60,7 +61,8 @@
           "gratis": false,
           "drinnen": true,
           "ort": "Titusforum",
-          "motiv": "theater"
+          "motiv": "theater",
+          "illu": "dornroeschen-buehne"
         }
       ]
     }
@@ -76,7 +78,7 @@
       "link": "https://jazzforkids.online/termine",
       "ort": "Jazz for Kids",
       "motiv": "musik",
-      "illu": "mitsingen-schiff"
+      "illu": "jazz-kinder-tanzen"
     },
     {
       "datum": "2026-12-22",
@@ -88,7 +90,8 @@
       "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
       "ort": "Weihnachtsmarkt Mainkai",
       "motiv": "weihnacht",
-      "ausnahme": "Jahreskalender-Highlight (Kinder-Weihnachtsmarkt, letzter Tag 22.12.)"
+      "ausnahme": "Jahreskalender-Highlight (Kinder-Weihnachtsmarkt, letzter Tag 22.12.)",
+      "illu": "weihnachtsmarkt-karussell"
     },
     {
       "datum": "2026-12-23",
@@ -99,7 +102,8 @@
       "drinnen": true,
       "link": "https://www.mfk-frankfurt.de/mc-events/kinderwerkstatt-offene-ferienwerkstatt-43/",
       "ort": "Museum für Kommunikation",
-      "motiv": "basteln"
+      "motiv": "basteln",
+      "illu": "ferienwerkstatt-basteln"
     },
     {
       "datum": "2026-12-24",
@@ -110,7 +114,8 @@
       "drinnen": true,
       "link": "https://galli-frankfurt.de/events/die-weihnachtsgeschichte-12/",
       "ort": "Galli Theater",
-      "motiv": "weihnacht"
+      "motiv": "weihnacht",
+      "illu": "krippenspiel-buehne"
     },
     {
       "datum": "2026-12-25",
@@ -121,7 +126,8 @@
       "drinnen": true,
       "link": "https://www.staedelmuseum.de/de/programm/familienfuehrung",
       "ort": "Städel",
-      "motiv": "museum"
+      "motiv": "museum",
+      "illu": "museum-gemaelde-weihnacht"
     }
   ],
   "flohmarkt": [],
