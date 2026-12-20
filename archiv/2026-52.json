@@ -1,0 +1,165 @@
+{
+ "nr": 52,
+ "jahr": 2026,
+ "von": "2026-12-21",
+ "bis": "2026-12-27",
+ "anzeige": "moelkky",
+ "wochenende": {
+  "samstag": {
+   "stadtteil": "Bornheim",
+   "titel": "Great Christmas Circus",
+   "gratis": false,
+   "drinnen": true,
+   "text": "Weihnachtszirkus von Carl Busch am Festplatz Ratsweg, am 2. Feiertag 15 & 18.30 Uhr, ab 21,50 €; unter 3 frei.",
+   "link": "https://www.mvp.de/frankfurt-am-main/veranstaltungen/great-christmas-circus-frankfurt-2026-27-circus-carl-busch/",
+   "bild": "img/bib/circus-carl-busch.jpg",
+   "bildquelle": "Foto: www.sommer-in-hamburg.de, CC BY-SA 2.0 (Zuschnitt), Wikimedia Commons",
+   "ort": "Circus Carl Busch",
+   "motiv": "weihnacht",
+   "weitere": [
+    {
+     "titel": "Hänsel und Gretel",
+     "stadtteil": "Innenstadt",
+     "text": "Märchenoper zum letzten Mal in dieser Spielzeit, Opernhaus, 18 Uhr – nur noch Restkarten.",
+     "link": "https://oper-frankfurt.de/de/spielplan/haensel-und-gretel_5/?id_datum=4841",
+     "gratis": false,
+     "drinnen": true,
+     "ort": "Oper Frankfurt",
+     "illu": "maerchenbuehne",
+     "ausnahme": "Jahreskalender-Highlight (Weihnachtsmärchen der Oper, letzte Vorstellung)"
+    },
+    {
+     "titel": "Familienführung zum Mitmachen",
+     "stadtteil": "Innenstadt",
+     "text": "Jüdisches Museum mit Spiel und Geschichten, 11 Uhr, gratis zum SaTOURday, Online-Anmeldung.",
+     "link": "https://www.juedischesmuseum.de/besuch/detail/familienfuehrung-im-juedischen-museum-satourday-4",
+     "gratis": true,
+     "drinnen": true,
+     "ort": "Jüdisches Museum",
+     "motiv": "museum"
+    }
+   ]
+  },
+  "sonntag": {
+   "stadtteil": "Bad Homburg",
+   "titel": "Eiswinter im Kurpark",
+   "gratis": false,
+   "drinnen": false,
+   "text": "Schlittschuhlaufen unter Bäumen, 10–21 Uhr; Kinder 4,50 €, Leihschuhe 3 €. Am Kurhaus Karussell und Krippe.",
+   "link": "https://www.bad-homburg.de/weihnachtsstadt",
+   "bild": "img/bib/bad-homburg-eiswinter.jpg",
+   "bildquelle": "Foto: 4spring, CC0 (Zuschnitt), Wikimedia Commons",
+   "ort": "Eiswinter Bad Homburg",
+   "motiv": "eis",
+   "weitere": [
+    {
+     "titel": "Dornröschen",
+     "stadtteil": "Nordweststadt",
+     "text": "Lustiges Märchentheater im Titusforum, 16 Uhr, ab 3, Kinder 12 €.",
+     "link": "https://www.rheinmain4family.de/events/show/event/dornroeschen-endlich-ausgeschlafen.html",
+     "gratis": false,
+     "drinnen": true,
+     "ort": "Titusforum",
+     "motiv": "theater"
+    }
+   ]
+  }
+ },
+ "woche": [
+  {
+   "datum": "2026-12-21",
+   "stadtteil": "Bockenheim",
+   "titel": "Jazz for Kids",
+   "text": "Weihnachtskonzert zum Mitmachen und Tanzen, 2OG:Dondorf, 16 Uhr, ab 3; Kinder 12 €.",
+   "gratis": false,
+   "drinnen": true,
+   "link": "https://jazzforkids.online/termine",
+   "ort": "Jazz for Kids",
+   "motiv": "musik"
+  },
+  {
+   "datum": "2026-12-22",
+   "stadtteil": "Altstadt",
+   "titel": "Kinder-Weihnachtsmarkt",
+   "text": "Letzter Tag am Mainkai: Karussell, Basteln, Bühne, 10–21 Uhr, Eintritt frei.",
+   "gratis": false,
+   "drinnen": false,
+   "link": "https://www.visitfrankfurt.travel/erleben/feste-und-veranstaltungen/frankfurter-weihnachtsmarkt",
+   "ort": "Weihnachtsmarkt Mainkai",
+   "motiv": "weihnacht",
+   "ausnahme": "Jahreskalender-Highlight (Kinder-Weihnachtsmarkt, letzter Tag 22.12.)"
+  },
+  {
+   "datum": "2026-12-23",
+   "stadtteil": "Sachsenhausen",
+   "titel": "Offene Ferienwerkstatt",
+   "text": "Basteln und Werken im Museum für Kommunikation, Slots ab 14 Uhr, ab 4, Tickets vor Ort.",
+   "gratis": false,
+   "drinnen": true,
+   "link": "https://www.mfk-frankfurt.de/mc-events/kinderwerkstatt-offene-ferienwerkstatt-43/",
+   "ort": "Museum für Kommunikation",
+   "motiv": "basteln"
+  },
+  {
+   "datum": "2026-12-24",
+   "stadtteil": "Bockenheim",
+   "titel": "Die Weihnachtsgeschichte",
+   "text": "Mitspieltheater im Galli Theater, 11 & 14 Uhr, ab 4, Kinder 8 € – Kinder spielen mit.",
+   "gratis": false,
+   "drinnen": true,
+   "link": "https://galli-frankfurt.de/events/die-weihnachtsgeschichte-12/",
+   "ort": "Galli Theater",
+   "motiv": "weihnacht"
+  },
+  {
+   "datum": "2026-12-25",
+   "stadtteil": "Sachsenhausen",
+   "titel": "„Ein frohes Fest!“",
+   "text": "Weihnachtliche Familienführung im Städel, 15 Uhr, ab 4, Kinder unter 12 frei.",
+   "gratis": false,
+   "drinnen": true,
+   "link": "https://www.staedelmuseum.de/de/programm/familienfuehrung",
+   "ort": "Städel",
+   "motiv": "museum"
+  }
+ ],
+ "flohmarkt": [],
+ "wetter": [
+  {
+   "datum": "2026-12-21",
+   "temp": 7,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-22",
+   "temp": 8,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-23",
+   "temp": 7,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-24",
+   "temp": 8,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-25",
+   "temp": 11,
+   "symbol": "regen"
+  },
+  {
+   "datum": "2026-12-26",
+   "temp": 12,
+   "symbol": "wolke"
+  },
+  {
+   "datum": "2026-12-27",
+   "temp": 9,
+   "symbol": "regen"
+  }
+ ],
+ "wetter_echt": true
+}
