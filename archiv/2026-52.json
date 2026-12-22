@@ -139,32 +139,32 @@
   },
   {
    "datum": "2026-12-22",
-   "temp": 8,
-   "symbol": "regen"
+   "temp": 7,
+   "symbol": "wolke"
   },
   {
    "datum": "2026-12-23",
-   "temp": 7,
+   "temp": 8,
    "symbol": "regen"
   },
   {
    "datum": "2026-12-24",
-   "temp": 8,
+   "temp": 10,
    "symbol": "regen"
   },
   {
    "datum": "2026-12-25",
-   "temp": 11,
+   "temp": 8,
    "symbol": "regen"
   },
   {
    "datum": "2026-12-26",
-   "temp": 12,
+   "temp": 9,
    "symbol": "wolke"
   },
   {
    "datum": "2026-12-27",
-   "temp": 9,
+   "temp": 7,
    "symbol": "regen"
   }
  ],
