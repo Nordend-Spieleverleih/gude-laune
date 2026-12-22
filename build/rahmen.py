@@ -121,12 +121,12 @@ body{{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:
  .gl-raster{{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:16px}}
  .gl-haupt{{order:1}} .gl-sp{{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}} .gl-sp section{{margin-bottom:26px}}
  .gl-kopf{{position:sticky;top:0;z-index:45;border-bottom:3px solid {LOGO}}}
- .gl-kopf .gl-in,.gl-klein .gl-kopf .gl-in{{display:flex;justify-content:space-between;padding-top:9px;padding-bottom:9px;height:64px}}
+ .gl-kopf .gl-in,.gl-klein .gl-kopf .gl-in{{display:flex;justify-content:space-between;gap:10px;padding-top:9px;padding-bottom:9px;height:64px}} .gl-knopf{{flex:none}}
  .gl-ohr,.gl-kopf .gl-wa{{display:none}}
  .gl-marke,.gl-klein .gl-marke{{text-align:left}} .gl-marke b,.gl-klein .gl-marke b{{font-size:33px;letter-spacing:-.8px}} .gl-marke span,.gl-klein .gl-marke span{{font-size:11.5px;margin-top:1px;white-space:nowrap}}
  .gl-knopf{{display:flex;align-items:center;gap:9px;background:{LOGO};color:#fff;border:0;border-radius:6px;font:800 16px Nunito,system-ui,sans-serif;padding:0 14px;height:44px;cursor:pointer}}
  .gl-knopf i{{display:block;width:18px;height:12px;border:solid #fff;border-width:2px 0;position:relative}} .gl-knopf i::after{{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#fff}}
- .gl-knopf[aria-expanded=true] i{{border-width:0 0 2px;height:7px;margin-bottom:5px}} .gl-knopf[aria-expanded=true] i::after{{display:none}}
+ .gl-knopf[aria-expanded=true] i{{border-color:transparent}} .gl-knopf[aria-expanded=true] i::before,.gl-knopf[aria-expanded=true] i::after{{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#fff;transform:rotate(45deg)}} .gl-knopf[aria-expanded=true] i::after{{transform:rotate(-45deg)}}
  .gl-nav{{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;overflow:auto;overscroll-behavior:contain;z-index:44}} .gl-nav.gl-auf{{display:block}}
  .gl-nav .gl-in>ul{{display:block;padding:8px 0 40px}} .gl-nav .gl-in>ul>li{{border-bottom:1px solid rgba(255,255,255,.2)}}
  .gl-nav .gl-in>ul>li>a,.gl-nav summary{{font-size:19px;padding:14px 4px;margin:0!important}}
@@ -143,13 +143,14 @@ body{{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:
  .r{{padding:22px 16px 28px;font-size:16px}} .r h1{{font-size:27px}} .r h2{{font-size:20px}} .gl-foto img{{height:190px}} .gl-krumen{{padding:0 8px}}
  .gl-spalten{{grid-template-columns:1fr;gap:22px}} .gl-ruf .gl-in{{flex-direction:column;align-items:flex-start}} .gl-ruf b{{font-size:28px}}
 }}
+@media (max-width:374px){{.gl-marke span,.gl-klein .gl-marke span{{display:none}}}}
 @media print{{.gl-nav,.gl-sp,.gl-fuss,.gl-leiste,.gl-band,.gl-wa,.gl-knopf{{display:none!important}} .gl-raster{{display:block}}}}
 """
 
 JS = """<script>(function(){
 var k=document.querySelector('.gl-knopf'),n=document.querySelector('.gl-nav'),ds=[].slice.call(document.querySelectorAll('.gl-nav details'));
 var klein=window.matchMedia('(max-width:1040px)');
-function menue(auf){n.classList.toggle('gl-auf',auf);k.setAttribute('aria-expanded',auf);k.querySelector('span').textContent=auf?'Schließen':'Menü';document.documentElement.style.overflow=auf?'hidden':'';}
+function menue(auf){n.classList.toggle('gl-auf',auf);k.setAttribute('aria-expanded',auf);document.documentElement.style.overflow=auf?'hidden':'';}
 k.addEventListener('click',function(){menue(!n.classList.contains('gl-auf'));});
 klein.addEventListener('change',function(){menue(false);});
 ds.forEach(function(x){x.addEventListener('toggle',function(){if(x.open&&!klein.matches)ds.forEach(function(y){if(y!==x)y.open=false;});});});
