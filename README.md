@@ -28,8 +28,9 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - Das Wochenbild ist 800 px breit und mindestens 1130 px hoch; bei viel Text wird es länger (bis 1360 px), damit Anzeige und Fußzeile nie abgeschnitten werden.
 
 ## Tages-Posts (vom Herausgeber, 17.12.2026)
-- `build/tage.py` erzeugt nach jedem Bau: Tages-Storys (1080×1920), Karussell (Wochenüberblick + ein Bild je Tag, 1080×1350), `social/tage/plan-JJJJ-NN.json` (was wann mit welchem Text) und `heute.html`.
-- Rhythmus: alles sonntags vorbereiten; sonntags 19 Uhr Karussell, täglich 19 Uhr die Story für den NÄCHSTEN Tag, freitags 19 Uhr zusätzlich „Das Wochenende“. WhatsApp postet der Herausgeber selbst.
+- `build/tage.py` erzeugt nach jedem Bau: Tages-Storys (1080×1920), Karussellbilder (ein Bild je Tag, 1080×1350), `social/tage/plan-JJJJ-NN.json` (was wann mit welchem Text) und `heute.html`.
+- Rhythmus: alles sonntags vorbereiten; sonntags 19 Uhr die Hauptausgabe, täglich 19 Uhr die Story für den NÄCHSTEN Tag, freitags 19 Uhr zusätzlich „Das Wochenende“. WhatsApp postet der Herausgeber selbst.
+- **Die Hauptausgabe wird jeden Sonntag auf Instagram UND Facebook gepostet (Herausgeber, 22.12.2026), nie weglassen.** Instagram: `social/ausgabeNN-seite.png` (ganze Ausgabe auf einer Seite, 4:5, ohne Anzeige, aus `build/social.py`), dahinter die einzelnen Tage. Facebook: `archiv/JJJJ-NN.png` als Einzelbild.
 - `https://gude-laune.de/heute` ist der feste Link für die Instagram-Bio (zeigt immer die aktuellen Tage mit allen Links, nie ändern).
 - Meldet `tage.py` „läuft über“: Texte des Tages kürzen.
 

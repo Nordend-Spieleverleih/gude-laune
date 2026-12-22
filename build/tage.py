@@ -2,7 +2,7 @@
 
   social/tage/JJJJ-MM-TT-story.jpg  – Story 1080×1920 je Tag (geht am VORABEND um 19 Uhr online)
   social/tage/JJJJ-MM-TT.jpg        – Karussellbild 1080×1350 je Tag
-  social/tage/JJJJ-NN-woche.jpg     – Titelbild des Karussells: Wochenüberblick
+  social/tage/JJJJ-NN-woche.jpg     – Wochenüberblick (Reserve, seit 22.12.2026 nicht mehr im Sonntagspost)
   social/tage/plan-JJJJ-NN.json     – was wann mit welchem Text gepostet wird
   heute.html                        – feste Adresse für den Link in der Instagram-Bio
 
@@ -163,11 +163,13 @@ def plan():
     tags = " ".join((tags.split() if isinstance(tags, str) else tags)[:12])
     zeilen = "\n".join(f'{G.WDS[d(t).weekday()]}: {evs[0]["titel"]} ({evs[0]["stadtteil"]})' for t, evs in alle)
     kopf = f'Gude Laune Nr. {D["nr"]}: die Kinder-Tipps für Frankfurt vom {datum(D["von"], False)} bis {datum(D["bis"], False)}.\n\n{zeilen}\n\n'
+    # Sonntags immer die HAUPTAUSGABE (Herausgeber, 22.12.2026): Instagram ganze Seite im 4:5-Format, dahinter die Tage;
+    # Facebook die komplette Zeitungsseite als Einzelbild (in einem Album würde sie zur Kachel beschnitten).
     posts = [{"art": "karussell", "kanal": "instagram", "zeit": utc(start),
-              "bilder": [f"{BASIS}{KEY}-woche.jpg"] + [f"{BASIS}{t}.jpg" for t, _ in alle],
+              "bilder": [f"https://gude-laune.de/social/ausgabe{D['nr']}-seite.png"] + [f"{BASIS}{t}.jpg" for t, _ in alle],
               "text": kopf + f"Alle Uhrzeiten und Links: gude-laune.de/heute (Link in der Bio). Gern in die Kita-Gruppe weiterleiten!\n\n{tags}"},
              {"art": "fotos", "kanal": "facebook", "zeit": utc(start),
-              "bilder": [f"{BASIS}{KEY}-woche.jpg"] + [f"{BASIS}{t}.jpg" for t, _ in alle],
+              "bilder": [f"https://gude-laune.de/archiv/{KEY}.png"],
               "text": kopf + "Alle Uhrzeiten und Links: https://gude-laune.de/heute"}]
     for t, _ in alle:
         for k in ("instagram", "facebook"):
