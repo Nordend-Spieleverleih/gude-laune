@@ -1,6 +1,6 @@
 """Bilder für Instagram und Facebook zum Ferienkalender (Daten: data/ferien.json).
 
-  social/ferien/karussell-1.jpg … -8.jpg  – Titel, sechs Bilder mit den Ferientagen, Gruß (1080×1350)
+  social/ferien/karussell-1.jpg … -8.jpg  – Upgrade mit Gruß, Kachelkalender, sechs Bilder mit Tipps (1080×1350)
   social/ferien/story-ferien.jpg          – Story zum Kalender (1080×1920)
 Aufruf von Hand:  python build/ferien_social.py
 """
@@ -28,8 +28,8 @@ h1{font-size:48px;line-height:1.04;font-weight:900;margin:16px 0 6px}
 .c{font-size:10.5px;line-height:1.2;color:#555;margin:5px 0 2px}
 .z{flex:1;display:grid;grid-template-columns:58px minmax(0,1fr);gap:15px;align-items:center;border-bottom:1.5px solid #CFC9BA}.z.e{border:0}.q{border-radius:4px;height:58px;padding:7px 8px;display:flex;flex-direction:column;justify-content:space-between}.q b{font-size:25px;font-weight:900;line-height:1}
 .z p{font-size:17px;line-height:1.26}.z p b{font-size:21px;font-weight:900}.v .z p{font-size:15.5px;line-height:1.24}.v .z p b{font-size:19px}.v .t{height:196px}.g{font-size:13px;font-weight:800;color:#fff;background:#1B3B73;border-radius:3px;padding:1px 7px;margin-left:7px;vertical-align:2px}
-.gr{background:#14452F;color:#fff}.gr .l em{color:#fff}.gr .d{position:relative;height:318px;margin:20px 0 0}.gr .d img{position:absolute;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
-.gr p{font-size:20px;line-height:1.36;margin-top:18px}.gr h2{font-size:28px;font-weight:900;line-height:1.1;margin:14px 0 auto}"""
+.gr{background:#14452F;color:#fff}.gr .l em{color:#fff}.gr .d{position:relative;height:232px;margin:14px 0 0}.gr .d img{position:absolute;border-radius:6px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.gr p{font-size:20px;line-height:1.36;margin-top:12px}.gr h2{font-size:28px;font-weight:900;line-height:1.1;margin:10px 0 auto}"""
 KOPF = '<div class="l"><em>Gude Laune</em><span>Weihnachtsferien 2026/27</span></div>'
 TITEL = '<h1>21 Ferientage,<br>21 Ideen</h1><div>Weihnachtsferien und Hessenwoche mit Kindern in Frankfurt, Tag für Tag.</div>'
 
@@ -41,13 +41,13 @@ def tag(t, letzter):
 
 def seiten():
     fuss = lambda a, b: f'<div class="u"><span>{a}</span><span>{b}</span></div>'
-    out = [("karussell-1", f'<div class="f">{KOPF}{TITEL}{K.gitter(False)}{K.legende()}{fuss("Weiter wischen", "gude-laune.de")}</div>', 675)]
+    out = [("karussell-1", f'<div class="f gr">{KOPF.replace("Weihnachtsferien 2026/27", "Kinder-Tipps Frankfurt")}<h1>Ein Upgrade<br>für Gude Laune</h1><div class="d"><img src="_d.png" style="left:0;top:0;width:476px;height:187px;object-fit:cover;object-position:top"><img src="_p.png" style="right:18px;top:22px;width:116px;height:208px;object-fit:cover;object-position:top;border:5px solid #161616;border-radius:18px"></div>'
+            '<p>Weil Gude Laune bei euch so gut ankommt, hat unsere Seite ein Upgrade bekommen. 2027 wollen wir weiter wachsen.</p><h2>Wir wünschen frohe Weihnachten!</h2>' + fuss("Weiter wischen", "gude-laune.de") + "</div>", 675),
+           ("karussell-2", f'<div class="f">{KOPF}{TITEL}{K.gitter(False)}{K.legende()}{fuss("Speichern und weiterleiten", "gude-laune.de")}</div>', 675)]
     for n, (titel, a, b, (bild, quelle), *lage) in enumerate(SEITEN):
         ts = T[a:b]
-        out.append((f"karussell-{n + 2}", f'<div class="f{" v" if len(ts) > 3 else ""}"><div class="t" style="background-image:url({bild}){f";background-position:{lage[0]}" if lage else ""}"><h2>{e(titel)}</h2></div><div class="c">{e(quelle)}</div>'
+        out.append((f"karussell-{n + 3}", f'<div class="f{" v" if len(ts) > 3 else ""}"><div class="t" style="background-image:url({bild}){f";background-position:{lage[0]}" if lage else ""}"><h2>{e(titel)}</h2></div><div class="c">{e(quelle)}</div>'
                     + "".join(tag(t, t is ts[-1]) for t in ts) + fuss(K.spanne(ts[0][0], ts[-1][0]), "gude-laune.de") + "</div>", 675))
-    out.append(("karussell-8", f'<div class="f gr">{KOPF.replace("Weihnachtsferien 2026/27", "Danke, Frankfurt!")}<div class="d"><img src="_d.png" style="left:0;top:0;width:476px;height:262px;object-fit:cover;object-position:top"><img src="_p.png" style="right:16px;top:40px;width:142px;height:276px;object-fit:cover;object-position:top;border:5px solid #161616;border-radius:18px"></div>'
-                '<p>Weil Gude Laune bei euch so gut ankommt, hat unsere Seite ein Upgrade bekommen. 2027 wollen wir weiter wachsen.</p><h2>Wir wünschen frohe Weihnachten!</h2>' + fuss("Speichern und weiterleiten", "gude-laune.de") + "</div>", 675))
     out.append(("story-ferien", f'<div class="f s">{KOPF}{TITEL}{K.gitter(False)}{K.legende()}{fuss("Alle Links", "gude-laune.de")}</div>', 960))
     return out
 
