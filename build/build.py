@@ -598,11 +598,40 @@ def termin_seiten():
         f"""<article class="r"><h1>Danke!</h1><p>Ihr Termin ist bei uns angekommen. Wir schauen ihn uns für die nächste Ausgabe an und melden uns bei Rückfragen per E-Mail.</p>
 <p>Damit Sie sehen, wann Ihr Termin erscheint: <a href="{WHATSAPP}">Folgen Sie Gude Laune im WhatsApp-Kanal</a> – jeden Montag um 9:30 Uhr kommt die neue Ausgabe.</p></article>""", noindex=True), encoding="utf-8")
 
+PARTNER_STAND = "2026-12-22"
+
+def partner_seite():
+    """partner-werden.html: Einladung zu Kooperationen, Kontakt per E-Mail."""
+    q = urllib.parse.quote
+    mail = (f"mailto:{rahmen.MAIL}?subject={q('Partnerschaft mit Gude Laune')}&amp;body="
+            + q("Hallo Gude-Laune-Team,\n\nwir sind: \nUnsere Webseite / Instagram: \nUnsere Idee: \n\nViele Grüße\n"))
+    css = THEMEN_CSS + f""".knopf{{display:inline-block;background:{B};color:#fff!important;font-weight:800;font-size:17px;padding:14px 22px;border-radius:6px;text-decoration:none}} .knopf:hover{{background:{LOGO}}}
+.kontakt{{background:#fff;border-radius:4px;padding:22px 24px 24px;margin-top:30px}} .kontakt h2{{margin:0 0 6px}} .kontakt p{{margin:0 0 16px;max-width:640px}} .kontakt p:last-child{{margin:14px 0 0}}"""
+    (ROOT / rahmen.PARTNER).write_text(rahmen.seite("Partner werden – Kooperation mit Gude Laune",
+        "Gude Laune ist offen für Partnerschaften: Läden, Marken, Museen und Veranstalter für Frankfurter Familien können uns für Kooperationen anschreiben.",
+        f"""<article class="r"><h1>Partner werden</h1>
+<p>Gude Laune ist die Wochenzeitung für Frankfurter Familien, mit ausgesuchten Kinder-Events, Flohmärkten und Ausflugstipps. Wir sind offen für Partnerschaften und freuen uns über jede Idee, die Familien in der Stadt etwas bringt.</p>
+<h2>Wer gut zu uns passt</h2>
+<ul class="tipps"><li>Läden, Cafés und Marken aus Frankfurt mit Angeboten für Kinder und Eltern</li>
+<li>Museen, Theater, Vereine und Veranstalter mit Familienprogramm</li>
+<li>Kurse und Werkstätten, in denen Kinder etwas ausprobieren und lernen</li>
+<li>Blogs und Kanäle, die sich an Frankfurter Familien richten</li></ul>
+<h2>Was wir zusammen machen können</h2>
+<ul class="tipps"><li>Ihr Angebot als Banner auf gude-laune.de, so wie aktuell mit <a href="https://littleraised.de/" rel="sponsored noopener">little raised</a></li>
+<li>eine gemeinsame Verlosung oder Aktion</li>
+<li>gegenseitige Empfehlungen, zum Beispiel auf Instagram und Facebook</li>
+<li>etwas ganz anderes: Schreiben Sie uns einfach Ihre Idee</li></ul>
+<p>Werbung ist bei uns immer als Anzeige gekennzeichnet. Einzelne Termine für Kinder brauchen keine Partnerschaft, die können Sie kostenlos <a href="termin-melden.html">hier melden</a>.</p>
+<div class="kontakt"><h2>Schreiben Sie uns</h2><p>Ein paar Zeilen reichen: wer Sie sind, was Sie anbieten und was Sie sich vorstellen. Ansprechpartner ist Sebastian Widuch.</p>
+<a class="knopf" href="{mail}">E-Mail schreiben</a><p>Oder direkt an <a href="mailto:{rahmen.MAIL}">{rahmen.MAIL}</a></p></div></article>""",
+        aktiv=rahmen.PARTNER, weg=[("Partner werden", "")], css=css, canonical=SITE + rahmen.PARTNER), encoding="utf-8")
+
 def sitemap(archiv_keys, archiv_von):
     """lastmod = echtes Datum der letzten inhaltlichen Änderung, nicht das Build-Datum."""
     neu = max([D["von"]] + list(archiv_von.values()))
     urls = [(SITE, D["von"], "weekly", "1.0"), (SITE + "archiv/", neu, "weekly", "0.6"),
-            (SITE + "stadtteile.html", neu, "weekly", "0.8"), (SITE + "termin-melden.html", TERMIN_STAND, "yearly", "0.5")]
+            (SITE + "stadtteile.html", neu, "weekly", "0.8"), (SITE + "termin-melden.html", TERMIN_STAND, "yearly", "0.5"),
+            (SITE + rahmen.PARTNER, PARTNER_STAND, "yearly", "0.5")]
     urls += [(SITE + f, v[1], "weekly", "0.9" if v[2] == "ratgeber" else "0.8") for f, v in THEMEN.items()]
     urls += [(SITE + f"archiv/{k}.html", archiv_von[k], "yearly", "0.4") for k in archiv_keys]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, m, c, p in urls)
@@ -633,6 +662,7 @@ def archivieren(png_vorhanden):
     D = aktuell
     (ROOT / "index.html").write_text(seite_web(key=key, davor=dateien[1].stem if len(dateien) > 1 else ""), encoding="utf-8")
     termin_seiten()
+    partner_seite()
     sitemap(keys, archiv_von)
     archiv_seite()
     (ROOT / "impressum.html").write_text(rechtsseite("Impressum", IMPRESSUM, "impressum.html"), encoding="utf-8")

@@ -76,3 +76,5 @@ Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster
 - Auf der Webseite ist der heutige Tag markiert, vergangene Tage der Woche sind blasser.
 - **Das Wochenbild und die Social-Bilder haben mit dem Rahmen nichts zu tun**: `ausgabe.html` wird weiter ohne Rahmen gebaut (`WEB = False`).
 - Ist der Wetterdienst nicht erreichbar, bleibt das zuletzt gespeicherte Wetter der Ausgabe stehen.
+- `partner-werden.html` + roter Aufruf über dem Fußbereich jeder Seite (`ruf()` in `build/rahmen.py`): Einladung zu Partnerschaften, Kontakt per E-Mail an info@nordend-spieleverleih.de. Im Menü unter „Mitmachen“.
+- Zeichen für WhatsApp, Instagram und Facebook im Fußbereich: Simple Icons (CC0), `ICONS` in `build/rahmen.py`.
