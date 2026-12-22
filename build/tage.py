@@ -199,7 +199,7 @@ def seite():
     js = """var n=new Date(),z=new Date(n.getTime()+(n.getHours()>=19?864e5:0)),s=z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2);
 var l=[].slice.call(document.querySelectorAll('section[data-t]')),o=l.filter(function(x){return x.dataset.t>=s});if(o.length)l.forEach(function(x){x.hidden=x.dataset.t<s});"""
     (ROOT / "heute.html").write_text(G.rahmen.seite("Heute mit Kindern in Frankfurt", "Die Kinder-Tipps für Frankfurt nach Tagen, mit Links zu allen Veranstaltern.",
-        f'<div class="h"><h1>Heute und in den nächsten Tagen</h1>{bl}<div class="u"><a href="./">Zur ganzen Wochenausgabe</a><a href="{G.WHATSAPP}">WhatsApp-Kanal folgen</a>'
+        f'<div class="h">{G.ferien.band() if D["von"] <= G.ratgeber.FERIEN_BIS else ""}<h1>Heute und in den nächsten Tagen</h1>{bl}<div class="u"><a href="./">Zur ganzen Wochenausgabe</a><a href="{G.WHATSAPP}">WhatsApp-Kanal folgen</a>'
         f'<a href="https://nordend-spieleverleih.de/">Anzeige: Spiele leihen beim Nordend-Spieleverleih</a></div></div><script>{js}</script>',
         aktiv="heute", css=css, mit_spalte=False).replace('<meta name="viewport"', '<meta name="robots" content="noindex,follow"><meta name="viewport"', 1), encoding="utf-8")
 
