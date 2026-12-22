@@ -70,6 +70,6 @@ def inhalt():
 def band():
     """Hinweis auf der Startseite, solange die Ferien laufen (Aufruf in build.seite_web)."""
     farben = "".join(f'<i class="a-{t[1]}"></i>' for t in TAGE[:7])
-    return (f'<style>{FARBEN}.fb{{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:4px;padding:14px 18px;margin-bottom:14px;color:#161616;line-height:1.3}}.fb b{{display:block;font-weight:900;font-size:20px}}'
+    return (f'<style>{FARBEN}.fb{{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:4px;padding:14px 18px;margin-bottom:14px;color:#161616;line-height:1.3;text-decoration:none!important}}.fb b{{display:block;font-weight:900;font-size:20px}}'
             f'.fb:hover b{{text-decoration:underline}}.fb span:last-child{{display:grid;grid-template-columns:repeat(4,16px);gap:4px;flex:none}}.fb i{{height:16px;border-radius:3px}}</style>'
             f'<a class="fb" href="weihnachtsferien-frankfurt-mit-kindern.html"><span><b>{e(F["titel"])}</b>Weihnachtsferien und Hessenwoche mit Kindern in Frankfurt</span><span aria-hidden="true">{farben}<i style="background:#161616"></i></span></a>')
