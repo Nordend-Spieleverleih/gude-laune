@@ -189,20 +189,19 @@ def seite():
     """gude-laune.de/heute: heutiger Tag zuerst, ab 19 Uhr der nächste. Ohne JavaScript: ganze Woche."""
     bl = ""
     for t, evs in tage():
-        k = "".join(f'<a class="k" href="{e(x.get("link") or "/")}" rel="noopener"><b>{e(x["titel"])}</b>{gratis(x)}<br>{e(x["stadtteil"])}. {e(x["text"])}<span>Details und Link →</span></a>' for x in evs)
+        k = "".join(f'<a class="k" href="{e(x.get("link") or "/")}" rel="noopener"><b>{e(x["titel"])}</b>{gratis(x)}<br>{e(x["stadtteil"])}. {e(x["text"])}<span>Details beim Veranstalter</span></a>' for x in evs)
         bl += f'<section data-t="{t}"><h2>{datum(t)}</h2>{k}</section>'
-    css = f"""*{{box-sizing:border-box}}body{{margin:0;background:{G.PAPER};color:#161616;font:17px/1.45 Nunito,sans-serif}}main{{max-width:560px;margin:auto;padding:24px 18px 48px}}
-.logo{{font:italic 34px 'Libre Caslon Text',serif;color:{G.LOGO};text-decoration:none}}h1{{font-size:17px;margin:4px 0 0;padding-bottom:12px;border-bottom:3px solid}}h2{{font-size:26px;line-height:1.15;font-weight:900;margin:26px 0 10px}}
-.k{{display:block;background:#fff;border:1.5px solid #161616;border-radius:8px;padding:14px 16px;margin-bottom:10px;color:inherit;text-decoration:none}}.k b{{font-weight:900}}.k span:last-child{{display:block;font-weight:800;margin-top:6px}}
-.gratis{{background:{G.B};color:#fff;font-size:14px;font-weight:800;padding:2px 8px;border-radius:5px;margin-left:8px}}.k:focus-visible{{outline:3px solid {G.B}}}.u a{{color:inherit;font-weight:800;display:block;padding:8px 0}}[hidden]{{display:none}}"""
+    ausgaben = [json.loads(f.read_text(encoding="utf-8")) for f in sorted((ROOT / "archiv").glob("*.json"))]
+    G.themen_seiten(ausgaben, schreiben=False)  # füllt Menü und Fußbereich
+    css = f""".h{{max-width:640px;margin:0 auto}}.h h1{{font-size:28px;line-height:1.15;font-weight:900;margin:0;padding-bottom:12px;border-bottom:3px solid}}.h h2{{font-size:23px;line-height:1.15;font-weight:900;margin:24px 0 10px}}
+.h .k{{display:block;background:#fff;border-radius:4px;padding:15px 18px;margin-bottom:10px;color:inherit;text-decoration:none;font-size:17px;line-height:1.45}}.h .k b{{font-weight:900;font-size:19px}}.h .k span:last-child{{display:block;font-weight:800;margin-top:6px;color:{G.B}}}
+.gratis{{background:{G.B};color:#fff;font-size:14px;font-weight:800;padding:2px 8px;border-radius:4px;margin-left:8px}}.h .u{{margin-top:26px;border-top:1px solid #C9C4B8;padding-top:8px}}.h .u a{{color:{G.B};font-weight:800;display:block;padding:8px 0}}[hidden]{{display:none!important}}@media (max-width:640px){{.h{{padding:6px 8px 0}}}}"""
     js = """var n=new Date(),z=new Date(n.getTime()+(n.getHours()>=19?864e5:0)),s=z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2);
-var l=[].slice.call(document.querySelectorAll('section')),o=l.filter(function(x){return x.dataset.t>=s});if(o.length)l.forEach(function(x){x.hidden=x.dataset.t<s});"""
-    (ROOT / "heute.html").write_text(
-        f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Heute mit Kindern in Frankfurt – Gude Laune</title>'
-        f'<meta name="description" content="Die Kinder-Tipps für Frankfurt nach Tagen, mit Links zu allen Veranstaltern."><meta name="robots" content="noindex,follow">{G.FONTS}<style>{css}</style></head><body><main>'
-        f'<a class="logo" href="/">Gude Laune</a><h1>Kinder-Tipps für Frankfurt, mit allen Links</h1>{bl}'
-        f'<div class="u"><h2>Mehr</h2><a href="/">Zur ganzen Wochenausgabe</a><a href="{G.WHATSAPP}">WhatsApp-Kanal abonnieren</a><a href="https://nordend-spieleverleih.de/">Anzeige: Spiele leihen beim Nordend-Spieleverleih</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div>'
-        f'</main><script>{js}</script>{G.BEACON}</body></html>', encoding="utf-8")
+var l=[].slice.call(document.querySelectorAll('section[data-t]')),o=l.filter(function(x){return x.dataset.t>=s});if(o.length)l.forEach(function(x){x.hidden=x.dataset.t<s});"""
+    (ROOT / "heute.html").write_text(G.rahmen.seite("Heute mit Kindern in Frankfurt", "Die Kinder-Tipps für Frankfurt nach Tagen, mit Links zu allen Veranstaltern.",
+        f'<div class="h"><h1>Heute und in den nächsten Tagen</h1>{bl}<div class="u"><a href="./">Zur ganzen Wochenausgabe</a><a href="{G.WHATSAPP}">WhatsApp-Kanal folgen</a>'
+        f'<a href="https://nordend-spieleverleih.de/">Anzeige: Spiele leihen beim Nordend-Spieleverleih</a></div></div><script>{js}</script>',
+        aktiv="heute", css=css, mit_spalte=False).replace('<meta name="viewport"', '<meta name="robots" content="noindex,follow"><meta name="viewport"', 1), encoding="utf-8")
 
 
 if __name__ == "__main__":

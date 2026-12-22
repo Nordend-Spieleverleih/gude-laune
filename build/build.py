@@ -17,6 +17,7 @@ import motive
 import illustrationen
 import ratgeber
 import partner
+import rahmen
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/ausgabe.json").read_text(encoding="utf-8"))
@@ -31,6 +32,18 @@ WDS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 MON = ["", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]
 e = lambda s: html.escape(str(s or "")).replace(" €", "\u00a0€")  # Betrag und € nie trennen
 d = datetime.date.fromisoformat
+WEB = False  # True, solange die Webseite gebaut wird (dann ohne Zeitungskopf, der steht im Rahmen); beim Wochenbild immer False
+
+def fest(t):
+    """Tag und Monat nicht am Zeilenende trennen."""
+    return re.sub(r"(\d\.) (?=[A-ZÄÖÜ])", "\\1\u00a0", t)
+
+def spanne(von, bis):
+    """'21.–27. Dezember 2026', über Monats- und Jahreswechsel hinweg richtig."""
+    a, b = d(von), d(bis)
+    if a.year != b.year: return f"{a.day}. {MON[a.month]} {a.year} – {b.day}. {MON[b.month]} {b.year}"
+    if a.month != b.month: return f"{a.day}. {MON[a.month]} – {b.day}. {MON[b.month]} {b.year}"
+    return f"{a.day}.–{b.day}. {MON[b.month]} {b.year}"
 
 # ---------------------------------------------------------------- Wetter
 def wetter_holen():
@@ -48,6 +61,14 @@ def wetter_holen():
     D["wetter"] = [{"datum": t, "temp": round(x), "symbol": sym(c)}
                    for t, x, c in zip(j["daily"]["time"], j["daily"]["temperature_2m_max"], j["daily"]["weather_code"])]
     D["wetter_echt"] = True
+
+def wetter_aus_archiv():
+    """Wetterdienst nicht erreichbar oder Bau ohne --wetter: das zuletzt gespeicherte echte Wetter dieser Ausgabe behalten."""
+    f = ROOT / "archiv" / f'{D["jahr"]}-{D["nr"]:02d}.json'
+    if D.get("wetter_echt") or not f.exists(): return
+    alt = json.loads(f.read_text(encoding="utf-8"))
+    if alt.get("wetter_echt") and alt.get("von") == D["von"]:
+        D["wetter"], D["wetter_echt"] = alt["wetter"], True
 
 # ---------------------------------------------------------------- Bilder
 def spiele_laden():
@@ -95,11 +116,15 @@ def gratis(flag):
 def link(ev, inner):
     return f'<a href="{e(ev["link"])}">{inner}</a>' if ev.get("link") else inner
 
+def tag_attr(datum):
+    """Nur auf der Webseite: Datum am Element, damit der heutige Tag hervorgehoben werden kann."""
+    return f' data-t="{datum}"' if WEB else ""
+
 def wetterleiste():
     out = []
     for w in D["wetter"]:
         dt = d(w["datum"]); we = dt.weekday() >= 5
-        out.append(f'<div class="wt{" we" if we else ""}"><div class="wd">{WDS[dt.weekday()]} <span>{dt.day}.{dt.month}.</span></div>'
+        out.append(f'<div class="wt{" we" if we else ""}"{tag_attr(w["datum"])}><div class="wd">{WDS[dt.weekday()]} <span>{dt.day}.{dt.month}.</span></div>'
                    f'<div class="tp">{w["temp"]}°</div>{wicon(w["symbol"])}</div>')
     return "".join(out)
 
@@ -113,7 +138,7 @@ def wochenend_spalte(tag, ev, dt):
 
 def woche_eintrag(ev):
     dt = d(ev["datum"])
-    return (f'<div class="wk">{illustrationen.bild(ev, D, illustrationen.zuordnen(D), "gr")}<div class="k blue">{WD[dt.weekday()]} · {e(ev["stadtteil"])}</div>'
+    return (f'<div class="wk"{tag_attr(ev["datum"])}>{illustrationen.bild(ev, D, illustrationen.zuordnen(D), "gr")}<div class="k blue">{WD[dt.weekday()]} · {e(ev["stadtteil"])}</div>'
             f'<div class="kh">{link(ev, e(ev["titel"]))}{gratis(ev.get("gratis"))}</div><div class="kx">{e(ev["text"])}</div></div>')
 
 def flohmarkt():
@@ -129,24 +154,29 @@ def anzeige():
             f'<div class="anzh">{e(a["titel"])}</div><div class="anzx">{e(a["text"])}</div>'
             f'<div class="anzl">{e(a.get("linktext", "nordend-spieleverleih.de"))}</div></div></a>')
 
+def zaehlen(a):
+    """(Anzahl Tipps, davon gratis) einer Ausgabe."""
+    t = alle_termine(a)
+    return len(t), sum(1 for x in t if x.get("gratis"))
+
 def zeitung():
     von, bis = d(D["von"]), d(D["bis"])
     sa, so = D["wochenende"]["samstag"], D["wochenende"]["sonntag"]
-    alle = [sa, so] + sa.get("weitere", []) + so.get("weitere", []) + D["woche"] + D.get("flohmarkt", [])
-    n_tipps = 2 + len(sa.get("weitere", [])) + len(so.get("weitere", [])) + len(D["woche"]) + len(D.get("flohmarkt", []))
-    n_gratis = sum(1 for x in alle if x.get("gratis"))
+    n_tipps, n_gratis = zaehlen(D)
     woche = D["woche"]
     half = (len(woche) + 1) // 2
     hinweis_wetter = "" if D.get("wetter_echt") else "Wetter: Beispielwerte · "
     neu = D["von"] >= illustrationen.AB
     ki = "Illustrationen: mit KI erstellt · " if illustrationen.zuordnen(D) else ""
-    return f'''<div class="paper{" neu" if neu else ""}">
-<div class="mast">
+    kopf = f'''<h1 class="titel">Kinder-Events in Frankfurt, {fest(spanne(D["von"], D["bis"]))}</h1>''' if WEB else f'''<div class="mast">
 <div class="ear"><div class="k blue">Diese Woche</div><div class="ex">{n_tipps} Tipps,<br>davon {n_gratis} gratis</div></div>
 <div class="logo-wrap"><div class="logo">Gude Laune</div><div class="claim">Die Wochenzeitung für Frankfurter Familien</div></div>
 <div class="ear r"><div class="k blue">Gratis</div><div class="ex">zum Weiterleiten in die Kita-Gruppe</div></div>
-</div>
-<div class="dateline"><span>Ausgabe Nr. {D["nr"]} / {D["jahr"]}</span><span>{WD[von.weekday()]}, {von.day}. bis {WD[bis.weekday()]}, {bis.day}. {MON[bis.month]} {bis.year}</span><span>Frankfurt am Main</span></div>
+</div>'''
+    vonmonat = f" {MON[von.month]}" if von.month != bis.month else ""
+    return f'''<div class="paper{" neu" if neu else ""}">
+{kopf}
+<div class="dateline"><span>Ausgabe Nr. {D["nr"]} / {D["jahr"]}</span><span>{WD[von.weekday()]}, {von.day}.{vonmonat} bis {WD[bis.weekday()]}, {bis.day}. {MON[bis.month]} {bis.year}</span><span>Frankfurt am Main</span></div>
 <div class="weather">{wetterleiste()}</div>
 <div class="weekend">
 <div class="wehead"><span class="brush">Das Wochenende</span><span class="k">Samstag, {(bis - datetime.timedelta(days=1)).day}. &amp; Sonntag, {bis.day}. {MON[bis.month]}</span></div>
@@ -253,34 +283,14 @@ document.body.setAttribute('data-einpassen',n);return voll()?-n:n;};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){window.einpassen();});</script>'''
 
 
-WHATSAPP = "https://whatsapp.com/channel/0029VbDjF5W4inos5DFyo101"
-
-def banner():
-    """Zwei feste Werbebanner für den Nordend-Spieleverleih (nur auf der Webseite)."""
-    keys = [k for k in ADS["reihenfolge"] if k != "schnitzeljagd"]
-    a = ADS["anzeigen"][keys[(D["nr"] + 1) % len(keys)]]  # anderes Spiel als in der Zeitungs-Anzeige
-    return f"""<div class="banners">
-<a class="bn" href="https://nordend-spieleverleih.de/spieleauswahl/"><div class="bi" role="img" aria-label="{e(a["alt"])}" style="background-image:url({e(a["bild"])})"></div>
-<div class="bt"><div class="k blue">Nordend-Spieleverleih</div><div class="bh">Spiele für Geburtstag &amp; Gartenfest</div><div class="bx">Cornhole, Mölkky, Kubb &amp; mehr – im Paket ab 75 €, Abholung im Nordend oder Lieferung.</div><span class="bc">Zur Spieleauswahl →</span></div></a>
-<a class="bn sj" href="https://nordend-spieleverleih.de/schnitzeljagd/"><div class="bi" role="img" aria-label="Titelseite einer Schnitzeljagd für den Günthersburgpark mit Fuchs" style="background-image:url(produkte/schnitzeljagd-cover.jpg)"></div>
-<div class="bt"><div class="k acc">Jetzt erhältlich</div><div class="bh">Schnitzeljagd für Frankfurter Parks</div><div class="bx">Günthersburgpark und Wasserpark – als PDF zum Ausdrucken, je 12,90 €.</div><span class="bc">Zum Schnitzeljagd-Shop →</span></div></a>
-</div>"""
-
-RECHT_CSS = f"""*{{box-sizing:border-box}} body{{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:#161616}}
-.r{{max-width:760px;margin:20px auto;background:{PAPER};padding:30px 36px;border-radius:4px;line-height:1.55;font-size:15px}}
-.r h1{{font-size:28px;margin:0 0 4px}} .r h2{{font-size:18px;margin:24px 0 6px}} .r a{{color:{B}}}
-.r a.logo{{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:50px;color:{LOGO};text-decoration:none;display:inline-block;letter-spacing:-1px}}
-@media (max-width:640px){{.r{{margin:0;padding:20px 16px}}}}"""
+WHATSAPP = rahmen.WHATSAPP
 
 # Cloudflare Web Analytics: cookielose Besucherzählung (Token aus dem Cloudflare-Dashboard)
 CF_TOKEN = "d1abfce8b4194aa8856f39a2c10128ce"
 BEACON = (f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_TOKEN}"}}'></script>""" if CF_TOKEN else "")
 
-def rechtsseite(titel, inhalt):
-    return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{titel} – Gude Laune</title><meta name="robots" content="noindex">{FONTS}<style>{RECHT_CSS}</style></head>
-<body><div class="r"><a class="logo" href="./">Gude Laune</a>{inhalt}
-<p style="margin-top:30px"><a href="./">← Zur aktuellen Ausgabe</a></p></div>{BEACON}</body></html>"""
+def rechtsseite(titel, inhalt, datei):
+    return rahmen.seite(titel, "", f'<article class="r">{inhalt}</article>', aktiv=datei, weg=[(titel, "")], noindex=True)
 
 IMPRESSUM = """<h1>Impressum</h1>
 <h2>Angaben gemäß § 5 DDG</h2>
@@ -312,8 +322,8 @@ DATENSCHUTZ = """<h1>Datenschutzerklärung</h1>
 <h2>6. Formular „Termin melden“</h2>
 <p>Über das Formular unter <a href="termin-melden.html">gude-laune.de/termin-melden.html</a> können Veranstalter und Eltern uns Termine für Kinder vorschlagen. Dabei verarbeiten wir die Angaben zur Veranstaltung sowie Ihren Namen und Ihre E-Mail-Adresse, damit wir bei Rückfragen antworten können. Die Angaben zur Veranstaltung können in Gude Laune veröffentlicht werden; Name und E-Mail-Adresse veröffentlichen wir nicht.</p>
 <p>Für den Versand des Formulars per E-Mail nutzen wir den Dienst FormSubmit (formsubmit.co). Beim Absenden werden die eingegebenen Daten und Ihre IP-Adresse an die Server von FormSubmit übertragen und von dort als E-Mail an uns weitergeleitet. Dabei kann eine Übermittlung in Länder außerhalb der EU, insbesondere in die USA, erfolgen. Rechtsgrundlage ist Ihre Einwilligung, die Sie vor dem Absenden erteilen (Art. 6 Abs. 1 lit. a DSGVO, bei Übermittlung in Drittländer Art. 49 Abs. 1 lit. a DSGVO). Sie können die Einwilligung jederzeit per E-Mail an uns widerrufen. Wir löschen Ihre Angaben, sobald die Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen. Weitere Informationen: <a href="https://formsubmit.co/">formsubmit.co</a>.</p>
-<h2>7. WhatsApp-Kanal und externe Links</h2>
-<p>Auf dieser Seite verlinken wir auf unseren WhatsApp-Kanal sowie auf Seiten von Veranstaltern und auf nordend-spieleverleih.de. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen; dafür gelten dessen Datenschutzbestimmungen. Für den WhatsApp-Kanal ist das die WhatsApp Ireland Limited (Meta). Als Betreiber des Kanals sehen wir die Telefonnummern der Abonnenten nicht.</p>
+<h2>7. WhatsApp-Kanal, Instagram, Facebook und externe Links</h2>
+<p>Auf dieser Seite verlinken wir auf unseren WhatsApp-Kanal, auf unsere Profile bei Instagram und Facebook sowie auf Seiten von Veranstaltern und auf nordend-spieleverleih.de. Erst wenn Sie einen solchen Link anklicken, werden Daten an den jeweiligen Anbieter übertragen; dafür gelten dessen Datenschutzbestimmungen. Für den WhatsApp-Kanal ist das die WhatsApp Ireland Limited (Meta), für Instagram und Facebook die Meta Platforms Ireland Limited. Als Betreiber des Kanals sehen wir die Telefonnummern der Abonnenten nicht.</p>
 <h2>8. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 15–21 DSGVO). Wenden Sie sich dazu an die oben genannte Kontaktadresse. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden.</p>"""
 
@@ -378,14 +388,6 @@ THEMEN = {}  # wird in archivieren() gefüllt: datei -> (titel, ...)
 
 STADTTEILE = json.loads((ROOT / "data/stadtteile.json").read_text(encoding="utf-8"))["stadtteile"] if (ROOT / "data/stadtteile.json").exists() else {}
 
-def themen_links():
-    if not THEMEN: return ""
-    rat = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] == "ratgeber")
-    them = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] not in ("ratgeber", "stadtteil"))
-    st = " ".join(f'<a href="{f}">{e(v[0])}</a>' for f, v in THEMEN.items() if v[2] == "stadtteil")
-    return (f'<div class="themen"><b>Ratgeber:</b> {rat}<br><b>Themen:</b> {them}<br><b>Stadtteile:</b> {st}</div>'
-            '<div class="archivlink"><a href="termin-melden.html">Sie veranstalten etwas für Kinder? Termin melden →</a></div>')
-
 def weitere_links(aktuell):
     """Querverweise auf alle anderen Themen-, Ratgeber- und Stadtteilseiten (interne Verlinkung)."""
     def gruppe(art, name):
@@ -400,8 +402,48 @@ def im(st):
     if st in ("Altstadt", "Innenstadt", "Nordweststadt"): return f"in der {st}"
     return f"in {st}"
 
-def themen_seiten(ausgaben):
-    """Dauerhafte Themenseiten, die mit jeder Ausgabe wachsen."""
+# Fotos für den Kopf der Stadtteilseiten (ids aus data/bilder.json); ohne Eintrag bleibt die Seite ohne Foto
+STADTTEIL_FOTO = {"Nordend": "guenthersburgpark", "Westend": "palmengarten-weiher", "Altstadt": "kaiserdom",
+                  "Sachsenhausen": "staedel", "Ostend": "zoo-gesellschaftshaus", "Innenstadt": "oper"}
+
+def stadtteil_foto(st):
+    bib = json.loads((ROOT / "data/bilder.json").read_text(encoding="utf-8"))["bilder"]
+    b = next((x for x in bib if x["id"] == STADTTEIL_FOTO.get(st)), None)
+    return (f'<figure class="gl-foto"><img src="{e(b["datei"])}" alt="{e(b["ort"])}"><figcaption>{e(b["ort"])}. {e(b["bildquelle"])}</figcaption></figure>' if b else "")
+
+def rahmen_fuellen(ausgaben):
+    """Gibt dem Rahmen (Menü, linke Spalte, Fußbereich) die Daten; braucht das gefüllte THEMEN."""
+    n, g = zaehlen(D)
+    je = {}
+    for t in alle_termine(D):
+        if t.get("stadtteil"): je[t["stadtteil"]] = je.get(t["stadtteil"], 0) + 1
+    liste = []
+    for a in sorted(ausgaben, key=lambda a: a["von"], reverse=True):
+        k = f'{a["jahr"]}-{a["nr"]:02d}'
+        liste.append(dict(key=k, nr=a["nr"], jahr=a["jahr"], zeit=fest(spanne(a["von"], a["bis"])), sa=a["wochenende"]["samstag"]["titel"],
+                          so=a["wochenende"]["sonntag"]["titel"], bild=vorschau(k), tipps=zaehlen(a)[0]))
+    rahmen.STAND.update(themen=dict(THEMEN), ausgaben=liste, aktuell=f'{D["jahr"]}-{D["nr"]:02d}', je_stadtteil=je,
+                        reihenfolge=list(STADTTEILE), tipps=n, gratis=g, fonts=FONTS, beacon=BEACON)
+
+def vorschau(k):
+    """Kleine Titelseite (420 px breit) für Archiv und linke Spalte; wird neu gerechnet, wenn sich das Wochenbild ändert."""
+    gross, klein = ROOT / "archiv" / f"{k}.png", ROOT / "archiv" / "vorschau" / f"{k}.jpg"
+    marke = klein.with_suffix(".txt")
+    if not gross.exists(): return "marke/gude-laune-profilbild.png"
+    stand = hashlib.sha1(gross.read_bytes()).hexdigest()
+    if not klein.exists() or not marke.exists() or marke.read_text() != stand:
+        try:
+            from PIL import Image
+            klein.parent.mkdir(exist_ok=True)
+            im = Image.open(gross).convert("RGB"); im = im.resize((420, round(im.height * 420 / im.width)), Image.LANCZOS)
+            im.save(klein, quality=80); marke.write_text(stand)
+        except Exception as ex:
+            print("Vorschau nicht erzeugt:", k, ex)
+            if not klein.exists(): return f"archiv/{k}.png"
+    return f"archiv/vorschau/{k}.jpg"
+
+def themen_seiten(ausgaben, schreiben=True):
+    """Dauerhafte Themenseiten, die mit jeder Ausgabe wachsen. schreiben=False füllt nur Menü und Spalte (für tage.py)."""
     heute = datetime.date.today().isoformat()
     alle = []
     seen = set()
@@ -453,7 +495,7 @@ def themen_seiten(ausgaben):
             extra = ""
             desc = f"Veranstaltungen für Kinder und Familien in Frankfurt-{st}: aktuelle Termine von Gude Laune."
         seiten[f"stadtteil-{slug(st)}.html"] = dict(kurz=st, titel=f"Kinder-Events {im(st)} – Frankfurt mit Kind", desc=desc,
-            intro=intro, ts=ts, extra=extra, stand=(info or {}).get("stand", ""), art="stadtteil")
+            intro=intro, ts=ts, extra=extra, stand=(info or {}).get("stand", ""), art="stadtteil", foto=stadtteil_foto(st))
     for datei, r in ratgeber.SEITEN.items():
         ts = [t for t in alle if r["filter"](t)] if r.get("filter") else None
         seiten[datei] = dict(kurz=r["kurz"], titel=r["titel"], desc=r["desc"], intro=r["html"], ts=ts, extra="",
@@ -464,24 +506,50 @@ def themen_seiten(ausgaben):
         THEMEN[datei] = (p["kurz"], max([p.get("stand") or ""] + [t["_von"] for t in (ts or [])]) or heute, p.get("art", "thema"))
     _sortiert = sorted(THEMEN.items(), key=lambda kv: (["ratgeber", "thema", "stadtteil"].index(kv[1][2]), kv[1][0]))
     THEMEN.clear(); THEMEN.update(_sortiert)
+    rahmen_fuellen(ausgaben)
+    if not schreiben: return
+    stadtteil_uebersicht(alle, heute)
     for datei, p in seiten.items():
         kurz, titel, desc, ts = p["kurz"], p["titel"], p["desc"], p["ts"]
         intro = p["intro"]
         termine = "" if ts is None else liste(ts, p.get("termine_titel", "Demnächst"))
         mehr = weitere_links(datei)
-        (ROOT / datei).write_text(f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(titel)} | Gude Laune</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{SITE}{datei}">{FONTS}
-<style>{RECHT_CSS} .r ul{{list-style:none;padding:0}} .r li{{padding:10px 0;border-bottom:1px solid #D8D2C6;font-size:14px}} .r .alt li{{opacity:.75}}
-.r ul.tipps{{list-style:disc;padding-left:20px}} .r ul.tipps li{{border:0;padding:4px 0;font-size:15px}}
-.orte dt{{font-weight:800;margin-top:12px}} .orte dd{{margin:2px 0 0}} .tipp{{background:#fff;border-left:4px solid {A};padding:10px 14px}}
-.cta{{background:{B};color:#fff;border-radius:8px;padding:14px 16px;margin-top:22px}} .cta a{{color:#fff;font-weight:800}}
-.mehr{{font-size:14px;line-height:1.9}} .mehr a{{margin-right:10px}}
-.dt{{color:{A};font-weight:800}} .st{{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:{B}}} .g{{font-size:11px;font-weight:800;color:#fff;background:{B};border-radius:3px;padding:1px 5px}}</style></head>
-<body><div class="r"><a class="logo" href="./">Gude Laune</a><h1>{e(titel)}</h1>{intro}{termine}{p.get("extra","")}
-<div class="cta">Jeden Montag die neuen Kinder-Events für Frankfurt aufs Handy: <a href="{WHATSAPP}">WhatsApp-Kanal folgen →</a></div>
-{mehr}
-<p style="margin-top:24px"><a href="./">Zur aktuellen Wochenausgabe</a> · <a href="archiv/">Archiv</a> · <a href="termin-melden.html">Termin melden</a></p>
-<p style="font-size:12px;color:#666">Alle Angaben ohne Gewähr. Maßgeblich sind die Seiten der Veranstalter. · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div>{BEACON}</body></html>""", encoding="utf-8")
+        art = p.get("art", "thema")
+        weg = [("Stadtteile", "stadtteile.html"), (kurz, "")] if art == "stadtteil" else [(kurz, "")]
+        (ROOT / datei).write_text(rahmen.seite(titel, desc, f"""<article class="r"><h1>{e(titel)}</h1>{p.get("foto", "")}{intro}{termine}{p.get("extra","")}
+<div class="cta"><b>Jede Woche die neuen Kinder-Events für Frankfurt aufs Handy.</b> <a href="{WHATSAPP}">WhatsApp-Kanal folgen</a></div>
+{mehr}<p class="klein">Alle Angaben ohne Gewähr. Maßgeblich sind die Seiten der Veranstalter.</p></article>""",
+            aktiv=datei, weg=weg, css=THEMEN_CSS, canonical=SITE + datei), encoding="utf-8")
+
+THEMEN_CSS = f""".r ul{{list-style:none;padding:0}} .r li{{padding:13px 0;border-bottom:1px solid #D8D2C6;line-height:1.5}} .r .alt li{{color:#4A463D}}
+.r li b a{{color:inherit;text-decoration-color:#B9B3A6;text-underline-offset:3px}} .r li b a:hover{{color:{B}}}
+.r ul.tipps{{list-style:disc;padding-left:20px}} .r ul.tipps li{{border:0;padding:4px 0}}
+.orte dt{{font-weight:800;margin-top:14px}} .orte dd{{margin:2px 0 0}} .tipp{{background:#fff;padding:14px 18px;border-radius:4px}}
+.r .cta{{background:{B};color:#fff;border-radius:4px;padding:16px 20px;margin-top:28px}} .r .cta a{{color:#fff;font-weight:800;margin-left:6px}}
+.mehr{{line-height:2}} .mehr a{{margin-right:12px}} .klein{{font-size:13.5px;color:#5A554A;margin-top:26px}}
+.dt{{color:{rahmen.ROT};font-weight:800}} .st{{font-weight:800;color:{B}}} .g{{font-size:13px;font-weight:800;color:#fff;background:{B};border-radius:3px;padding:1px 7px;margin-left:4px}}"""
+
+def stadtteil_uebersicht(alle, heute):
+    """stadtteile.html: alle Stadtteile auf einen Blick, mit bekannten Orten und den nächsten Terminen."""
+    ab = D["von"]
+    bl = ""
+    for datei, st in rahmen._art("stadtteil"):
+        info = STADTTEILE.get(st)
+        orte = ", ".join(n for n, _ in info["orte"]) if info else ""
+        nah = [t for t in alle if t.get("stadtteil") == st and t["datum"] >= ab][:2]
+        zeilen = "".join(f'<li><span class="dt">{WDS[d(t["datum"]).weekday()]}, {d(t["datum"]).day}.{d(t["datum"]).month}.</span> {e(t["titel"])}</li>' for t in nah)
+        bl += (f'<section><h2><a href="{datei}">{e(st)}</a></h2>' + (f"<p>{e(orte)}</p>" if orte else "")
+               + (f"<ul>{zeilen}</ul>" if zeilen else "") + "</section>")
+    css = f""".ue{{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;margin-top:22px;border-top:3px solid #161616}}
+.ue section{{border-bottom:1px solid #C9C4B8;padding:18px 0 20px}} .r .ue h2{{margin:0;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400;font-size:30px;line-height:1.1}}
+.ue h2 a{{color:{LOGO};text-decoration:none}} .ue h2 a:hover{{text-decoration:underline;text-decoration-thickness:2px}} .ue p{{margin:6px 0 0;line-height:1.45}}
+.ue ul{{list-style:none;margin:8px 0 0;padding:0}} .ue li{{line-height:1.45}} .dt{{color:{rahmen.ROT};font-weight:800;margin-right:4px}}
+@media (max-width:640px){{.ue{{grid-template-columns:1fr}}}}"""
+    titel = "Kinder-Events nach Stadtteil in Frankfurt"
+    (ROOT / "stadtteile.html").write_text(rahmen.seite(titel,
+        "Kinder-Events, Parks, Spielplätze und Museen in Frankfurt nach Stadtteil: Nordend, Bornheim, Westend, Sachsenhausen, Ostend und mehr.",
+        f'<article class="r"><h1>{titel}</h1><p>Was ist in der Nähe los? Zu jedem Stadtteil gibt es eine eigene Seite mit aktuellen Terminen und den Orten, die man mit Kindern kennen sollte.</p><div class="ue">{bl}</div></article>',
+        aktiv="stadtteile.html", weg=[("Stadtteile", "")], css=css, canonical=SITE + "stadtteile.html"), encoding="utf-8")
 
 TERMIN_STAND = "2026-12-14"
 FORM_ZIEL = "https://formsubmit.co/info@nordend-spieleverleih.de"
@@ -513,7 +581,7 @@ def termin_seiten():
 <button class="btn" type="submit">Termin senden</button>
 <p class="klein">* Pflichtfeld. Angaben ohne Gewähr auf Veröffentlichung. Lieber per E-Mail? <a href="mailto:info@nordend-spieleverleih.de?subject=Termin%20f%C3%BCr%20Gude%20Laune">info@nordend-spieleverleih.de</a></p>
 </form>"""
-    css = f"""{RECHT_CSS}
+    css = f"""
 .tf label{{display:block;font-weight:800;font-size:14px;margin:12px 0 0}}
 .tf input,.tf select,.tf textarea{{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #BDB6A8;border-radius:6px;font:inherit;font-weight:400;background:#fff}}
 .tf .zwei{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
@@ -522,24 +590,19 @@ def termin_seiten():
 .btn{{margin-top:16px;background:{B};color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 22px;border:0;border-radius:8px;cursor:pointer}}
 .klein{{font-size:12.5px;color:#555}}
 @media (max-width:640px){{.tf .zwei{{grid-template-columns:1fr;gap:0}}}}"""
-    def seite(titel, desc, body, robots):
-        return f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(titel)} | Gude Laune</title><meta name="description" content="{e(desc)}">{robots}{FONTS}<style>{css}</style></head>
-<body><div class="r"><a class="logo" href="./">Gude Laune</a>{body}
-<p style="margin-top:24px"><a href="./">Zur aktuellen Wochenausgabe</a> · <a href="archiv/">Archiv</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div>{BEACON}</body></html>"""
-    (ROOT / "termin-melden.html").write_text(seite("Kinder-Event melden – Termin für Frankfurt eintragen",
+    (ROOT / "termin-melden.html").write_text(rahmen.seite("Kinder-Event melden – Termin für Frankfurt eintragen",
         "Sie veranstalten etwas für Kinder in Frankfurt? Melden Sie Ihren Termin kostenlos für Gude Laune, die Wochenzeitung für Frankfurter Familien.",
-        "<h1>Termin melden</h1>" + form, f'<link rel="canonical" href="{SITE}termin-melden.html">'), encoding="utf-8")
-    (ROOT / "termin-danke.html").write_text(seite("Danke für Ihren Termin", "Danke für Ihren Termin.",
-        f"""<h1>Danke!</h1><p>Ihr Termin ist bei uns angekommen. Wir schauen ihn uns für die nächste Ausgabe an und melden uns bei Rückfragen per E-Mail.</p>
-<p>Damit Sie sehen, wann Ihr Termin erscheint: <a href="{WHATSAPP}">Folgen Sie Gude Laune im WhatsApp-Kanal</a> – jeden Montag um 9:30 Uhr kommt die neue Ausgabe.</p>""",
-        '<meta name="robots" content="noindex">'), encoding="utf-8")
+        f'<article class="r"><h1>Termin melden</h1>{form}</article>', aktiv="termin-melden.html", weg=[("Termin melden", "")],
+        css=css, canonical=SITE + "termin-melden.html"), encoding="utf-8")
+    (ROOT / "termin-danke.html").write_text(rahmen.seite("Danke für Ihren Termin", "Danke für Ihren Termin.",
+        f"""<article class="r"><h1>Danke!</h1><p>Ihr Termin ist bei uns angekommen. Wir schauen ihn uns für die nächste Ausgabe an und melden uns bei Rückfragen per E-Mail.</p>
+<p>Damit Sie sehen, wann Ihr Termin erscheint: <a href="{WHATSAPP}">Folgen Sie Gude Laune im WhatsApp-Kanal</a> – jeden Montag um 9:30 Uhr kommt die neue Ausgabe.</p></article>""", noindex=True), encoding="utf-8")
 
 def sitemap(archiv_keys, archiv_von):
     """lastmod = echtes Datum der letzten inhaltlichen Änderung, nicht das Build-Datum."""
     neu = max([D["von"]] + list(archiv_von.values()))
     urls = [(SITE, D["von"], "weekly", "1.0"), (SITE + "archiv/", neu, "weekly", "0.6"),
-            (SITE + "termin-melden.html", TERMIN_STAND, "yearly", "0.5")]
+            (SITE + "stadtteile.html", neu, "weekly", "0.8"), (SITE + "termin-melden.html", TERMIN_STAND, "yearly", "0.5")]
     urls += [(SITE + f, v[1], "weekly", "0.9" if v[2] == "ratgeber" else "0.8") for f, v in THEMEN.items()]
     urls += [(SITE + f"archiv/{k}.html", archiv_von[k], "yearly", "0.4") for k in archiv_keys]
     body = "".join(f"<url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, m, c, p in urls)
@@ -557,28 +620,46 @@ def archivieren(png_vorhanden):
     aktuell = D
     ausgaben = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(arch.glob("*.json"))]
     themen_seiten(ausgaben)
-    eintraege = []
     keys = []
     archiv_von = {}
-    for f in sorted(arch.glob("*.json"), reverse=True):
+    dateien = sorted(arch.glob("*.json"), reverse=True)
+    for i, f in enumerate(dateien):
         D = json.loads(f.read_text(encoding="utf-8"))
         k = f.stem
         png = f"archiv/{k}.png" if (arch / f"{k}.png").exists() else "ausgabe.png"
         keys.append(k); archiv_von[k] = D["von"]
-        (arch / f"{k}.html").write_text(seite_web(base="../", png=png, canonical=f"{SITE}archiv/{k}.html"), encoding="utf-8")
-        von, bis = d(D["von"]), d(D["bis"])
-        sa = D["wochenende"]["samstag"]["titel"]; so = D["wochenende"]["sonntag"]["titel"]
-        eintraege.append(f'<li><a href="archiv/{k}.html"><b>Ausgabe {D["nr"]} / {D["jahr"]}</b> · {von.day}.{von.month}. – {bis.day}.{bis.month}.{bis.year}</a><br><span>Wochenende: {e(sa)} · {e(so)}</span></li>')
+        (arch / f"{k}.html").write_text(seite_web(base="../", png=png, canonical=f"{SITE}archiv/{k}.html", key=k,
+            davor=dateien[i + 1].stem if i + 1 < len(dateien) else "", danach=dateien[i - 1].stem if i else ""), encoding="utf-8")
     D = aktuell
-    (ROOT / "index.html").write_text(seite_web(), encoding="utf-8")  # neu, damit die Themen-Links drin sind
+    (ROOT / "index.html").write_text(seite_web(key=key, davor=dateien[1].stem if len(dateien) > 1 else ""), encoding="utf-8")
     termin_seiten()
     sitemap(keys, archiv_von)
-    liste = "".join(eintraege)
-    (arch / "index.html").write_text(f"""<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<base href="../"><title>Archiv – Gude Laune</title><link rel="canonical" href="https://gude-laune.de/archiv/"><meta name="description" content="Alle bisherigen Ausgaben von Gude Laune, der Wochenzeitung für Frankfurter Familien.">{FONTS}
-<style>{RECHT_CSS} .r ul{{list-style:none;padding:0}} .r li{{padding:10px 0;border-bottom:1px solid #D8D2C6}} .r li span{{font-size:13px;color:#555}} .r li a{{text-decoration:none}}</style></head>
-<body><div class="r"><a class="logo" href="./">Gude Laune</a><h1>Archiv</h1><p>Alle bisherigen Ausgaben der Wochenzeitung für Frankfurter Familien.</p><ul>{liste}</ul>
-<p><a href="./">← Zur aktuellen Ausgabe</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div>{BEACON}</body></html>""", encoding="utf-8")
+    archiv_seite()
+    (ROOT / "impressum.html").write_text(rechtsseite("Impressum", IMPRESSUM, "impressum.html"), encoding="utf-8")
+    (ROOT / "datenschutz.html").write_text(rechtsseite("Datenschutz", DATENSCHUTZ, "datenschutz.html"), encoding="utf-8")
+    (ROOT / "404.html").write_text(rahmen.seite("Seite nicht gefunden", "", """<article class="r"><h1>Diese Seite gibt es nicht mehr</h1>
+<p>Vielleicht ist sie umgezogen. Die aktuellen Tipps stehen in der <a href="./">Ausgabe dieser Woche</a>, ältere Wochen unter <a href="archiv/">Alle Ausgaben</a>.</p></article>""",
+        base="/", noindex=True), encoding="utf-8")
+
+def archiv_seite():
+    """archiv/index.html: alle Ausgaben mit Titelseite, nach Jahren."""
+    bl, jahr = "", None
+    for a in rahmen.STAND["ausgaben"]:
+        if a["jahr"] != jahr:
+            bl += ("</div>" if jahr else "") + f'<h2>{a["jahr"]}</h2><div class="ti">'
+            jahr = a["jahr"]
+        neu = a["key"] == rahmen.STAND["aktuell"]
+        bl += (f'<a href="{"./" if neu else "archiv/" + a["key"] + ".html"}"><img src="{a["bild"]}" alt="Titelseite Ausgabe {a["nr"]}/{a["jahr"]}" width="420" height="560" loading="lazy">'
+               f'<b>{e(a["zeit"])}</b><span>{"Aktuelle Ausgabe, " if neu else ""}Nr. {a["nr"]} mit {a["tipps"]} Tipps</span><span>{e(a["sa"])}, {e(a["so"])}</span></a>')
+    bl += "</div>" if jahr else ""
+    css = f""".ti{{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:30px 26px;margin-top:14px}} .r .ti a{{color:#161616;text-decoration:none;line-height:1.4}}
+.ti img{{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;box-shadow:0 2px 10px rgba(0,0,0,.18);margin-bottom:12px}}
+.ti b{{display:block;font-weight:800;font-size:17px}} .ti span{{display:block;font-size:14.5px;color:#4A463D}} .ti a:hover b{{color:{rahmen.ROT}}}
+@media (max-width:640px){{.ti{{grid-template-columns:1fr 1fr;gap:24px 14px}} .ti b{{font-size:15.5px}} .ti span{{font-size:13.5px}}}}"""
+    (ROOT / "archiv" / "index.html").write_text(rahmen.seite("Alle Ausgaben",
+        "Alle bisherigen Ausgaben von Gude Laune, der Wochenzeitung für Frankfurter Familien.",
+        f'<article class="r"><h1>Alle Ausgaben</h1><p>Jede Woche eine Zeitungsseite, hier zum Nachlesen. Viele Orte und Angebote lohnen sich auch später noch.</p>{bl}</article>',
+        aktiv="archiv/", weg=[("Alle Ausgaben", "")], css=css, base="../", canonical=SITE + "archiv/"), encoding="utf-8")
 
 def teilen_menue(url, png):
     text = urllib.parse.quote(f"Gude Laune – die Kinder-Events der Woche in Frankfurt: {url}")
@@ -629,21 +710,40 @@ if(btn){{
 }})();
 </script>"""
 
-def seite_web(base='', png='ausgabe.png', canonical=SITE):
-    von, bis = d(D["von"]), d(D["bis"])
-    titel = f"Gude Laune – Kinder-Events in Frankfurt, {von.day}.–{bis.day}. {MON[bis.month]} {bis.year}"
+HEUTE_JS = """<script>(function(){var n=new Date(),h=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2);
+if(!document.querySelector('.wt[data-t="'+h+'"]'))return;
+document.querySelectorAll('[data-t]').forEach(function(x){if(x.dataset.t===h)x.classList.add('heute');else if(x.dataset.t<h)x.classList.add('vorbei');});})();</script>"""
+
+def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', danach=''):
+    """Webseite einer Ausgabe. key = eigene Nummer (JJJJ-NN), davor/danach = Nachbarausgaben zum Blättern."""
+    global WEB
+    titel = f"Gude Laune – Kinder-Events in Frankfurt, {spanne(D['von'], D['bis'])}"
+    alt = bool(base) and key != rahmen.STAND["aktuell"]
+    WEB = True
+    blatt = zeitung()
+    WEB = False
+    hinweis = f'''<p class="aelter">Das ist eine ältere Ausgabe. <a href="./">Zur Ausgabe dieser Woche</a></p>''' if alt else ""
+    blaettern = ('<nav class="blaettern" aria-label="Ausgaben blättern">' + (f'<a href="archiv/{davor}.html">‹ Vorige Woche</a>' if davor else "<span></span>")
+                 + '<a href="archiv/">Alle Ausgaben</a>'
+                 + (f'<a href="{"./" if danach == rahmen.STAND["aktuell"] else f"archiv/{danach}.html"}">Nächste Woche ›</a>' if danach else "<span></span>") + "</nav>")
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 {f'<base href="{base}">' if base else ""}<title>{e(titel)}</title>
 <meta name="description" content="Was ist los mit Kindern in Frankfurt? Die Wochenzeitung für Frankfurter Familien: Kinder-Events, Flohmärkte und Wetter – jede Woche neu, nach Stadtteilen.">
 <link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(titel)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE}{png}">
 <script type="application/ld+json">{jsonld()}</script>
-{FONTS}<style>{CSS}
-body{{background:#E9E4D8}}
-.wrap{{max-width:800px;margin:0 auto;padding:16px 0 40px}}
+{FONTS}<style>{CSS}{rahmen.CSS}
+.paper{{padding:26px 36px 30px}} .titel{{font-weight:900;font-size:30px;line-height:1.15;margin:0;text-wrap:balance}}
+.dateline{{font-size:14px}} .k{{font-size:12.5px;letter-spacing:.06em}} .wd{{font-size:14px}} .tp{{font-size:19px}} .credit{{font-size:11.5px;color:#666}}
+.t,.mx,.kx{{font-size:15.5px;line-height:1.45}} .fx{{font-size:14.5px}} .wh{{font-size:24px}} .mt,.kh{{font-size:18px}} .fh{{font-size:16.5px}} .anzx{{font-size:15px}} .foot{{font-size:12.5px}}
+.weekend{{overflow:hidden}} .paper .acc{{color:{rahmen.ROT}}} .paper .pic,.paper .pic img,.paper .pic .illu{{height:190px}} .weekhead .h{{font-size:22px}}
+.wt.heute{{background:{B};color:#fff}} .wt.heute .wd{{color:#fff}} .wt.heute .wi{{background:#fff;border-radius:50%;padding:3px}} .vorbei{{opacity:.55}}
+.wk.heute{{background:#fff;margin:0 -12px;padding:12px;border-radius:4px}} .wk.heute .k::before{{content:"Heute";background:{B};color:#fff;border-radius:3px;padding:2px 7px;margin-right:8px;text-transform:none;letter-spacing:0}}
+.aelter{{background:#fff;margin:0 0 14px;padding:12px 18px;border-radius:4px;font-weight:700}} .aelter a{{color:{B}}}
+.blaettern{{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin:18px 0 0;font-weight:800}} .blaettern a{{color:{B};padding:8px 0}} .blaettern a:last-child{{text-align:right}} .blaettern a:hover{{text-decoration:underline}}
 .paper{{box-shadow:0 2px 18px rgba(0,0,0,.08)}}
 .anz{{margin-top:16px}}
 .dl{{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 12px 0}}
-.btn{{background:{B};color:#fff;font-weight:800;padding:11px 18px;border-radius:8px;border:0;font:inherit;font-weight:800;font-size:16px;cursor:pointer}} .btn.alt{{background:#25A366}} .btn.share{{background:{A}}}
+.btn{{background:{B};color:#fff;font-weight:800;padding:11px 18px;border-radius:8px;border:0;font:inherit;font-weight:800;font-size:16px;cursor:pointer}} .btn.alt{{background:#1A7F4B}} .btn.share{{background:#fff;color:{B};box-shadow:inset 0 0 0 2px {B}}}
 .sharebox{{position:relative;display:inline-block}}
 .sharemenu{{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);background:#fff;border:1px solid #D8D2C6;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);padding:6px;min-width:230px;z-index:10;text-align:left}}
 .sharemenu.offen{{display:block}} .sharemenu [hidden]{{display:none}}
@@ -651,40 +751,28 @@ body{{background:#E9E4D8}}
 .sharemenu a:hover,.sharemenu button:hover{{background:#F5F2EA}}
 .sharemenu small{{display:block;padding:6px 12px 4px;color:#777;font-size:11.5px;line-height:1.35}}
 .anz{{transition:opacity .35s}} .anz.wechsel{{opacity:.15}}
-.legal{{text-align:center;font-size:12px;color:#666;margin-top:22px}} .legal a{{text-decoration:underline}}
-.strip{{display:block;background:{B};color:#fff;text-align:center;font-weight:700;font-size:14px;padding:9px 12px;border-radius:6px;margin:0 0 12px}}
-.strip b{{color:#FFC9BF}}
-.banners{{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 0}}
-.bn{{display:grid;grid-template-columns:120px 1fr;background:#fff;border:2px solid {B};border-radius:8px;overflow:hidden;min-height:130px}}
-.bn .bi{{background-size:cover;background-position:center}}
-.bn .bt{{padding:12px 14px}} .bn .bh{{font-weight:900;font-size:19px;line-height:1.15;margin:4px 0}} .bn .bx{{font-size:13px;line-height:1.4}}
-.bn .bc{{display:inline-block;margin-top:8px;font-weight:800;font-size:13px;color:{A}}}
-.bn.sj{{border-color:{A}}} .bn.sj .bi{{background-color:#FBF3E4;background-size:cover;background-position:center top}}
-.themen{{text-align:center;font-size:13px;margin-top:10px;color:#444;line-height:1.8;padding:0 10px}} .themen a{{color:{B};text-decoration:underline;margin:0 4px}}
-.archivlink{{text-align:center;margin-top:16px;font-weight:800}} .archivlink a{{color:{B};text-decoration:underline}}
 .wk a:hover,.wh a:hover,.mt a:hover{{text-decoration:underline}}
 {partner.CSS}
 @media (max-width:640px){{
- .paper{{padding:18px 14px}} .mast{{grid-template-columns:1fr}} .ear{{display:none}} .logo{{font-size:52px}}
+ .paper{{padding:18px 14px}} .titel{{font-size:25px}} .paper .dateline{{flex-direction:row}} .dateline span:nth-child(2){{display:none}} .wehead{{flex-direction:column;gap:3px;padding:9px 14px}} .wehead .k{{letter-spacing:0;text-transform:none;font-size:14.5px}} .paper .pic,.paper .pic img,.paper .pic .illu{{height:200px}}
  .dateline{{flex-direction:column;align-items:center;text-align:center}} .weather{{gap:1px}} .wd span{{display:block}}
  .wgrid,.wkgrid{{grid-template-columns:1fr}} .wcol+.wcol{{padding-left:0;border-left:0;border-top:1px solid #D8D2C6;margin-top:12px;padding-top:12px}} .wcol:first-child{{padding-right:0}}
- .anz{{grid-template-columns:110px 1fr}} .banners{{grid-template-columns:1fr}} .sharemenu{{left:auto;right:0;transform:none}} .wrap{{padding:10px 8px 30px}}
+ .anz{{grid-template-columns:110px 1fr}} .wk.heute{{margin:0 -8px;padding:10px 8px}} .dl .btn,.sharebox{{width:100%;text-align:center}} .sharemenu{{left:0;right:0;transform:none}}
 }}
-</style></head><body><div class="wrap">
-<a class="strip" href="https://nordend-spieleverleih.de/kindergeburtstag-frankfurt/">Kindergeburtstag in Frankfurt geplant? <b>Spiele ausleihen beim Nordend-Spieleverleih →</b></a>
-{zeitung()}
+</style></head><body>{rahmen.kopf("" if base else "./")}
+<div class="gl-in gl-raster">{rahmen.spalte(ohne=key)}<main class="gl-haupt" id="inhalt" tabindex="-1">{rahmen.BAND}{hinweis}
+{blatt}
+{blaettern}
 <div class="dl"><a class="btn" href="{png}" download>Wochenbild herunterladen</a><a class="btn alt" href="{WHATSAPP}">WhatsApp-Kanal folgen</a>{teilen_menue(canonical, png)}</div>
-{banner()}
 {partner.banner()}
-<div class="archivlink"><a href="archiv/">Alle bisherigen Ausgaben im Archiv →</a></div>
-{themen_links()}
-<div class="legal">Ein Angebot von <a href="https://nordend-spieleverleih.de/">Nordend-Spieleverleih</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></div>
-</div>{rotation_js(png)}{partner.JS}{BEACON}</body></html>'''
+</main></div>
+{rahmen.fuss()}{rotation_js(png)}{partner.JS}{rahmen.JS}{"" if alt else HEUTE_JS}{BEACON}</body></html>'''
 
 if __name__ == "__main__":
     if "--wetter" in ARGS:
         try: wetter_holen()
         except Exception as ex: print("Wetter nicht geladen:", ex)
+    wetter_aus_archiv()
     if "--fonts" in ARGS:
         try: fonts_laden(); FONTS = fonts_link() + ICONS
         except Exception as ex: print("Schriften nicht geladen:", ex)
@@ -692,7 +780,6 @@ if __name__ == "__main__":
         bilder_laden()
         spiele_laden()
     (ROOT / "ausgabe.html").write_text(seite_bild(), encoding="utf-8")
-    (ROOT / "index.html").write_text(seite_web(), encoding="utf-8")
     if "--png" in ARGS:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
@@ -712,7 +799,5 @@ if __name__ == "__main__":
             pg.wait_for_timeout(200)
             pg.screenshot(path=str(ROOT / "ausgabe.png"), full_page=True)
             b.close()
-    (ROOT / "impressum.html").write_text(rechtsseite("Impressum", IMPRESSUM), encoding="utf-8")
-    (ROOT / "datenschutz.html").write_text(rechtsseite("Datenschutz", DATENSCHUTZ), encoding="utf-8")
     archivieren("--png" in ARGS)
     print("Ausgabe", D["nr"], "gebaut")

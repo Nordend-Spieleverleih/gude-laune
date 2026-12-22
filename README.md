@@ -18,7 +18,7 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `archiv/` – jede Ausgabe wird automatisch dauerhaft gespeichert (Seite, Bild, Daten); Übersicht unter gude-laune.de/archiv/
 - `impressum.html`, `datenschutz.html` – Rechtstexte (werden mitgebaut)
 - `fonts/` – Schriften werden selbst ausgeliefert (keine Verbindung zu Google Fonts)
-- Werbebanner für den Nordend-Spieleverleih auf der Webseite (Funktion `banner()` in `build/build.py`), Link zum WhatsApp-Kanal: `WHATSAPP` in `build/build.py`
+- Werbebanner für den Nordend-Spieleverleih auf der Webseite (Kästen in der linken Spalte und Leiste am Handy, `build/rahmen.py`), Link zum WhatsApp-Kanal: `WHATSAPP` in `build/rahmen.py`
 - `data/partner.json` + `build/partner.py` + `produkte/partner/<name>/` – Partner-Banner (Kooperationen, aktuell little raised): rotiert alle 2 Sekunden unter den Nordend-Kacheln, stoppt bei Maus darüber, Links mit `rel="sponsored"` und UTM-Kennung. Die Kennzeichnung „Anzeige“ bleibt drin (Kooperation mit Gegenleistung = Werbung). Produkte ändern = Eintrag in `partner.json` + Bild (ca. 240 px breit) in den Ordner legen.
 - `data/spiele.json` – alle Spiele des Spieleverleihs für das wechselnde Werbebanner (alle 5 Sekunden ein anderes Spiel, nur auf der Webseite). Fotos lädt der Bau nach `produkte/spiele/`.
 - Teilen-Button mit Menü (WhatsApp, Facebook, Telegram, E-Mail, Link kopieren, am Handy: Wochenbild direkt teilen)
@@ -67,3 +67,12 @@ Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster
 - `termin-melden.html` – Formular für Veranstalter, Versand über FormSubmit an info@nordend-spieleverleih.de (beim allerersten Absenden kommt eine Bestätigungsmail von FormSubmit, einmal bestätigen). Danke-Seite `termin-danke.html` (noindex).
 - Sitemap: `lastmod` ist jetzt das echte Änderungsdatum (Ausgabe-Datum bzw. `stand`), nicht mehr das Build-Datum.
 - Alle Themen-, Ratgeber- und Stadtteilseiten verlinken sich gegenseitig („Mehr bei Gude Laune“) und haben einen WhatsApp-Kanal-Hinweis.
+
+## Rahmen der Webseite (seit 22.12.2026, Wunsch des Herausgebers: richtiger Header, linke Spalte)
+- `build/rahmen.py` – Zeitungskopf, Menüleiste, linke Spalte (Stadtteile mit Tipps dieser Woche, Eigenanzeigen, letzte Ausgaben), Fußbereich, Brotkrumen. Gilt für alle Seiten inklusive `/heute`. Farben, Links und Menü nur hier ändern.
+- Neue Stadtteil-, Themen- und Ratgeberseiten erscheinen automatisch in Menü, Spalte und Fußbereich. Ab 5 Themen wandern die übrigen in ein Aufklappmenü „Mehr Themen“.
+- `stadtteile.html` – Übersicht aller Stadtteile. Reihenfolge = Reihenfolge in `data/stadtteile.json`. Kopffotos der Stadtteilseiten: `STADTTEIL_FOTO` in `build/build.py` (ids aus `data/bilder.json`).
+- `archiv/index.html` – „Alle Ausgaben“ mit Titelseiten; kleine Vorschauen liegen in `archiv/vorschau/` und entstehen automatisch aus den Wochenbildern.
+- Auf der Webseite ist der heutige Tag markiert, vergangene Tage der Woche sind blasser.
+- **Das Wochenbild und die Social-Bilder haben mit dem Rahmen nichts zu tun**: `ausgabe.html` wird weiter ohne Rahmen gebaut (`WEB = False`).
+- Ist der Wetterdienst nicht erreichbar, bleibt das zuletzt gespeicherte Wetter der Ausgabe stehen.
