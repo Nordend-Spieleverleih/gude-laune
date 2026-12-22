@@ -78,3 +78,4 @@ Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster
 - Ist der Wetterdienst nicht erreichbar, bleibt das zuletzt gespeicherte Wetter der Ausgabe stehen.
 - `partner-werden.html` + roter Aufruf über dem Fußbereich jeder Seite (`ruf()` in `build/rahmen.py`): Einladung zu Partnerschaften, Kontakt per E-Mail an info@nordend-spieleverleih.de. Im Menü unter „Mitmachen“.
 - Zeichen für WhatsApp, Instagram und Facebook im Fußbereich: Simple Icons (CC0), `ICONS` in `build/rahmen.py`.
+- `data/ferien.json` + `build/ferien.py` – Ferienkalender „21 Ferientage, 21 Ideen“ als farbige Kacheln auf der Weihnachtsferien-Seite, Hinweis auf der Startseite bis Ferienende. `build/ferien_social.py` erzeugt daraus die Bilder für Instagram/Facebook (`social/ferien/`).

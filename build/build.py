@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import motive
 import illustrationen
 import ratgeber
+import ferien
 import partner
 import rahmen
 
@@ -499,7 +500,7 @@ def themen_seiten(ausgaben, schreiben=True):
     for datei, r in ratgeber.SEITEN.items():
         ts = [t for t in alle if r["filter"](t)] if r.get("filter") else None
         seiten[datei] = dict(kurz=r["kurz"], titel=r["titel"], desc=r["desc"], intro=r["html"], ts=ts, extra="",
-                             stand=r["stand"], art="ratgeber", termine_titel=r.get("termine_titel", "Demnächst"))
+                             stand=r["stand"], art="ratgeber", css=r.get("css", ""), termine_titel=r.get("termine_titel", "Demnächst"))
     THEMEN.clear()
     for datei, p in seiten.items():
         ts = p["ts"]
@@ -519,7 +520,7 @@ def themen_seiten(ausgaben, schreiben=True):
         (ROOT / datei).write_text(rahmen.seite(titel, desc, f"""<article class="r"><h1>{e(titel)}</h1>{p.get("foto", "")}{intro}{termine}{p.get("extra","")}
 <div class="cta"><b>Jede Woche die neuen Kinder-Events für Frankfurt aufs Handy.</b> <a href="{WHATSAPP}">WhatsApp-Kanal folgen</a></div>
 {mehr}<p class="klein">Alle Angaben ohne Gewähr. Maßgeblich sind die Seiten der Veranstalter.</p></article>""",
-            aktiv=datei, weg=weg, css=THEMEN_CSS, canonical=SITE + datei), encoding="utf-8")
+            aktiv=datei, weg=weg, css=THEMEN_CSS + p.get("css", ""), canonical=SITE + datei), encoding="utf-8")
 
 THEMEN_CSS = f""".r ul{{list-style:none;padding:0}} .r li{{padding:13px 0;border-bottom:1px solid #D8D2C6;line-height:1.5}} .r .alt li{{color:#4A463D}}
 .r li b a{{color:inherit;text-decoration-color:#B9B3A6;text-underline-offset:3px}} .r li b a:hover{{color:{B}}}
@@ -790,7 +791,7 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
  .anz{{grid-template-columns:110px 1fr}} .wk.heute{{margin:0 -8px;padding:10px 8px}} .dl .btn,.sharebox{{width:100%;text-align:center}} .sharemenu{{left:0;right:0;transform:none}}
 }}
 </style></head><body>{rahmen.kopf("" if base else "./")}
-<div class="gl-in gl-raster">{rahmen.spalte(ohne=key)}<main class="gl-haupt" id="inhalt" tabindex="-1">{rahmen.BAND}{hinweis}
+<div class="gl-in gl-raster">{rahmen.spalte(ohne=key)}<main class="gl-haupt" id="inhalt" tabindex="-1">{rahmen.BAND}{ferien.band() if not alt and D["von"] <= ratgeber.FERIEN_BIS else ""}{hinweis}
 {blatt}
 {blaettern}
 <div class="dl"><a class="btn" href="{png}" download>Wochenbild herunterladen</a><a class="btn alt" href="{WHATSAPP}">WhatsApp-Kanal folgen</a>{teilen_menue(canonical, png)}</div>

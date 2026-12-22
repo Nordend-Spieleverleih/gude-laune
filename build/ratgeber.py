@@ -6,6 +6,8 @@ Jede Seite hat festen Text (unten) und kann zusätzlich passende Termine aus all
 Neue Seiten: einfach einen Eintrag in SEITEN ergänzen. Saisonseiten 4–6 Wochen vor der Saison anlegen.
 """
 
+import ferien
+
 NV = "https://nordend-spieleverleih.de/"
 
 # Weihnachtsferien Hessen 2026/27 laut Hessischem Kultusministerium: 23.12.2026 – 12.01.2027
@@ -49,8 +51,8 @@ KINDERGEBURTSTAG = f"""
 """
 
 WEIHNACHTSFERIEN = f"""
-<p>Die Weihnachtsferien in Hessen dauern vom <b>23. Dezember 2026 bis zum 12. Januar 2027</b>. Drei Wochen, in denen Kinder zu Hause sind und Eltern Ideen brauchen – besonders für die Tage zwischen den Jahren und die „Hessenwoche“ nach Neujahr, wenn in anderen Bundesländern schon wieder Schule ist und es in Frankfurt etwas ruhiger wird.</p>
-<p>Unten stehen alle Termine aus Gude Laune, die in die Ferien fallen. Die Liste wächst jeden Montag mit der neuen Ausgabe.</p>
+<p>Die Weihnachtsferien in Hessen dauern vom <b>23. Dezember 2026 bis zum 12. Januar 2027</b>. Am Ende liegt die <b>Hessenwoche vom 6. bis 12. Januar</b>, wenn in vielen anderen Bundesländern schon wieder Schule ist. Hier steht für jeden Ferientag eine Idee, was Kinder in Frankfurt machen können, mit Uhrzeit, Alter und Stadtteil.</p>
+{ferien.inhalt()}
 
 <h2>Ideen, die in den Ferien immer gehen</h2>
 <ul class="tipps">
@@ -75,11 +77,12 @@ SEITEN = {
     },
     "weihnachtsferien-frankfurt-mit-kindern.html": {
         "kurz": "Weihnachtsferien",
-        "titel": "Weihnachtsferien 2026/27 mit Kindern in Frankfurt",
-        "desc": "Was tun in den Weihnachtsferien in Frankfurt (23.12.2026–12.01.2027)? Kinder-Events, Museen, Zoo, Palmengarten und Ideen für Regentage.",
-        "stand": "2026-12-14",
+        "titel": "Weihnachtsferien und Hessenwoche in Frankfurt: 21 Ferientage, 21 Ideen",
+        "desc": "Weihnachtsferien 2026/27 und Hessenwoche mit Kindern in Frankfurt: für jeden Tag vom 23. Dezember bis 12. Januar eine Idee mit Uhrzeit, Alter und Stadtteil.",
+        "stand": "2026-12-22",
+        "css": ferien.CSS,
         "html": WEIHNACHTSFERIEN,
-        "filter": lambda t: FERIEN_VON <= t["datum"] <= FERIEN_BIS,
-        "termine_titel": "Termine in den Weihnachtsferien",
+        "filter": lambda t: FERIEN_VON <= t["datum"] <= FERIEN_BIS and not any(t["datum"] == x[0] and t["titel"] == x[2] for x in ferien.TAGE),
+        "termine_titel": "Weitere Termine in den Ferien",
     },
 }
