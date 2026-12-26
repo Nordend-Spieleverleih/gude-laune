@@ -229,6 +229,290 @@
     "kunst"
    ],
    "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "dino-skelett-museum",
+   "datei": "img/illu/dino-skelett-museum.jpg",
+   "motiv": "Zwei Kinder mit Wollmützen vor einem riesigen Dino-Skelett im Museum",
+   "stichworte": [
+    "dino",
+    "saurier",
+    "senckenberg",
+    "urzeit",
+    "skelett",
+    "fossil",
+    "knochen",
+    "naturmuseum"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "eislaufen-kinder",
+   "datei": "img/illu/eislaufen-kinder.jpg",
+   "motiv": "Zwei Kinder laufen Hand in Hand Schlittschuh in der Eishalle",
+   "stichworte": [
+    "eislauf",
+    "eisbahn",
+    "eissporthalle",
+    "eisdisco",
+    "schlittschuh",
+    "eiswinter"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "winterlichter-eisbaer",
+   "datei": "img/illu/winterlichter-eisbaer.jpg",
+   "motiv": "Leuchtender Eisbär im verschneiten Botanischen Garten, Familie von hinten",
+   "stichworte": [
+    "winterlichter",
+    "lichterfest",
+    "lichtergarten",
+    "leuchtende polarwelt"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    12,
+    1
+   ]
+  },
+  {
+   "id": "rumpelstilzchen-feuer",
+   "datei": "img/illu/rumpelstilzchen-feuer.jpg",
+   "motiv": "Männchen mit roter Zipfelmütze tanzt nachts im Wald ums Feuer",
+   "stichworte": [
+    "rumpelstilzchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "frau-holle-kissen",
+   "datei": "img/illu/frau-holle-kissen.jpg",
+   "motiv": "Frau Holle schüttelt ein Kissen aus dem Fenster, es schneit",
+   "stichworte": [
+    "frau holle",
+    "holle",
+    "goldmarie",
+    "pechmarie"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "masken-basteln",
+   "datei": "img/illu/masken-basteln.jpg",
+   "motiv": "Kind hält eine selbst gebastelte Fuchsmaske vors Gesicht, Farben und Pinsel",
+   "stichworte": [
+    "maske",
+    "mischwesen",
+    "kostüme basteln",
+    "verkleid"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "pinguine-zoo",
+   "datei": "img/illu/pinguine-zoo.jpg",
+   "motiv": "Kind mit roter Mütze schaut drei Pinguinen am Wasser zu, Schnee",
+   "stichworte": [
+    "zoo",
+    "pinguin",
+    "tierpark",
+    "opel-zoo"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "flohmarkt-teddy",
+   "datei": "img/illu/flohmarkt-teddy.jpg",
+   "motiv": "Flohmarkttisch mit Teddy, Spielzeugauto, Büchern und Lampe",
+   "stichworte": [
+    "flohmarkt",
+    "kinderflohmarkt",
+    "trödel",
+    "basar",
+    "secondhand"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "experimente-labor",
+   "datei": "img/illu/experimente-labor.jpg",
+   "motiv": "Zwei Kinder mit Schutzbrillen und blubberndem Glaskolben",
+   "stichworte": [
+    "experiment",
+    "labor",
+    "forsch",
+    "chemie",
+    "experiminta",
+    "wissenschaft",
+    "weltwissen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "backen-teig",
+   "datei": "img/illu/backen-teig.jpg",
+   "motiv": "Kind rollt Teig auf dem Küchentisch aus, Schnee vor dem Fenster",
+   "stichworte": [
+    "backen",
+    "backkurs",
+    "backwerkstatt",
+    "plätzchen",
+    "teig",
+    "kochen",
+    "kochkurs"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kasperltheater",
+   "datei": "img/illu/kasperltheater.jpg",
+   "motiv": "Gestreiftes Puppentheater mit König und Krokodil, zwei Kinder von hinten",
+   "stichworte": [
+    "kasper",
+    "puppentheater",
+    "figurentheater",
+    "handpuppen",
+    "puppenspiel",
+    "marionetten"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "malen-staffelei",
+   "datei": "img/illu/malen-staffelei.jpg",
+   "motiv": "Kind malt eine Sonne auf eine Leinwand, Schnee vor dem Fenster",
+   "stichworte": [
+    "malen",
+    "malerei",
+    "malwerkstatt",
+    "malkurs",
+    "staffelei",
+    "atelier",
+    "kinderatelier"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "roboter-programmieren",
+   "datei": "img/illu/roboter-programmieren.jpg",
+   "motiv": "Kind steuert einen kleinen Roboter per Tablet durch einen Parcours aus Holzklötzen",
+   "stichworte": [
+    "programmier",
+    "coding",
+    "robotics",
+    "tablet",
+    "informatik",
+    "künstliche intelligenz"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "teleskop-sterne",
+   "datei": "img/illu/teleskop-sterne.jpg",
+   "motiv": "Kind auf einem Hocker schaut durch ein großes Fernrohr in den Sternenhimmel",
+   "stichworte": [
+    "sternwarte",
+    "planetarium",
+    "teleskop",
+    "astronom",
+    "sternenhimmel",
+    "weltall",
+    "weltraum"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "wald-lupe-kaefer",
+   "datei": "img/illu/wald-lupe-kaefer.jpg",
+   "motiv": "Zwei Kinder betrachten im Wald einen Käfer durch die Lupe",
+   "stichworte": [
+    "käfer",
+    "insekten",
+    "waldführung",
+    "walderlebnis",
+    "waldtag",
+    "naturführung",
+    "naturforscher",
+    "lupe"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "fasching-kostueme",
+   "datei": "img/illu/fasching-kostueme.jpg",
+   "motiv": "Pirat, Biene und Clown tanzen im Konfetti",
+   "stichworte": [
+    "fasching",
+    "fastnacht",
+    "karneval",
+    "kreppel",
+    "kostümfest",
+    "kinderfasching"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    1,
+    2,
+    3
+   ]
   }
  ]
 }
