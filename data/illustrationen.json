@@ -23,7 +23,10 @@
   "anlaesse": "MAHe0nOx1Vg",
   "winterfeste": "MAHe0tbdH4w",
   "kunstkino": "MAHe0qyy1Rg",
-  "korrektur": "MAHe0tHzjfc"
+  "korrektur": "MAHe0tHzjfc",
+  "feste1": "MAHe0sqlzwc",
+  "feste2": "MAHe0t7WLnw",
+  "feste3": "MAHe0rcmbuY"
  },
  "illustrationen": [
   {
@@ -2472,6 +2475,375 @@
     7,
     8,
     9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "drachenboot-rennen",
+   "datei": "img/illu/drachenboot-rennen.jpg",
+   "motiv": "Drachenboot mit Trommler auf dem Fluss",
+   "genau": [
+    "drachenboot",
+    "drachenbootfest"
+   ],
+   "stichworte": [
+    "main",
+    "paddel"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "papierdrachen-basteln",
+   "datei": "img/illu/papierdrachen-basteln.jpg",
+   "motiv": "Kinder basteln einen langen bunten Papierdrachen",
+   "genau": [
+    "chinesisch",
+    "drachentanz",
+    "mondfest"
+   ],
+   "stichworte": [
+    "drache",
+    "basteln"
+   ],
+   "erste_ausgabe": "2026-52",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "maibaum-tanz",
+   "datei": "img/illu/maibaum-tanz.jpg",
+   "motiv": "Kinder tanzen mit Bändern um den Maibaum",
+   "genau": [
+    "maibaum",
+    "1. mai",
+    "tag der arbeit",
+    "maifest"
+   ],
+   "stichworte": [
+    "frühlingsfest",
+    "tanz"
+   ],
+   "monate": [
+    4,
+    5
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "radrennen-zuschauer",
+   "datei": "img/illu/radrennen-zuschauer.jpg",
+   "motiv": "Kinder jubeln am Straßenrand einem Radrennen zu",
+   "genau": [
+    "radklassiker",
+    "radrennen",
+    "velotour"
+   ],
+   "stichworte": [
+    "eschborn",
+    "1. mai"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "waeldchestag",
+   "datei": "img/illu/waeldchestag.jpg",
+   "motiv": "Karussell und Buden auf der Waldlichtung",
+   "genau": [
+    "wäldchestag",
+    "wäldches",
+    "pfingst"
+   ],
+   "stichworte": [
+    "volksfest",
+    "stadtwald"
+   ],
+   "monate": [
+    5,
+    6
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "blumenkranz-wiese",
+   "datei": "img/illu/blumenkranz-wiese.jpg",
+   "motiv": "Kinder binden Blumenkränze auf der Wiese",
+   "genau": [
+    "blumenkranz",
+    "mittsommer"
+   ],
+   "stichworte": [
+    "pfingst",
+    "wiese",
+    "frühlingsfest"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "kinderschminken",
+   "datei": "img/illu/kinderschminken.jpg",
+   "motiv": "Kind wird als Tiger geschminkt, Luftschlangen",
+   "genau": [
+    "kinderschminken",
+    "schminken"
+   ],
+   "stichworte": [
+    "fasching",
+    "fastnacht",
+    "karneval",
+    "kostüm"
+   ],
+   "monate": [
+    1,
+    2,
+    3
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "kreppel-fasching",
+   "datei": "img/illu/kreppel-fasching.jpg",
+   "motiv": "Teller mit Kreppeln, Maske und Konfetti",
+   "genau": [
+    "kreppel",
+    "krapfen",
+    "berliner essen"
+   ],
+   "stichworte": [
+    "fasching",
+    "fastnacht",
+    "karneval",
+    "kreppelkaffee"
+   ],
+   "monate": [
+    1,
+    2,
+    3
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "osterhase-nest",
+   "datei": "img/illu/osterhase-nest.jpg",
+   "motiv": "Osterhase zwischen Tulpen neben dem Osternest",
+   "genau": [
+    "osternest",
+    "osterhase"
+   ],
+   "stichworte": [
+    "oster"
+   ],
+   "monate": [
+    3,
+    4
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "osterzopf-backen",
+   "datei": "img/illu/osterzopf-backen.jpg",
+   "motiv": "Kinder backen einen Osterzopf mit bunten Eiern",
+   "genau": [
+    "osterzopf",
+    "hefezopf",
+    "osterbäckerei"
+   ],
+   "stichworte": [
+    "oster",
+    "backen"
+   ],
+   "monate": [
+    3,
+    4
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "sackhuepfen-geburtstag",
+   "datei": "img/illu/sackhuepfen-geburtstag.jpg",
+   "motiv": "Sackhüpfen beim Kindergeburtstag im Park",
+   "genau": [
+    "sackhüpfen"
+   ],
+   "stichworte": [
+    "geburtstag",
+    "spielfest",
+    "kinderfest"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "topfschlagen",
+   "datei": "img/illu/topfschlagen.jpg",
+   "motiv": "Topfschlagen auf der Wiese",
+   "genau": [
+    "topfschlagen"
+   ],
+   "stichworte": [
+    "geburtstag",
+    "spiele"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "schultueten-basteln",
+   "datei": "img/illu/schultueten-basteln.jpg",
+   "motiv": "Kinder und Eltern basteln Schultüten",
+   "genau": [
+    "schultüten basteln"
+   ],
+   "stichworte": [
+    "schultüte",
+    "einschulung"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "erster-schultag",
+   "datei": "img/illu/erster-schultag.jpg",
+   "motiv": "Erstklässler mit Schultüten vor dem Schultor",
+   "genau": [
+    "erster schultag",
+    "erstklässler",
+    "schulanfänger"
+   ],
+   "stichworte": [
+    "einschulung",
+    "schulanfang"
+   ],
+   "monate": [
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "gartenfest-lampions",
+   "datei": "img/illu/gartenfest-lampions.jpg",
+   "motiv": "Sommerfest im Garten mit Lampions und Limonade",
+   "genau": [
+    "gartenfest",
+    "lampion"
+   ],
+   "stichworte": [
+    "sommerfest",
+    "sommer",
+    "hoffest"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "eierlauf",
+   "datei": "img/illu/eierlauf.jpg",
+   "motiv": "Eierlauf auf der Wiese unter Wimpeln",
+   "genau": [
+    "eierlauf"
+   ],
+   "stichworte": [
+    "sommerfest",
+    "spielfest",
+    "kinderfest"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "halloween-party",
+   "datei": "img/illu/halloween-party.jpg",
+   "motiv": "Halloweenparty mit Papierfledermäusen und Kürbissen",
+   "genau": [
+    "halloweenparty",
+    "halloween-party",
+    "gruselparty"
+   ],
+   "stichworte": [
+    "halloween",
+    "grusel"
+   ],
+   "monate": [
+    10
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "kuerbisse-leuchten",
+   "datei": "img/illu/kuerbisse-leuchten.jpg",
+   "motiv": "Leuchtende Kürbisse auf dem Zaun mit Eule",
+   "genau": [
+    "kürbisfest",
+    "kürbisausstellung"
+   ],
+   "stichworte": [
+    "halloween",
+    "kürbis",
+    "grusel"
+   ],
+   "monate": [
+    10
    ],
    "erste_ausgabe": "2026-52"
   }
