@@ -1,13 +1,16 @@
 """Zerlegt einen Illustrations-Bogen (Raster mit cremefarbenen Stegen) in einzelne Motive.
 
 Aufruf:  python build/illu_schneiden.py bogen.png SPALTENxZEILEN id1 id2 id3 …
-Die ids in Leserichtung; "-" überspringt ein Feld. Ergebnis: img/illu/<id>.jpg (400×400).
+Die ids in Leserichtung; "-" überspringt ein Feld.
+Ergebnis: img/illu/<id>.jpg (400×400, Webseite und Wochenbild) und, wenn das Motiv im Bogen mindestens
+600 px groß ist, img/illu/gross/<id>.webp (höchstens 1080×1080, für die Storys und Karussellbilder).
 Danach jedes Motiv ANSEHEN und in data/illustrationen.json eintragen.
 """
 import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
+Image.MAX_IMAGE_PIXELS = None
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -46,6 +49,9 @@ def main():
         if s < 190:
             print(f"WARNUNG: {name} hat nur {s} px – Bogen in höherer Auflösung holen!")
         z.resize((400, 400), Image.LANCZOS).save(ziel / f"{name}.jpg", quality=86)
+        if s >= 600:
+            (ziel / "gross").mkdir(exist_ok=True)
+            z.resize((min(s, 1080),) * 2, Image.LANCZOS).save(ziel / "gross" / f"{name}.webp", quality=74, method=5)
         print(f"img/illu/{name}.jpg  (aus {s} px)")
 
 if __name__ == "__main__":

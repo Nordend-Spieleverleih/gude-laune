@@ -3,7 +3,9 @@
 Bibliothek: data/illustrationen.json + img/illu/*.jpg
 Reihenfolge je Tipp:
   1. "illu": "<id>" im Eintrag (so macht es die Wochenproduktion – jede Ausgabe bekommt eigene Motive)
-  2. sonst ein passendes Motiv aus der Bibliothek (Stichworte, Saison; kein Motiv doppelt in einer Ausgabe)
+  2. sonst ein passendes Motiv aus der Bibliothek (Stichworte, Saison; kein Motiv doppelt in einer Ausgabe).
+     Passen mehrere ähnlich gut, kommt das, das am längsten nicht zu sehen war (Verlauf: "illu" in archiv/*.json).
+     Vorschläge fest eintragen: python build/illu_bestand.py --setzen
   3. sonst das gezeichnete Piktogramm aus motive.py auf einer gleich großen Farbkachel
 """
 import json, re
@@ -27,6 +29,36 @@ def kleine_tipps(D):
     w = D["wochenende"]
     return w["samstag"].get("weitere", []) + w["sonntag"].get("weitere", []) + D["woche"]
 
+def verlauf(von):
+    """{motiv-id: letzte Woche}, nur Ausgaben vor der Woche „von“ – so bleibt die Auswahl einer Woche immer gleich."""
+    out = {}
+    for f in sorted((ROOT / "archiv").glob("20*.json")):
+        A = json.loads(f.read_text(encoding="utf-8"))
+        if A["von"] < von:
+            for ev in kleine_tipps(A):
+                if ev.get("illu"):
+                    out[ev["illu"]] = max(A["von"], out.get(ev["illu"], ""))
+    return out
+
+def punkte(x, ev):
+    """Wie gut passt Motiv x zum Tipp? Titel zählt dreifach, eindeutige Wörter („genau“) weit mehr als Themen."""
+    treffer = lambda w, s: bool(re.search(r"\b" + re.escape(w), s))
+    titel, text = ev["titel"].lower(), ev["text"].lower()
+    p = sum(len(w) * (3 * treffer(w, titel) + treffer(w, text)) for w in x["stichworte"])
+    p += max([100 * treffer(w, titel) + 40 * treffer(w, text) for w in x.get("genau", [])], default=0)
+    return p
+
+def kandidaten(ev, von, benutzt=(), alt=None):
+    """Passende Motive, bestes zuerst. Ähnlich gute (ab 70 % der besten Punktzahl) rotieren."""
+    monat, alt = int(von[5:7]), verlauf(von) if alt is None else alt
+    r = [(punkte(x, ev), x) for x in BIB if x["id"] not in benutzt and not x.get("nur_mit_id")
+         and (not x.get("monate") or monat in x["monate"])]
+    r = [(p, x) for p, x in r if p]
+    if not r:
+        return []
+    best = max(p for p, _ in r)
+    return [x for p, x in sorted(r, key=lambda y: (y[0] < .7 * best, alt.get(y[1]["id"], ""), -y[0]))]
+
 def zuordnen(D):
     """Gibt {id(eintrag): illustration} zurück. Vor AB: leer (Piktogramme wie früher)."""
     if D["von"] < AB:
@@ -36,21 +68,21 @@ def zuordnen(D):
         x = NACH_ID.get(ev.get("illu"))
         if x:
             out[id(ev)] = x; benutzt.add(x["id"])
-    monat = int(D["von"][5:7])
-    for ev in tipps:
-        if id(ev) in out or ev.get("illu") == "":
-            continue
-        s = (ev["titel"] + " " + ev["text"]).lower()
-        best = (0, None)
-        for x in BIB:
-            if x["id"] in benutzt or x.get("nur_mit_id") or (x.get("monate") and monat not in x["monate"]):
-                continue
-            p = sum(len(w) for w in x["stichworte"] if re.search(r"\b" + re.escape(w), s))
-            if p > best[0]:
-                best = (p, x)
-        if best[1]:
-            out[id(ev)] = best[1]; benutzt.add(best[1]["id"])
+    offen = [ev for ev in tipps if id(ev) not in out and ev.get("illu") != ""]
+    if offen:
+        alt = verlauf(D["von"])
+        # eindeutigste Tipps zuerst, damit z. B. „Rotkäppchen“ sein Motiv sicher bekommt
+        offen.sort(key=lambda ev: -max([punkte(x, ev) for x in BIB], default=0))
+        for ev in offen:
+            k = kandidaten(ev, D["von"], benutzt, alt)
+            if k:
+                out[id(ev)] = k[0]; benutzt.add(k[0]["id"])
     return out
+
+def gross(x):
+    """Pfad der großen Fassung (1080 px) für Storys und Karussell, sonst die normale."""
+    g = f'img/illu/gross/{x["id"]}.webp'
+    return g if (ROOT / g).exists() else x["datei"]
 
 def bild(ev, D, zu, klasse):
     """Illustration oder Piktogramm-Kachel (ab AB), davor das kleine Piktogramm."""

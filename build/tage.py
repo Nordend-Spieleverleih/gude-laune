@@ -55,7 +55,7 @@ def bild(ev):
         return f'<div class="foto" style="background-image:url({e(ev["bild"])})"></div>', ev.get("bildquelle", "")
     x = ZU.get(id(ev))
     if x:
-        return f'<div class="illu"><img src="{x["datei"]}" alt=""></div>', "Illustration: mit KI erstellt"
+        return f'<div class="illu"><img src="{illustrationen.gross(x)}" alt=""></div>', "Illustration: mit KI erstellt"
     n = motive.motiv_name(ev)
     return f'<div class="illu" style="background:{motive.FLAECHE.get(n, "#FBE3DE")}">{motive.svg(n, 200, "ki")}</div>', ""
 

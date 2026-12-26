@@ -1,6 +1,30 @@
 {
- "_info": "Illustrations-Bibliothek im Gude-Laune-Stil (mit KI erstellt). Je Ausgabe werden die kleinen Tipps mit \"illu\": \"<id>\" verknüpft. monate = nur in diesen Monaten automatisch verwenden. Stil-Prompt und Ablauf: README.md, Abschnitt „Bilder-Regel“.",
+ "_info": "Illustrations-Bibliothek im Gude-Laune-Stil (mit KI erstellt). Je Ausgabe werden die kleinen Tipps mit \"illu\": \"<id>\" verknüpft. genau = Wörter, die dieses Motiv eindeutig verlangen (zählen viel mehr); stichworte = Themen; monate = nur in diesen Monaten verwenden. Große Fassung (1080 px): img/illu/gross/<id>.webp. Bestand ansehen: python build/illu_bestand.py. Ablauf: README.md, Abschnitt „Bilder-Regel“.",
  "stil_vorlage_canva": "MAHd4h1lqZo",
+ "canva_ordner": "FAHe0uXqRJY",
+ "canva_boegen": {
+  "stilvorlage": "MAHd4h1lqZo",
+  "januar": "MAHe0Xd2c1g",
+  "ganzjahr": "MAHe0d11rgE",
+  "fruehling": "MAHe0q1EhLM",
+  "buecher": "MAHe0nch21E",
+  "sommer1": "MAHe0sY70Pw",
+  "sommer2": "MAHe0tsjI5Q",
+  "herbst": "MAHe0jJn7-M",
+  "advent": "MAHe0hncitI",
+  "maerchen": "MAHe0qhySuI",
+  "theater": "MAHe0iP96ac",
+  "technik": "MAHe0jKtkYk",
+  "museum": "MAHe0txW_pQ",
+  "werkstatt": "MAHe0ogRL-o",
+  "musik": "MAHe0h8klmg",
+  "tiere": "MAHe0oHO0e4",
+  "stadt": "MAHe0iUs2uo",
+  "anlaesse": "MAHe0nOx1Vg",
+  "winterfeste": "MAHe0tbdH4w",
+  "kunstkino": "MAHe0qyy1Rg",
+  "korrektur": "MAHe0tHzjfc"
+ },
  "illustrationen": [
   {
    "id": "mitsingen-schiff",
@@ -56,6 +80,9 @@
     12,
     1,
     2
+   ],
+   "genau": [
+    "bilderbuchkino"
    ]
   },
   {
@@ -76,6 +103,12 @@
     12,
     1,
     2
+   ],
+   "genau": [
+    "schneekönigin",
+    "weihnachtsmärchen",
+    "wintermärchen",
+    "winterwunder"
    ]
   },
   {
@@ -104,6 +137,9 @@
    "erste_ausgabe": "2026-52",
    "monate": [
     12
+   ],
+   "genau": [
+    "weihnachtssingen"
    ]
   },
   {
@@ -123,6 +159,9 @@
     11,
     12,
     1
+   ],
+   "genau": [
+    "hänsel"
    ]
   },
   {
@@ -136,7 +175,11 @@
     "museumsspiel",
     "rallye"
    ],
-   "erste_ausgabe": "2026-52"
+   "erste_ausgabe": "2026-52",
+   "genau": [
+    "familienführung",
+    "struwwelpeter"
+   ]
   },
   {
    "id": "dornroeschen-buehne",
@@ -149,7 +192,10 @@
     "prinzessin",
     "theater"
    ],
-   "erste_ausgabe": "2026-52"
+   "erste_ausgabe": "2026-52",
+   "genau": [
+    "dornröschen"
+   ]
   },
   {
    "id": "jazz-kinder-tanzen",
@@ -165,6 +211,9 @@
    "erste_ausgabe": "2026-52",
    "monate": [
     12
+   ],
+   "genau": [
+    "jazz"
    ]
   },
   {
@@ -181,6 +230,9 @@
    "monate": [
     11,
     12
+   ],
+   "genau": [
+    "kinder-weihnachtsmarkt"
    ]
   },
   {
@@ -199,6 +251,9 @@
     11,
     12,
     1
+   ],
+   "genau": [
+    "ferienwerkstatt"
    ]
   },
   {
@@ -214,6 +269,10 @@
    "erste_ausgabe": "2026-52",
    "monate": [
     12
+   ],
+   "genau": [
+    "krippenspiel",
+    "weihnachtsgeschichte"
    ]
   },
   {
@@ -252,6 +311,10 @@
     1,
     2,
     3
+   ],
+   "genau": [
+    "dino",
+    "saurier"
    ]
   },
   {
@@ -274,6 +337,13 @@
     1,
     2,
     3
+   ],
+   "genau": [
+    "eislauf",
+    "eisbahn",
+    "eissporthalle",
+    "schlittschuh",
+    "on ice"
    ]
   },
   {
@@ -290,6 +360,9 @@
    "monate": [
     12,
     1
+   ],
+   "genau": [
+    "winterlichter"
    ]
   },
   {
@@ -299,7 +372,10 @@
    "stichworte": [
     "rumpelstilzchen"
    ],
-   "erste_ausgabe": "2026-53"
+   "erste_ausgabe": "2026-53",
+   "genau": [
+    "rumpelstilzchen"
+   ]
   },
   {
    "id": "frau-holle-kissen",
@@ -318,6 +394,9 @@
     1,
     2,
     3
+   ],
+   "genau": [
+    "frau holle"
    ]
   },
   {
@@ -330,7 +409,10 @@
     "kostüme basteln",
     "verkleid"
    ],
-   "erste_ausgabe": "2026-53"
+   "erste_ausgabe": "2026-53",
+   "genau": [
+    "maske"
+   ]
   },
   {
    "id": "pinguine-zoo",
@@ -347,6 +429,9 @@
     12,
     1,
     2
+   ],
+   "genau": [
+    "pinguin"
    ]
   },
   {
@@ -368,6 +453,9 @@
     1,
     2,
     3
+   ],
+   "genau": [
+    "flohmarkt"
    ]
   },
   {
@@ -383,7 +471,11 @@
     "wissenschaft",
     "weltwissen"
    ],
-   "erste_ausgabe": "2026-53"
+   "erste_ausgabe": "2026-53",
+   "genau": [
+    "experiment",
+    "experiminta"
+   ]
   },
   {
    "id": "backen-teig",
@@ -404,6 +496,9 @@
     12,
     1,
     2
+   ],
+   "genau": [
+    "backen"
    ]
   },
   {
@@ -418,7 +513,13 @@
     "puppenspiel",
     "marionetten"
    ],
-   "erste_ausgabe": "2026-53"
+   "erste_ausgabe": "2026-53",
+   "genau": [
+    "kasper",
+    "puppentheater",
+    "figurentheater",
+    "marionetten"
+   ]
   },
   {
    "id": "malen-staffelei",
@@ -439,6 +540,10 @@
     12,
     1,
     2
+   ],
+   "genau": [
+    "malkurs",
+    "malwerkstatt"
    ]
   },
   {
@@ -468,7 +573,13 @@
     "weltall",
     "weltraum"
    ],
-   "erste_ausgabe": "2026-53"
+   "erste_ausgabe": "2026-53",
+   "genau": [
+    "sternwarte",
+    "planetarium",
+    "teleskop",
+    "astronom"
+   ]
   },
   {
    "id": "wald-lupe-kaefer",
@@ -493,6 +604,10 @@
     8,
     9,
     10
+   ],
+   "genau": [
+    "käfer",
+    "insekten"
    ]
   },
   {
@@ -512,7 +627,1853 @@
     1,
     2,
     3
+   ],
+   "genau": [
+    "kinderfasching",
+    "kostümfest"
    ]
+  },
+  {
+   "id": "ostereier-suchen",
+   "datei": "img/illu/ostereier-suchen.jpg",
+   "motiv": "Kind findet ein Osterei im Frühlingsgras, Korb daneben",
+   "genau": [
+    "ostereiersuche",
+    "eiersuche",
+    "ostereier",
+    "osterhase"
+   ],
+   "stichworte": [
+    "oster"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "ostereier-bemalen",
+   "datei": "img/illu/ostereier-bemalen.jpg",
+   "motiv": "Zwei Kinder bemalen Ostereier am Tisch",
+   "genau": [
+    "eier bemalen",
+    "eier färben",
+    "osterbasteln",
+    "osterwerkstatt"
+   ],
+   "stichworte": [
+    "oster"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4
+   ]
+  },
+  {
+   "id": "schafe-laemmer",
+   "datei": "img/illu/schafe-laemmer.jpg",
+   "motiv": "Schaf mit zwei Lämmern unter blühendem Baum",
+   "genau": [
+    "lämmer",
+    "schaf"
+   ],
+   "stichworte": [
+    "bauernhof",
+    "tier"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "gaertnern-hochbeet",
+   "datei": "img/illu/gaertnern-hochbeet.jpg",
+   "motiv": "Zwei Kinder pflanzen Setzlinge im Hochbeet",
+   "genau": [
+    "gärtnern",
+    "hochbeet",
+    "pflanzaktion",
+    "säen"
+   ],
+   "stichworte": [
+    "garten",
+    "pflanzen",
+    "gemüseacker"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "schaukel-kirschbluete",
+   "datei": "img/illu/schaukel-kirschbluete.jpg",
+   "motiv": "Kind schaukelt unter blühendem Kirschbaum",
+   "genau": [
+    "kirschblüte",
+    "schaukel"
+   ],
+   "stichworte": [
+    "spielplatz",
+    "frühling"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "id": "fahrrad-familie",
+   "datei": "img/illu/fahrrad-familie.jpg",
+   "motiv": "Vater und Kind fahren mit Helm Rad am Fluss",
+   "genau": [
+    "fahrrad",
+    "radtour",
+    "radeln",
+    "laufrad"
+   ],
+   "stichworte": [
+    "ausflug"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "vorlesen-kreis",
+   "datei": "img/illu/vorlesen-kreis.jpg",
+   "motiv": "Vorlesen im Ohrensessel, vier Kinder auf dem runden Teppich",
+   "genau": [
+    "vorlesegeschichten",
+    "vorlesestunde"
+   ],
+   "stichworte": [
+    "vorlese",
+    "vorlesen",
+    "geschichten",
+    "bibliothek",
+    "lesung",
+    "storytime"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "kamishibai",
+   "datei": "img/illu/kamishibai.jpg",
+   "motiv": "Erzähltheater Kamishibai mit Fuchs, zwei Kinder von hinten",
+   "genau": [
+    "kamishibai",
+    "erzähltheater"
+   ],
+   "stichworte": [
+    "bildkarten",
+    "geschichten"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "buecherei-leiter",
+   "datei": "img/illu/buecherei-leiter.jpg",
+   "motiv": "Kind auf der Leiter greift nach einem roten Buch",
+   "genau": [
+    "bücherei"
+   ],
+   "stichworte": [
+    "kinderbibliothek",
+    "bibliothek",
+    "bücher"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "lesen-zelt-taschenlampe",
+   "datei": "img/illu/lesen-zelt-taschenlampe.jpg",
+   "motiv": "Kind liest mit Taschenlampe im Deckenzelt",
+   "genau": [
+    "lesenacht",
+    "lesehöhle"
+   ],
+   "stichworte": [
+    "lesen",
+    "vorlese",
+    "bücher"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "erzaehlen-handpuppe",
+   "datei": "img/illu/erzaehlen-handpuppe.jpg",
+   "motiv": "Erzähler mit Bären-Handpuppe und Buch, Kleinkind hört zu",
+   "genau": [
+    "bärenjagd"
+   ],
+   "stichworte": [
+    "storytime",
+    "vorlese",
+    "geschichten",
+    "erzähl",
+    "kleinkinder"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "buecherstapel",
+   "datei": "img/illu/buecherstapel.jpg",
+   "motiv": "Kind trägt einen hohen, wackeligen Bücherstapel",
+   "genau": [
+    "bücherflohmarkt",
+    "buchmesse",
+    "büchertausch"
+   ],
+   "stichworte": [
+    "bücher",
+    "kinderbibliothek",
+    "bibliothek"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "wasserspielplatz",
+   "datei": "img/illu/wasserspielplatz.jpg",
+   "motiv": "Kinder rennen durch die Fontänen eines Wasserspielplatzes",
+   "genau": [
+    "wasserspielplatz",
+    "wasserspiele",
+    "planschen"
+   ],
+   "stichworte": [
+    "wasser",
+    "spielplatz"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "eis-essen",
+   "datei": "img/illu/eis-essen.jpg",
+   "motiv": "Zwei Kinder essen große Eiswaffeln auf der Parkbank",
+   "genau": [
+    "eisdiele",
+    "eis essen"
+   ],
+   "stichworte": [
+    "sommer"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "picknick-wiese",
+   "datei": "img/illu/picknick-wiese.jpg",
+   "motiv": "Familie beim Picknick mit Melone auf der Wiese",
+   "genau": [
+    "picknick"
+   ],
+   "stichworte": [
+    "park",
+    "sommer",
+    "grüneburgpark"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "ruderboot-parkweiher",
+   "datei": "img/illu/ruderboot-parkweiher.jpg",
+   "motiv": "Kind und Vater im Ruderboot auf dem Parkweiher, Enten",
+   "genau": [
+    "ruderboot",
+    "bootfahren",
+    "tretboot"
+   ],
+   "stichworte": [
+    "weiher",
+    "palmengarten"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "freiluftkino",
+   "datei": "img/illu/freiluftkino.jpg",
+   "motiv": "Familien auf Decken vor der Leinwand mit Segelschiff",
+   "genau": [
+    "freiluftkino",
+    "open-air-kino",
+    "open air kino",
+    "sommerkino"
+   ],
+   "stichworte": [
+    "kino",
+    "film"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "sommerfest-strassenfest",
+   "datei": "img/illu/sommerfest-strassenfest.jpg",
+   "motiv": "Kinder tanzen beim Straßenfest unter Wimpelketten",
+   "genau": [
+    "straßenfest",
+    "sommerfest",
+    "stadtteilfest",
+    "kinderfest",
+    "museumsuferfest",
+    "weltkindertag"
+   ],
+   "stichworte": [
+    "fest"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "kletterwald-seilbruecke",
+   "datei": "img/illu/kletterwald-seilbruecke.jpg",
+   "motiv": "Kind mit Helm und Gurt auf der Seilbrücke im Kletterwald",
+   "genau": [
+    "kletterwald",
+    "hochseilgarten",
+    "waldseilgarten"
+   ],
+   "stichworte": [
+    "klettern"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "pony-reiten",
+   "datei": "img/illu/pony-reiten.jpg",
+   "motiv": "Kind reitet auf einem Pony über den Hof",
+   "genau": [
+    "pony",
+    "reiten"
+   ],
+   "stichworte": [
+    "bauernhof",
+    "pferd"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "seifenblasen",
+   "datei": "img/illu/seifenblasen.jpg",
+   "motiv": "Kinder machen riesige Seifenblasen im Park",
+   "genau": [
+    "seifenblasen"
+   ],
+   "stichworte": [
+    "spielmobil",
+    "spielfest"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "lagerfeuer-stockbrot",
+   "datei": "img/illu/lagerfeuer-stockbrot.jpg",
+   "motiv": "Kinder grillen Stockbrot am Lagerfeuer vor dem Zelt",
+   "genau": [
+    "stockbrot",
+    "lagerfeuer",
+    "zelten"
+   ],
+   "stichworte": [
+    "abenteuerspielplatz"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "riesenrad-jahrmarkt",
+   "datei": "img/illu/riesenrad-jahrmarkt.jpg",
+   "motiv": "Riesenrad und Kettenkarussell am Abend",
+   "genau": [
+    "dippemess",
+    "riesenrad",
+    "kirmes",
+    "jahrmarkt",
+    "mainfest"
+   ],
+   "stichworte": [
+    "volksfest"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "drachen-steigen",
+   "datei": "img/illu/drachen-steigen.jpg",
+   "motiv": "Zwei Kinder lassen im Herbstwind einen Drachen steigen",
+   "genau": [
+    "drachenfest",
+    "drachen steigen",
+    "drachensteigen"
+   ],
+   "stichworte": [
+    "herbst"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "laternenumzug",
+   "datei": "img/illu/laternenumzug.jpg",
+   "motiv": "Kinder mit leuchtenden Laternen bei Nacht",
+   "genau": [
+    "laternenumzug",
+    "martinsumzug",
+    "laternenfest"
+   ],
+   "stichworte": [
+    "laterne",
+    "st. martin",
+    "sankt martin"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "martinsfeuer",
+   "datei": "img/illu/martinsfeuer.jpg",
+   "motiv": "Großes Martinsfeuer, Familien mit Laternen von hinten",
+   "genau": [
+    "martinsfeuer"
+   ],
+   "stichworte": [
+    "feuer",
+    "st. martin",
+    "sankt martin"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kastanien-sammeln",
+   "datei": "img/illu/kastanien-sammeln.jpg",
+   "motiv": "Kinder sammeln Kastanien und buntes Laub",
+   "genau": [
+    "kastanien"
+   ],
+   "stichworte": [
+    "herbst",
+    "laub"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kuerbis-schnitzen",
+   "datei": "img/illu/kuerbis-schnitzen.jpg",
+   "motiv": "Kind schnitzt einen Kürbis",
+   "genau": [
+    "kürbis"
+   ],
+   "stichworte": [
+    "halloween",
+    "herbst"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "apfelsaft-pressen",
+   "datei": "img/illu/apfelsaft-pressen.jpg",
+   "motiv": "Kinder pressen Apfelsaft in der großen Kelter",
+   "genau": [
+    "kelter",
+    "apfelsaft",
+    "apfelfest",
+    "apfelernte"
+   ],
+   "stichworte": [
+    "apfel",
+    "äpfel",
+    "streuobst"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    9,
+    10
+   ]
+  },
+  {
+   "id": "dampflok-winter",
+   "datei": "img/illu/dampflok-winter.jpg",
+   "motiv": "Dampflok mit Kranz fährt durch den Schnee",
+   "genau": [
+    "dampflok",
+    "hafenbahn",
+    "nikolausfahrt",
+    "weihnachtszug",
+    "weihnachtsfahrt"
+   ],
+   "stichworte": [
+    "eisenbahn",
+    "zug"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12,
+    1
+   ]
+  },
+  {
+   "id": "feuerwehr-lichterfahrt",
+   "datei": "img/illu/feuerwehr-lichterfahrt.jpg",
+   "motiv": "Feuerwehrauto mit Lichterketten im verschneiten Ort",
+   "genau": [
+    "fire truck",
+    "lichterfahrt"
+   ],
+   "stichworte": [
+    "feuerwehr"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "plaetzchen-backen",
+   "datei": "img/illu/plaetzchen-backen.jpg",
+   "motiv": "Kinder stechen Sterne aus Plätzchenteig aus",
+   "genau": [
+    "plätzchenbacken",
+    "plätzchen",
+    "weihnachtsbäckerei"
+   ],
+   "stichworte": [
+    "backen",
+    "advent"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "nikolaus-stiefel",
+   "datei": "img/illu/nikolaus-stiefel.jpg",
+   "motiv": "Gefüllte Nikolausstiefel mit Laterne im Schnee",
+   "genau": [
+    "nikolaus"
+   ],
+   "stichworte": [
+    "advent"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "schlitten-fahren",
+   "datei": "img/illu/schlitten-fahren.jpg",
+   "motiv": "Zwei Kinder rodeln auf dem Holzschlitten",
+   "genau": [
+    "schlitten",
+    "rodeln"
+   ],
+   "stichworte": [
+    "schnee",
+    "winterspaß"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "sterntaler",
+   "datei": "img/illu/sterntaler.jpg",
+   "motiv": "Mädchen fängt Sterne in der Schürze auf",
+   "genau": [
+    "sterntaler"
+   ],
+   "stichworte": [
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "rotkaeppchen",
+   "datei": "img/illu/rotkaeppchen.jpg",
+   "motiv": "Rotkäppchen trifft im Wald den Wolf",
+   "genau": [
+    "rotkäppchen"
+   ],
+   "stichworte": [
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "froschkoenig",
+   "datei": "img/illu/froschkoenig.jpg",
+   "motiv": "Frosch mit Krone und goldener Kugel auf dem Brunnen",
+   "genau": [
+    "froschkönig"
+   ],
+   "stichworte": [
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "stadtmusikanten",
+   "datei": "img/illu/stadtmusikanten.jpg",
+   "motiv": "Esel, Hund, Katze und Hahn vor dem erleuchteten Haus",
+   "genau": [
+    "stadtmusikanten"
+   ],
+   "stichworte": [
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "rapunzel",
+   "datei": "img/illu/rapunzel.jpg",
+   "motiv": "Rapunzel lässt den Zopf aus dem Turm hängen",
+   "genau": [
+    "rapunzel"
+   ],
+   "stichworte": [
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "gestiefelter-kater",
+   "datei": "img/illu/gestiefelter-kater.jpg",
+   "motiv": "Kater mit roten Stiefeln und Federhut",
+   "genau": [
+    "gestiefelte"
+   ],
+   "stichworte": [
+    "märchen"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "schattentheater",
+   "datei": "img/illu/schattentheater.jpg",
+   "motiv": "Schattentheater mit Drache und Schiff, Kinder von hinten",
+   "genau": [
+    "schattentheater",
+    "schattenspiel"
+   ],
+   "stichworte": [
+    "theater",
+    "drache"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "zirkus-artisten",
+   "datei": "img/illu/zirkus-artisten.jpg",
+   "motiv": "Akrobatin am Trapez und jonglierender Clown in der Manege",
+   "genau": [
+    "zirkus",
+    "circus",
+    "varieté",
+    "akrobat",
+    "jonglier"
+   ],
+   "stichworte": [
+    "clown"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "zauberer-kaninchen",
+   "datei": "img/illu/zauberer-kaninchen.jpg",
+   "motiv": "Zauberer holt ein weißes Kaninchen aus dem Zylinder",
+   "genau": [
+    "zauberer",
+    "zaubershow",
+    "zauberkurs",
+    "zaubern"
+   ],
+   "stichworte": [
+    "zauber"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "theater-baer-mond",
+   "datei": "img/illu/theater-baer-mond.jpg",
+   "motiv": "Bär unter Papiermond auf der Bühne, Kinder von hinten",
+   "genau": [
+    "kindertheater"
+   ],
+   "stichworte": [
+    "theater",
+    "theaterhaus",
+    "bühne",
+    "galli",
+    "papageno",
+    "aufführung"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "kinder-spielen-theater",
+   "datei": "img/illu/kinder-spielen-theater.jpg",
+   "motiv": "Kinder spielen Theater als König, Baum und Drache",
+   "genau": [
+    "mitspieltheater",
+    "theaterworkshop",
+    "theaterkurs",
+    "theatergruppe"
+   ],
+   "stichworte": [
+    "theater",
+    "mitmachtheater",
+    "verkleid"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "ballett-kinder",
+   "datei": "img/illu/ballett-kinder.jpg",
+   "motiv": "Drei kleine Tänzerinnen an der Ballettstange",
+   "genau": [
+    "ballett",
+    "tanzkurs",
+    "tanzworkshop"
+   ],
+   "stichworte": [
+    "tanz"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "roboter-vorlesen",
+   "datei": "img/illu/roboter-vorlesen.jpg",
+   "motiv": "Kind liest einem Roboter aus dem Bilderbuch vor",
+   "genau": [
+    "lautlesen",
+    "roboter ada"
+   ],
+   "stichworte": [
+    "robot",
+    "vorlese"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "roboter-linie",
+   "datei": "img/illu/roboter-linie.jpg",
+   "motiv": "Kleiner Roboter folgt einer bunten Linie auf Papier",
+   "genau": [
+    "ozobot",
+    "robo-club"
+   ],
+   "stichworte": [
+    "robot",
+    "coding",
+    "programmier",
+    "technothek"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "coding-laptop",
+   "datei": "img/illu/coding-laptop.jpg",
+   "motiv": "Mädchen programmiert am Laptop mit bunten Bausteinen",
+   "genau": [
+    "scratch",
+    "spieleprogrammierung",
+    "girls day",
+    "game design"
+   ],
+   "stichworte": [
+    "coding",
+    "programmier",
+    "computer",
+    "künstliche intelligenz",
+    "technothek"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "bauklotz-bruecke",
+   "datei": "img/illu/bauklotz-bruecke.jpg",
+   "motiv": "Kinder bauen eine große Brücke aus Klemmbausteinen",
+   "genau": [
+    "lego",
+    "klemmbaustein",
+    "bausteine"
+   ],
+   "stichworte": [
+    "bauen",
+    "bauspaß"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "strom-gluehbirne",
+   "datei": "img/illu/strom-gluehbirne.jpg",
+   "motiv": "Kind verkabelt Batterie und Glühbirne",
+   "genau": [
+    "elektro",
+    "löten",
+    "stromkreis",
+    "strom"
+   ],
+   "stichworte": [
+    "technik",
+    "technothek",
+    "mint",
+    "erfinder"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "trickfilm-studio",
+   "datei": "img/illu/trickfilm-studio.jpg",
+   "motiv": "Zwei Kinder drehen einen Trickfilm mit Knetdino",
+   "genau": [
+    "trickfilm",
+    "stop-motion",
+    "filmworkshop",
+    "animationsfilm"
+   ],
+   "stichworte": [
+    "film",
+    "filmmuseum"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "mikroskop-koralle",
+   "datei": "img/illu/mikroskop-koralle.jpg",
+   "motiv": "Kind am Mikroskop mit Koralle und Muschel",
+   "genau": [
+    "mikroskop",
+    "korallen",
+    "algen"
+   ],
+   "stichworte": [
+    "forsch",
+    "labor",
+    "senckenberg"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "museum-nachts-taschenlampe",
+   "datei": "img/illu/museum-nachts-taschenlampe.jpg",
+   "motiv": "Kinder mit Taschenlampen nachts im Museum vor einem Elefanten",
+   "genau": [
+    "nachts im",
+    "taschenlampenführung",
+    "nacht der museen",
+    "museumsnacht"
+   ],
+   "stichworte": [
+    "museum",
+    "senckenberg"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "fossilien-ausgraben",
+   "datei": "img/illu/fossilien-ausgraben.jpg",
+   "motiv": "Kinder legen einen Triceratops-Schädel frei",
+   "genau": [
+    "fossil",
+    "ausgrab",
+    "grube messel",
+    "triceratops"
+   ],
+   "stichworte": [
+    "dino",
+    "saurier",
+    "urzeit",
+    "senckenberg",
+    "archäolog"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "ritterruestung-museum",
+   "datei": "img/illu/ritterruestung-museum.jpg",
+   "motiv": "Kind schaut zu einer Ritterrüstung auf",
+   "genau": [
+    "ritter",
+    "burg"
+   ],
+   "stichworte": [
+    "mittelalter",
+    "museum",
+    "historisches"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "aegypten-museum",
+   "datei": "img/illu/aegypten-museum.jpg",
+   "motiv": "Zwei Kinder vor einem ägyptischen Sarkophag",
+   "genau": [
+    "ägypt",
+    "mumie",
+    "pharao"
+   ],
+   "stichworte": [
+    "antike",
+    "archäolog",
+    "museum"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "kaufladen-spielen",
+   "datei": "img/illu/kaufladen-spielen.jpg",
+   "motiv": "Kind wiegt im Kaufladen Gemüse ab",
+   "genau": [
+    "kaufladen",
+    "kaufmannsladen"
+   ],
+   "stichworte": [
+    "spielzeug",
+    "junges museum"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "toepfern",
+   "datei": "img/illu/toepfern.jpg",
+   "motiv": "Kind formt eine Schale an der Töpferscheibe",
+   "genau": [
+    "töpfern",
+    "keramik",
+    "töpfer",
+    "ton formen"
+   ],
+   "stichworte": [
+    "werkstatt"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "stricken-wolle",
+   "datei": "img/illu/stricken-wolle.jpg",
+   "motiv": "Zwei Kinder stricken mit bunter Wolle",
+   "genau": [
+    "strick",
+    "häkeln",
+    "wolle"
+   ],
+   "stichworte": [
+    "handarbeit",
+    "nähen",
+    "textil"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "papier-schoepfen",
+   "datei": "img/illu/papier-schoepfen.jpg",
+   "motiv": "Kind schöpft Papier aus der Wanne",
+   "genau": [
+    "papier schöpfen",
+    "papierschöpfen"
+   ],
+   "stichworte": [
+    "papier",
+    "werkstatt"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "seifenwerkstatt",
+   "datei": "img/illu/seifenwerkstatt.jpg",
+   "motiv": "Zwei Kinder gießen bunte Seifen mit Blüten",
+   "genau": [
+    "seifenwerkstatt",
+    "seife"
+   ],
+   "stichworte": [
+    "werkstatt",
+    "kosmetik"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "basteln-papier",
+   "datei": "img/illu/basteln-papier.jpg",
+   "motiv": "Drei Kinder schneiden und kleben buntes Papier",
+   "genau": [
+    "collage",
+    "origami"
+   ],
+   "stichworte": [
+    "basteln",
+    "bastel",
+    "kinderwerkstatt",
+    "werkstatt",
+    "kreativ"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "holzwerkstatt",
+   "datei": "img/illu/holzwerkstatt.jpg",
+   "motiv": "Kind hämmert an einem kleinen Holzboot",
+   "genau": [
+    "holzwerkstatt",
+    "werkbank",
+    "holz"
+   ],
+   "stichworte": [
+    "werken",
+    "bauen",
+    "offene werkstatt",
+    "kinderwerkstatt"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "mitsingen-gitarre",
+   "datei": "img/illu/mitsingen-gitarre.jpg",
+   "motiv": "Musiker mit Gitarre, Kinder sitzen im Kreis",
+   "genau": [
+    "seine gitarre",
+    "kinderlieder"
+   ],
+   "stichworte": [
+    "gitarre",
+    "mitsing",
+    "mitmach-konzert",
+    "mitmachkonzert",
+    "singen",
+    "lieder"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "orchester-kinder",
+   "datei": "img/illu/orchester-kinder.jpg",
+   "motiv": "Dirigent und Streicher auf der Bühne, Kinder von hinten",
+   "genau": [
+    "orchester",
+    "sinfonie",
+    "philharmon",
+    "kammermusik"
+   ],
+   "stichworte": [
+    "familienkonzert",
+    "kinderkonzert",
+    "alte oper",
+    "konzert"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "trommeln-kreis",
+   "datei": "img/illu/trommeln-kreis.jpg",
+   "motiv": "Kinder trommeln im Kreis",
+   "genau": [
+    "trommel",
+    "percussion"
+   ],
+   "stichworte": [
+    "rhythmus",
+    "musikworkshop"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "kinderchor",
+   "datei": "img/illu/kinderchor.jpg",
+   "motiv": "Kinderchor auf der Bühne",
+   "genau": [
+    "chor"
+   ],
+   "stichworte": [
+    "singen",
+    "gesang"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "klavier-kind",
+   "datei": "img/illu/klavier-kind.jpg",
+   "motiv": "Kind spielt am großen Flügel",
+   "genau": [
+    "klavier",
+    "piano"
+   ],
+   "stichworte": [
+    "musikschule",
+    "instrument",
+    "konzert"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "musik-kleinkinder",
+   "datei": "img/illu/musik-kleinkinder.jpg",
+   "motiv": "Kleinkinder und Eltern musizieren mit Rassel und Triangel",
+   "genau": [
+    "musikgarten",
+    "krabbel",
+    "babykonzert",
+    "musikalische früherziehung"
+   ],
+   "stichworte": [
+    "kleinkinder",
+    "baby",
+    "eltern-kind",
+    "mitmach-konzert"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "zoo-giraffe",
+   "datei": "img/illu/zoo-giraffe.jpg",
+   "motiv": "Kind auf Papas Schultern füttert eine Giraffe",
+   "genau": [
+    "giraffe"
+   ],
+   "stichworte": [
+    "zoo",
+    "opel-zoo",
+    "tierpark"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "ziegen-fuettern",
+   "datei": "img/illu/ziegen-fuettern.jpg",
+   "motiv": "Kind füttert zwei Ziegen am Zaun",
+   "genau": [
+    "streichelzoo",
+    "ziege",
+    "kinderbauernhof"
+   ],
+   "stichworte": [
+    "bauernhof",
+    "tier"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "aquarium",
+   "datei": "img/illu/aquarium.jpg",
+   "motiv": "Kinder vor dem großen Aquarium mit bunten Fischen",
+   "genau": [
+    "aquarium",
+    "exotarium",
+    "fische",
+    "meerestiere"
+   ],
+   "stichworte": [
+    "meer",
+    "ozean"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "vogel-fernglas",
+   "datei": "img/illu/vogel-fernglas.jpg",
+   "motiv": "Kind beobachtet mit Fernglas ein Rotkehlchen",
+   "genau": [
+    "vogel",
+    "vögel"
+   ],
+   "stichworte": [
+    "naturführung",
+    "natur"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "teich-kescher-frosch",
+   "datei": "img/illu/teich-kescher-frosch.jpg",
+   "motiv": "Zwei Kinder keschern am Teich, Frosch auf dem Seerosenblatt",
+   "genau": [
+    "teich",
+    "kescher",
+    "frösche",
+    "wasserleben",
+    "bach"
+   ],
+   "stichworte": [
+    "natur",
+    "forscher"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "tropenhaus-schmetterling",
+   "datei": "img/illu/tropenhaus-schmetterling.jpg",
+   "motiv": "Kind im Tropenhaus streckt die Hand nach einem Schmetterling",
+   "genau": [
+    "schmetterling",
+    "blüten- und schmetterlingshaus",
+    "tropen"
+   ],
+   "stichworte": [
+    "palmengarten",
+    "palme",
+    "botanisch"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "historische-strassenbahn",
+   "datei": "img/illu/historische-strassenbahn.jpg",
+   "motiv": "Familien winken aus einer alten roten Straßenbahn",
+   "genau": [
+    "straßenbahn",
+    "ebbelwei",
+    "verkehrsmuseum"
+   ],
+   "stichworte": [
+    "bahn"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "main-schifffahrt",
+   "datei": "img/illu/main-schifffahrt.jpg",
+   "motiv": "Ausflugsschiff auf dem Fluss vor der Skyline",
+   "genau": [
+    "schifffahrt",
+    "schiffstour",
+    "bootstour"
+   ],
+   "stichworte": [
+    "main",
+    "schiff"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "brettspiele-familie",
+   "datei": "img/illu/brettspiele-familie.jpg",
+   "motiv": "Familie spielt ein Brettspiel am runden Tisch",
+   "genau": [
+    "brettspiel",
+    "gesellschaftsspiel",
+    "spielenachmittag",
+    "spieletag",
+    "spieleabend"
+   ],
+   "stichworte": [
+    "spiele"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "bouldern",
+   "datei": "img/illu/bouldern.jpg",
+   "motiv": "Kind klettert an der bunten Boulderwand",
+   "genau": [
+    "boulder",
+    "kletterhalle"
+   ],
+   "stichworte": [
+    "klettern"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "turnen-halle",
+   "datei": "img/illu/turnen-halle.jpg",
+   "motiv": "Kinder turnen auf Matten in der Halle",
+   "genau": [
+    "turnen",
+    "bewegungslandschaft",
+    "parkour",
+    "kinderturnen"
+   ],
+   "stichworte": [
+    "sport",
+    "bewegung"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "fussball-kinder",
+   "datei": "img/illu/fussball-kinder.jpg",
+   "motiv": "Kinder spielen Fußball",
+   "genau": [
+    "fußball"
+   ],
+   "stichworte": [
+    "sport",
+    "eintracht"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "regen-pfuetzen",
+   "datei": "img/illu/regen-pfuetzen.jpg",
+   "motiv": "Zwei Kinder in Gelb springen in eine Pfütze",
+   "genau": [
+    "pfütze",
+    "regen"
+   ],
+   "stichworte": [],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "kinderflohmarkt-park",
+   "datei": "img/illu/kinderflohmarkt-park.jpg",
+   "motiv": "Kinder verkaufen Spielzeug auf Decken im Park",
+   "genau": [
+    "kinderflohmarkt"
+   ],
+   "stichworte": [
+    "flohmarkt",
+    "trödel",
+    "basar"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "einschulung-schultuete",
+   "datei": "img/illu/einschulung-schultuete.jpg",
+   "motiv": "Kind mit großer Schultüte vor der Schule",
+   "genau": [
+    "einschulung",
+    "schultüte",
+    "schulanfang"
+   ],
+   "stichworte": [
+    "schule"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    7,
+    8,
+    9
+   ]
+  },
+  {
+   "id": "schnitzeljagd-schatzkarte",
+   "datei": "img/illu/schnitzeljagd-schatzkarte.jpg",
+   "motiv": "Kinder mit Schatzkarte und Kompass, Schatztruhe hinterm Baum",
+   "genau": [
+    "schnitzeljagd",
+    "schatzsuche",
+    "geocaching",
+    "rallye"
+   ],
+   "stichworte": [
+    "entdeckertour",
+    "stadtführung"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "kindergeburtstag-torte",
+   "datei": "img/illu/kindergeburtstag-torte.jpg",
+   "motiv": "Kind pustet die Kerzen auf der Geburtstagstorte aus",
+   "genau": [
+    "geburtstag",
+    "jubiläum"
+   ],
+   "stichworte": [],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "feuerwehr-kind",
+   "datei": "img/illu/feuerwehr-kind.jpg",
+   "motiv": "Kind mit Feuerwehrhelm und Schlauch vor dem Löschfahrzeug",
+   "genau": [
+    "feuerwehr"
+   ],
+   "stichworte": [
+    "tag der offenen tür"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "faschingsumzug",
+   "datei": "img/illu/faschingsumzug.jpg",
+   "motiv": "Kostümierte Kinder am Faschingswagen, Bonbons fliegen",
+   "genau": [
+    "faschingsumzug",
+    "fastnachtszug",
+    "fastnachtsumzug",
+    "klaa paris",
+    "narren"
+   ],
+   "stichworte": [
+    "fasching",
+    "fastnacht",
+    "karneval"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "weihnachtsmarkt-lebkuchen",
+   "datei": "img/illu/weihnachtsmarkt-lebkuchen.jpg",
+   "motiv": "Kind mit Becher am Lebkuchenstand",
+   "genau": [
+    "lebkuchen"
+   ],
+   "stichworte": [
+    "weihnachtsmarkt",
+    "adventsmarkt",
+    "weihnachtsbasar"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "strohsterne-geschenke",
+   "datei": "img/illu/strohsterne-geschenke.jpg",
+   "motiv": "Kind und Oma basteln Strohsterne, Geschenke",
+   "genau": [
+    "strohstern",
+    "weihnachtsbasteln",
+    "adventsbasteln"
+   ],
+   "stichworte": [
+    "basteln",
+    "advent",
+    "weihnacht"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    11,
+    12
+   ]
+  },
+  {
+   "id": "schneemann-familie",
+   "datei": "img/illu/schneemann-familie.jpg",
+   "motiv": "Familie baut einen großen Schneemann",
+   "genau": [
+    "schneemann"
+   ],
+   "stichworte": [
+    "schnee",
+    "winterspaß"
+   ],
+   "erste_ausgabe": "2026-53",
+   "monate": [
+    12,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "kinderkino-rakete",
+   "datei": "img/illu/kinderkino-rakete.jpg",
+   "motiv": "Kinder im Kino, Rakete fliegt zum Mond",
+   "genau": [
+    "kinderkino",
+    "kinderfilm",
+    "familienkino"
+   ],
+   "stichworte": [
+    "kino",
+    "film",
+    "filmmuseum"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "kunst-abstrakt",
+   "datei": "img/illu/kunst-abstrakt.jpg",
+   "motiv": "Familie vor einem abstrakten Gemälde",
+   "genau": [
+    "moderne kunst",
+    "schirn",
+    "mmk"
+   ],
+   "stichworte": [
+    "kunst",
+    "ausstellung",
+    "museum",
+    "städel"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "linoldruck",
+   "datei": "img/illu/linoldruck.jpg",
+   "motiv": "Kinder drucken mit Linol und roter Farbe",
+   "genau": [
+    "linol",
+    "siebdruck",
+    "druckwerkstatt",
+    "drucken"
+   ],
+   "stichworte": [
+    "kunst",
+    "werkstatt",
+    "kreativ"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "altstadt-modell",
+   "datei": "img/illu/altstadt-modell.jpg",
+   "motiv": "Kinder vor dem Modell einer Fachwerkstadt",
+   "genau": [
+    "stadtmodell",
+    "altstadt"
+   ],
+   "stichworte": [
+    "historisches museum",
+    "junges museum",
+    "geschichte",
+    "stadtführung"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "kochen-kinder",
+   "datei": "img/illu/kochen-kinder.jpg",
+   "motiv": "Kind und Mutter kochen Suppe in der Küche",
+   "genau": [
+    "kochen",
+    "kochkurs",
+    "kochworkshop"
+   ],
+   "stichworte": [
+    "küche"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "adventskranz-binden",
+   "datei": "img/illu/adventskranz-binden.jpg",
+   "motiv": "Adventskranz mit vier roten Kerzen",
+   "genau": [
+    "adventskranz"
+   ],
+   "stichworte": [
+    "advent"
+   ],
+   "monate": [
+    11,
+    12
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "halloween-kostueme",
+   "datei": "img/illu/halloween-kostueme.jpg",
+   "motiv": "Hexe, Gespenst und Fledermaus im Herbstlaub",
+   "genau": [
+    "halloween",
+    "grusel",
+    "gespenst",
+    "vampir"
+   ],
+   "stichworte": [
+    "kostüm"
+   ],
+   "monate": [
+    10
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "kinder-silvester",
+   "datei": "img/illu/kinder-silvester.jpg",
+   "motiv": "Kinderparty mit Hüten, Luftschlangen und Saft",
+   "genau": [
+    "silvester",
+    "neujahr"
+   ],
+   "stichworte": [
+    "party"
+   ],
+   "monate": [
+    12,
+    1
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "schwimmkurs",
+   "datei": "img/illu/schwimmkurs.jpg",
+   "motiv": "Kinder mit Badekappe und Schwimmbrett im Hallenbad",
+   "genau": [
+    "schwimm",
+    "hallenbad",
+    "rebstockbad",
+    "panoramabad"
+   ],
+   "stichworte": [
+    "baden"
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "skulptur-zeichnen",
+   "datei": "img/illu/skulptur-zeichnen.jpg",
+   "motiv": "Kinder zeichnen im Museum eine Pferdestatue",
+   "genau": [
+    "zeichenwerkstatt",
+    "skulptur",
+    "liebieghaus",
+    "zeichnen"
+   ],
+   "stichworte": [
+    "kunst",
+    "museum",
+    "malen"
+   ],
+   "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "wandern-wald",
+   "datei": "img/illu/wandern-wald.jpg",
+   "motiv": "Familie wandert mit Rucksack durch den grünen Wald",
+   "genau": [
+    "wander",
+    "waldspaziergang",
+    "stadtwald"
+   ],
+   "stichworte": [
+    "wald",
+    "taunus",
+    "ausflug"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-52"
   }
  ]
 }

@@ -1,0 +1,406 @@
+{
+ "_info": "Motive, die der Bibliothek noch fehlen. Reihenfolge = Wichtigkeit: zuerst fertige_eintraege (je 6 = ein Bogen, Feste-Wunsch des Herausgebers vom 26.12.2026), dann weitere_boegen. Ablauf je Bogen: README, Bilder-Regel. Fertige Einträge brauchen nur noch das Bild, dann: python build/illu_bestand.py --uebernehmen. Meldet Canva „cooling down“: später weitermachen.",
+ "canva_pro_bis": "2027-01-25",
+ "fertige_eintraege": [
+  {
+   "id": "drachenboot-rennen",
+   "motiv": "Drachenboot mit Trommler auf dem Fluss",
+   "genau": [
+    "drachenboot",
+    "drachenbootfest"
+   ],
+   "stichworte": [
+    "main",
+    "paddel"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "a long wooden dragon boat with a big carved dragon head on a wide river, a team paddling in rhythm, a drummer at the front"
+  },
+  {
+   "id": "papierdrachen-basteln",
+   "motiv": "Kinder basteln einen langen bunten Papierdrachen",
+   "genau": [
+    "chinesisch",
+    "drachentanz",
+    "mondfest"
+   ],
+   "stichworte": [
+    "drache",
+    "basteln"
+   ],
+   "motiv_en": "children making a long colourful paper dragon at a craft table with scissors, paint and tassels"
+  },
+  {
+   "id": "maibaum-tanz",
+   "motiv": "Kinder tanzen mit Bändern um den Maibaum",
+   "genau": [
+    "maibaum",
+    "1. mai",
+    "tag der arbeit",
+    "maifest"
+   ],
+   "stichworte": [
+    "frühlingsfest",
+    "tanz"
+   ],
+   "monate": [
+    4,
+    5
+   ],
+   "motiv_en": "children dancing around a tall maypole with colourful ribbons and a flower wreath"
+  },
+  {
+   "id": "radrennen-zuschauer",
+   "motiv": "Kinder jubeln am Straßenrand einem Radrennen zu",
+   "genau": [
+    "radklassiker",
+    "radrennen",
+    "velotour"
+   ],
+   "stichworte": [
+    "eschborn",
+    "1. mai"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "children with small flags cheering at the roadside while a group of racing cyclists rides past"
+  },
+  {
+   "id": "waeldchestag",
+   "motiv": "Karussell und Buden auf der Waldlichtung",
+   "genau": [
+    "wäldchestag",
+    "wäldches",
+    "pfingst"
+   ],
+   "stichworte": [
+    "volksfest",
+    "stadtwald"
+   ],
+   "monate": [
+    5,
+    6
+   ],
+   "motiv_en": "a fairground in a sunny forest clearing, a children's carousel and stalls under tall green trees with string lights"
+  },
+  {
+   "id": "blumenkranz-wiese",
+   "motiv": "Kinder binden Blumenkränze auf der Wiese",
+   "genau": [
+    "blumenkranz",
+    "mittsommer"
+   ],
+   "stichworte": [
+    "pfingst",
+    "wiese",
+    "frühlingsfest"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7
+   ],
+   "motiv_en": "children weaving wreaths of meadow flowers on a green meadow"
+  },
+  {
+   "id": "kinderschminken",
+   "motiv": "Kind wird als Tiger geschminkt, Luftschlangen",
+   "genau": [
+    "kinderschminken",
+    "schminken"
+   ],
+   "stichworte": [
+    "fasching",
+    "fastnacht",
+    "karneval",
+    "kostüm"
+   ],
+   "monate": [
+    1,
+    2,
+    3
+   ],
+   "motiv_en": "a child having a tiger face painted by an adult with a brush, carnival streamers around"
+  },
+  {
+   "id": "kreppel-fasching",
+   "motiv": "Teller mit Kreppeln, Maske und Konfetti",
+   "genau": [
+    "kreppel",
+    "krapfen",
+    "berliner essen"
+   ],
+   "stichworte": [
+    "fasching",
+    "fastnacht",
+    "karneval",
+    "kreppelkaffee"
+   ],
+   "monate": [
+    1,
+    2,
+    3
+   ],
+   "motiv_en": "a plate of round sugared doughnuts with a paper mask, confetti and streamers on a table"
+  },
+  {
+   "id": "osterhase-nest",
+   "motiv": "Osterhase zwischen Tulpen neben dem Osternest",
+   "genau": [
+    "osternest",
+    "osterhase"
+   ],
+   "stichworte": [
+    "oster"
+   ],
+   "monate": [
+    3,
+    4
+   ],
+   "motiv_en": "a brown Easter hare sitting between tulips next to a nest full of painted eggs"
+  },
+  {
+   "id": "osterzopf-backen",
+   "motiv": "Kinder backen einen Osterzopf mit bunten Eiern",
+   "genau": [
+    "osterzopf",
+    "hefezopf",
+    "osterbäckerei"
+   ],
+   "stichworte": [
+    "oster",
+    "backen"
+   ],
+   "monate": [
+    3,
+    4
+   ],
+   "motiv_en": "children baking a braided Easter loaf with coloured eggs in a kitchen"
+  },
+  {
+   "id": "sackhuepfen-geburtstag",
+   "motiv": "Sackhüpfen beim Kindergeburtstag im Park",
+   "genau": [
+    "sackhüpfen"
+   ],
+   "stichworte": [
+    "geburtstag",
+    "spielfest",
+    "kinderfest"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "a children's birthday party in a park, children in a sack race under balloons tied to a tree"
+  },
+  {
+   "id": "topfschlagen",
+   "motiv": "Topfschlagen auf der Wiese",
+   "genau": [
+    "topfschlagen"
+   ],
+   "stichworte": [
+    "geburtstag",
+    "spiele"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "children with blindfold and stick playing a birthday game, tapping on an upside-down pot on the grass, friends cheering"
+  },
+  {
+   "id": "schultueten-basteln",
+   "motiv": "Kinder und Eltern basteln Schultüten",
+   "genau": [
+    "schultüten basteln"
+   ],
+   "stichworte": [
+    "schultüte",
+    "einschulung"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "children and parents crafting big paper school cones with coloured paper, glue and ribbons at a table"
+  },
+  {
+   "id": "erster-schultag",
+   "motiv": "Erstklässler mit Schultüten vor dem Schultor",
+   "genau": [
+    "erster schultag",
+    "erstklässler",
+    "schulanfänger"
+   ],
+   "stichworte": [
+    "einschulung",
+    "schulanfang"
+   ],
+   "monate": [
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "a group of first graders with big colourful paper cones standing in front of a school gate, proud parents behind them"
+  },
+  {
+   "id": "gartenfest-lampions",
+   "motiv": "Sommerfest im Garten mit Lampions und Limonade",
+   "genau": [
+    "gartenfest",
+    "lampion"
+   ],
+   "stichworte": [
+    "sommerfest",
+    "sommer",
+    "hoffest"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "a summer party in a garden with paper lanterns between trees, a lemonade table and children"
+  },
+  {
+   "id": "eierlauf",
+   "motiv": "Eierlauf auf der Wiese unter Wimpeln",
+   "genau": [
+    "eierlauf"
+   ],
+   "stichworte": [
+    "sommerfest",
+    "spielfest",
+    "kinderfest"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "motiv_en": "children in an egg-and-spoon race on a green meadow with bunting"
+  },
+  {
+   "id": "halloween-party",
+   "motiv": "Halloweenparty mit Papierfledermäusen und Kürbissen",
+   "genau": [
+    "halloweenparty",
+    "halloween-party",
+    "gruselparty"
+   ],
+   "stichworte": [
+    "halloween",
+    "grusel"
+   ],
+   "monate": [
+    10
+   ],
+   "motiv_en": "a children's halloween party indoors with paper bats and ghost garlands, glowing pumpkins on the table"
+  },
+  {
+   "id": "kuerbisse-leuchten",
+   "motiv": "Leuchtende Kürbisse auf dem Zaun mit Eule",
+   "genau": [
+    "kürbisfest",
+    "kürbisausstellung"
+   ],
+   "stichworte": [
+    "halloween",
+    "kürbis",
+    "grusel"
+   ],
+   "monate": [
+    10
+   ],
+   "motiv_en": "a row of glowing carved pumpkins on a wooden fence at night with autumn leaves and an owl"
+  }
+ ],
+ "weitere_boegen": [
+  {
+   "thema": "Frühling und Sommer, zweite Varianten",
+   "motive_en": [
+    "a child planting sunflower seeds in a pot on a balcony",
+    "children racing with wooden boats on a small stream",
+    "a lifeguard tower and children building a sand castle at a lake beach",
+    "children painting with chalk on a pavement",
+    "a beekeeper showing a honeycomb to children",
+    "a brass band on a park stage with families on the grass"
+   ]
+  },
+  {
+   "thema": "Theater, Märchen und Musik, zweite Varianten",
+   "motive_en": [
+    "a wolf and seven little goats looking out of a clock case",
+    "a princess on top of a tall pile of mattresses",
+    "a storyteller on a stool with a lantern in front of children",
+    "a marionette of a wooden boy with visible strings on a small stage",
+    "a cello player and a child listening closely",
+    "children dancing in a circle with colourful ribbons"
+   ]
+  },
+  {
+   "thema": "Technik und Forschen, zweite Varianten",
+   "motive_en": [
+    "children launching a small cardboard rocket in a park",
+    "a 3D printer printing a small green dinosaur, a child watching",
+    "a child steering a small drone in a sports hall",
+    "children building a marble run on a wall",
+    "a child with headphones recording a radio play at a microphone",
+    "children looking at planets hanging from a planetarium ceiling"
+   ]
+  },
+  {
+   "thema": "Basteln und Stadt, zweite Varianten",
+   "motive_en": [
+    "children sewing a colourful cloth bag at a sewing machine",
+    "children repairing a bicycle in a workshop",
+    "children painting a big mural on a wall",
+    "a market stall with apples, bread and flowers, a child with a basket",
+    "children on scooters and roller skates in a park",
+    "a big excavator at a construction site, children watching from behind a fence"
+   ]
+  },
+  {
+   "thema": "Weihnachten, zweite Varianten",
+   "motive_en": [
+    "a christmas boat with lights on a river at night",
+    "carol singers with lanterns in front of a small church",
+    "a child writing a wish list at a window with falling snow",
+    "a nutcracker figure and dancing snowflakes on a stage",
+    "a tractor decorated with fairy lights on a snowy road",
+    "a christmas crib with sheep and a star"
+   ]
+  }
+ ]
+}
