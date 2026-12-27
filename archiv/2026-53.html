@@ -43,9 +43,6 @@ a{color:inherit;text-decoration:none}
 .wkgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
 .wk{padding:7px 0;border-bottom:1px solid #C9C4B8} .kh{font-weight:800;font-size:17px;line-height:1.2;margin:3px 0 2px} .kx{font-size:13px;line-height:1.4}
 .floh{margin-top:9px;background:#EFEAE0;border-radius:4px;padding:9px 11px} .fh{font-weight:800;font-size:15px;line-height:1.25;margin:3px 0 2px} .fx{font-size:12.5px;line-height:1.4}
-.anz{flex-shrink:0;margin-top:auto;background:#1B3B73;color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}
-.anzbild{background-size:cover;background-position:center;min-height:118px}
-.anztx{padding:12px 16px} .anzh{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0} .anzx{font-size:13.5px;line-height:1.4} .anzl{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}
 .week+.foot{margin-top:auto;padding-top:8px}
 .foot{margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#555;gap:8px}
 
@@ -155,14 +152,13 @@ body{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:#
 
 .paper{padding:26px 36px 30px} .titel{font-weight:900;font-size:30px;line-height:1.15;margin:0;text-wrap:balance}
 .dateline{font-size:14px} .k{font-size:12.5px;letter-spacing:.06em} .wd{font-size:14px} .tp{font-size:19px} .credit{font-size:11.5px;color:#666}
-.t,.mx,.kx{font-size:15.5px;line-height:1.45} .fx{font-size:14.5px} .wh{font-size:24px} .mt,.kh{font-size:18px} .fh{font-size:16.5px} .anzx{font-size:15px} .foot{font-size:12.5px}
+.t,.mx,.kx{font-size:15.5px;line-height:1.45} .fx{font-size:14.5px} .wh{font-size:24px} .mt,.kh{font-size:18px} .fh{font-size:16.5px} .foot{font-size:12.5px}
 .weekend{overflow:hidden} .paper .acc{color:#B93A28} .paper .pic,.paper .pic img,.paper .pic .illu{height:190px} .weekhead .h{font-size:22px}
 .wt.heute{background:#1B3B73;color:#fff} .wt.heute .wd{color:#fff} .wt.heute .wi{background:#fff;border-radius:50%;padding:3px} .vorbei{opacity:.55}
 .wk.heute{background:#fff;margin:0 -12px;padding:12px;border-radius:4px} .wk.heute .k::before{content:"Heute";background:#1B3B73;color:#fff;border-radius:3px;padding:2px 7px;margin-right:8px;text-transform:none;letter-spacing:0}
 .aelter{background:#fff;margin:0 0 14px;padding:12px 18px;border-radius:4px;font-weight:700} .aelter a{color:#1B3B73}
 .blaettern{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin:18px 0 0;font-weight:800} .blaettern a{color:#1B3B73;padding:8px 0} .blaettern a:last-child{text-align:right} .blaettern a:hover{text-decoration:underline}
 .paper{box-shadow:0 2px 18px rgba(0,0,0,.08)}
-.anz{margin-top:16px}
 .dl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 12px 0}
 .btn{background:#1B3B73;color:#fff;font-weight:800;padding:11px 18px;border-radius:8px;border:0;font:inherit;font-weight:800;font-size:16px;cursor:pointer} .btn.alt{background:#1A7F4B} .btn.share{background:#fff;color:#1B3B73;box-shadow:inset 0 0 0 2px #1B3B73}
 .sharebox{position:relative;display:inline-block}
@@ -171,7 +167,6 @@ body{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:#
 .sharemenu a,.sharemenu button{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:6px;font:inherit;font-weight:700;font-size:15px;color:#161616;background:none;border:0;cursor:pointer}
 .sharemenu a:hover,.sharemenu button:hover{background:#F5F2EA}
 .sharemenu small{display:block;padding:6px 12px 4px;color:#777;font-size:11.5px;line-height:1.35}
-.anz{transition:opacity .35s} .anz.wechsel{opacity:.15}
 .wk a:hover,.wh a:hover,.mt a:hover{text-decoration:underline}
 
 .lrb{position:relative;margin:14px 0 0}
@@ -214,7 +209,7 @@ body{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:#
  .paper{padding:18px 14px} .titel{font-size:25px} .paper .dateline{flex-direction:row} .dateline span:nth-child(2){display:none} .wehead{flex-direction:column;gap:3px;padding:9px 14px} .wehead .k{letter-spacing:0;text-transform:none;font-size:14.5px} .paper .pic,.paper .pic img,.paper .pic .illu{height:200px}
  .dateline{flex-direction:column;align-items:center;text-align:center} .weather{gap:1px} .wd span{display:block}
  .wgrid,.wkgrid{grid-template-columns:1fr} .wcol+.wcol{padding-left:0;border-left:0;border-top:1px solid #D8D2C6;margin-top:12px;padding-top:12px} .wcol:first-child{padding-right:0}
- .anz{grid-template-columns:110px 1fr} .wk.heute{margin:0 -8px;padding:10px 8px} .dl .btn,.sharebox{width:100%;text-align:center} .sharemenu{left:0;right:0;transform:none}
+ .wk.heute{margin:0 -8px;padding:10px 8px} .dl .btn,.sharebox{width:100%;text-align:center} .sharemenu{left:0;right:0;transform:none}
 }
 </style></head><body><a class="gl-sprung" href="#inhalt" onclick="document.getElementById('inhalt').focus();return false">Zum Inhalt springen</a>
 <header class="gl-kopf"><div class="gl-in">
@@ -248,7 +243,6 @@ body{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:#
 <circle cx="27.5" cy="22" r="1.5" fill="#161616"/><circle cx="36.5" cy="22" r="1.5" fill="#161616"/><circle cx="32" cy="27.5" r="1.6" fill="#161616"/>
 <path d="M46 38l9-3 3 8-9 3z" fill="#E25D4A" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="49" cy="39" r="1" fill="#F5F2EA"/></svg><div class="k acc">Flohmarkt-Ecke</div><div class="fh">Sa 2.1. · <a href="https://www.weiss-maerkte.de/index.php?p=standorte&amp;m=w787s">Flohmarkt Jahrhunderthalle</a></div><div class="fx">Trödelmarkt auf Parkplatz B, 8–14 Uhr. Der Mainufer-Flohmarkt pausiert bis 9.1.</div><div class="fx">Weitere Flohmärkte auf gude-laune.de</div></div></div></div>
 </div>
-<a class="anz" href="https://nordend-spieleverleih.de/"><div class="anzbild" role="img" aria-label="Gestapelte STAKK-Holzklötze auf einer Wiese" style="background-image:url(produkte/stakk.jpg)"></div><div class="anztx"><div class="k" style="opacity:.8">Anzeige · Nordend-Spieleverleih</div><div class="anzh">STAKK: umwerfen ausdrücklich erlaubt</div><div class="anzx">Der Wurf-Spaß aus Holz für Garten und Park. Im Paket mit weiteren Spielen ab 75 €.</div><div class="anzl">nordend-spieleverleih.de</div></div></a>
 <div class="foot"><span>Alle Termine: gude-laune.de</span><span>Illustrationen: mit KI erstellt · Angaben ohne Gewähr</span></div>
 </div>
 <nav class="blaettern" aria-label="Ausgaben blättern"><a href="archiv/2026-52.html">‹ Vorige Woche</a><a href="archiv/">Alle Ausgaben</a><span></span></nav>
@@ -275,19 +269,6 @@ body{margin:0;background:#E9E4D8;font-family:Nunito,system-ui,sans-serif;color:#
 <div><h2>Zeitung</h2><ul><li><a href="./">Diese Woche</a></li><li><a href="heute">Heute in Frankfurt</a></li><li><a href="archiv/">Alle Ausgaben</a></li><li><a href="termin-melden.html">Termin melden</a></li><li><a href="partner-werden.html">Partner werden</a></li></ul></div>
 </div><div class="gl-unten"><span>Ein Angebot von <a href="https://nordend-spieleverleih.de/">Nordend-Spieleverleih</a>. Alle Angaben ohne Gewähr.</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></div></div></footer><script>
 (function(){
-var SP=[{"id": "xxl-jenga", "name": "XXL-Jenga", "text": "Der Riesenturm aus Hartholz: Klotz ziehen, oben drauflegen – bis alles wackelt.", "alt": "XXL-Jenga-Turm aus Holz im Park", "bild": "produkte/spiele/xxl-jenga.jpg"}, {"id": "cornhole", "name": "Cornhole", "text": "Säckchen werfen, Loch treffen: der Party-Trend aus den USA für Groß und Klein.", "alt": "Zwei Cornhole-Bretter mit Wurfsäckchen auf einer Wiese", "bild": "produkte/spiele/cornhole.jpg"}, {"id": "spikeball", "name": "Spikeball (Roundnet)", "text": "Das Trendspiel für den Park: Action und Auspowern rund ums Netz.", "alt": "Gelbes Roundnet-Netz auf einer Wiese", "bild": "produkte/spiele/spikeball.jpg"}, {"id": "moelkky", "name": "Mölkky", "text": "Das finnische Wurfspiel mit Suchtfaktor – wer schafft genau 50 Punkte?", "alt": "Nummerierte Mölkky-Kegel mit Wurfstab auf einer Wiese", "bild": "produkte/spiele/moelkky.jpg"}, {"id": "stakk", "name": "STAKK", "text": "Werfen, stapeln, umwerfen: Taktik und Treffsicherheit aus Holz.", "alt": "Gestapelte STAKK-Holzsteine auf einer Wiese", "bild": "produkte/spiele/stakk.jpg"}, {"id": "kubb", "name": "Wikingerschach (Kubb)", "text": "Strategie und Teamgeist: Wer wirft zuerst alle Knechte und dann den König um?", "alt": "Kubb-Spiel aus Holz im Grünen", "bild": "produkte/spiele/kubb.jpg"}, {"id": "leitergolf", "name": "Leitergolf", "text": "Bolas schwingen und an die Sprossen hängen – der Klassiker für Jung und Alt.", "alt": "Kind wirft Bolas auf ein Leitergolf-Spiel im Park", "bild": "produkte/spiele/leitergolf.jpg"}, {"id": "schwungtuch", "name": "Schwungtuch mit Bällen", "text": "Bunt, groß, gemeinsam: Kinder lieben das Schwungtuch mit 12 Schlaufen.", "alt": "Kinder und Erwachsene spielen mit einem Schwungtuch", "bild": "produkte/spiele/schwungtuch.jpg"}, {"id": "froebelturm", "name": "Fröbelturm", "text": "Teambuilding für Groß und Klein: gemeinsam an Schnüren einen Holzturm bauen.", "alt": "Kinder bauen mit Schnüren einen Fröbelturm aus Holz", "bild": "produkte/spiele/froebelturm.jpg"}, {"id": "spieletisch", "name": "Geschenke- & Spieletisch", "text": "Kein Kuchen im Gras: der stylische Event-Tisch für jedes Fest im Freien.", "alt": "Klappbarer Bambustisch mit Geschenken im Park", "bild": "produkte/spiele/spieletisch.jpg"}, {"id": "beerpong", "name": "Beerpong", "text": "Für die Großen: der Party-Klassiker fürs Sommerfest – auch mit Wasser ein Hit.", "alt": "Aufgebautes Beerpong-Spiel mit Bechern", "bild": "produkte/spiele/beerpong.jpg"}, {"id": "flitzpuck", "name": "Flitzpuck", "text": "Duell am Brett: Scheiben blitzschnell durchs Loch flitschen lassen.", "alt": "Flitzpuck-Holzbrett mit Spielscheiben", "bild": "produkte/spiele/flitzpuck.jpg"}];
-var ad=document.querySelector('.anz');
-if(ad&&SP.length>1){
- for(var i=SP.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=SP[i];SP[i]=SP[j];SP[j]=t;}
- SP.forEach(function(s){var im=new Image();im.src=s.bild;});
- var n=0,pause=false;ad.addEventListener('mouseenter',function(){pause=true});ad.addEventListener('mouseleave',function(){pause=false});
- ad.href='https://nordend-spieleverleih.de/spieleauswahl/';
- setInterval(function(){
-  if(pause||document.hidden)return;var s=SP[n++%SP.length];ad.classList.add('wechsel');
-  setTimeout(function(){var b=ad.querySelector('.anzbild');b.style.backgroundImage='url('+s.bild+')';b.setAttribute('aria-label',s.alt);
-   ad.querySelector('.anzh').textContent=s.name;ad.querySelector('.anzx').textContent=s.text+' Im Paket mit weiteren Spielen ab 75 €.';var l=ad.querySelector('.anzl');if(l)l.textContent='nordend-spieleverleih.de/spieleauswahl';ad.classList.remove('wechsel');},350);
- },5000);
-}
 var btn=document.getElementById('teilen'),m=document.getElementById('teilenmenue');
 if(btn){
  btn.addEventListener('click',function(ev){ev.stopPropagation();var o=m.classList.toggle('offen');btn.setAttribute('aria-expanded',o);});
