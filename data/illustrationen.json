@@ -26,7 +26,8 @@
   "korrektur": "MAHe0tHzjfc",
   "feste1": "MAHe0sqlzwc",
   "feste2": "MAHe0t7WLnw",
-  "feste3": "MAHe0rcmbuY"
+  "feste3": "MAHe0rcmbuY",
+  "ausgabe53": "MAHe6nBM9XI"
  },
  "illustrationen": [
   {
@@ -2850,6 +2851,158 @@
     10
    ],
    "erste_ausgabe": "2026-52"
+  },
+  {
+   "id": "eisbahn-park",
+   "datei": "img/illu/eisbahn-park.jpg",
+   "motiv": "Familie läuft Hand in Hand Schlittschuh auf der Eisbahn im verschneiten Park unter Lichterketten, von hinten",
+   "genau": [
+    "eiswinter",
+    "eisbahn im park",
+    "kurpark",
+    "freiluft-eisbahn",
+    "eiszauber",
+    "winterwelt"
+   ],
+   "stichworte": [
+    "eislauf",
+    "eisbahn",
+    "schlittschuh",
+    "winter",
+    "park",
+    "lichter"
+   ],
+   "monate": [
+    11,
+    12,
+    1,
+    2
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "museum-erzaehler-gemaelde",
+   "datei": "img/illu/museum-erzaehler-gemaelde.jpg",
+   "motiv": "Erzählerin sitzt vor einem Gemälde im Goldrahmen, Kinder auf dem Boden hören zu",
+   "genau": [
+    "märchenreise",
+    "städel",
+    "erzählung im museum",
+    "geschichten vor bildern",
+    "bildbetrachtung"
+   ],
+   "stichworte": [
+    "museum",
+    "gemälde",
+    "kunstmuseum",
+    "erzählen",
+    "märchen",
+    "kunst",
+    "liebieghaus",
+    "museum giersch"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "musiktheater-buehne",
+   "datei": "img/illu/musiktheater-buehne.jpg",
+   "motiv": "Geigerin und Flötist auf der Märchenbühne mit Wald und Schloss, Kinder im Publikum von hinten",
+   "genau": [
+    "papageno",
+    "musiktheater",
+    "musikalisches märchen",
+    "kinderoper",
+    "märchenoper"
+   ],
+   "stichworte": [
+    "theater",
+    "märchen",
+    "bühne",
+    "oper",
+    "musik",
+    "palmengarten",
+    "konzert"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "knochen-lupe",
+   "datei": "img/illu/knochen-lupe.jpg",
+   "motiv": "Zwei Kinder untersuchen im Museum einen Schädel und Knochen mit der Lupe",
+   "genau": [
+    "knochen",
+    "skelett",
+    "schädel",
+    "zähne",
+    "anatomie",
+    "evolution"
+   ],
+   "stichworte": [
+    "senckenberg",
+    "forschen",
+    "museum",
+    "mensch",
+    "affe",
+    "lupe",
+    "naturkunde"
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "sonnenblumen-pflanzen",
+   "datei": "img/illu/sonnenblumen-pflanzen.jpg",
+   "motiv": "Kind sät Sonnenblumenkerne in einen Tontopf auf dem Balkon",
+   "genau": [
+    "sonnenblume",
+    "balkon",
+    "aussaat",
+    "samen",
+    "saatgut",
+    "samentausch"
+   ],
+   "stichworte": [
+    "garten",
+    "pflanzen",
+    "säen",
+    "frühling",
+    "urban gardening",
+    "blumen"
+   ],
+   "monate": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "boote-bach",
+   "datei": "img/illu/boote-bach.jpg",
+   "motiv": "Drei Kinder lassen kleine Holzboote auf dem Bach in der Wiese schwimmen",
+   "genau": [
+    "bootsrennen",
+    "holzboot",
+    "schiffchen",
+    "bach",
+    "papierboot"
+   ],
+   "stichworte": [
+    "wasser",
+    "natur",
+    "sommer",
+    "wiese",
+    "nidda",
+    "spielen"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-53"
   }
  ]
 }
