@@ -27,7 +27,8 @@
   "feste1": "MAHe0sqlzwc",
   "feste2": "MAHe0t7WLnw",
   "feste3": "MAHe0rcmbuY",
-  "ausgabe53": "MAHe6nBM9XI"
+  "ausgabe53": "MAHe6nBM9XI",
+  "ausgabe53b": "MAHe6_uNcXc"
  },
  "illustrationen": [
   {
@@ -3001,6 +3002,137 @@
     7,
     8,
     9
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "badesee-sandburg",
+   "datei": "img/illu/badesee-sandburg.jpg",
+   "motiv": "Kinder bauen am Badesee eine Sandburg, Rettungsturm und Segelboot",
+   "genau": [
+    "badesee",
+    "strandbad",
+    "sandburg",
+    "seebad",
+    "langener waldsee"
+   ],
+   "stichworte": [
+    "baden",
+    "see",
+    "strand",
+    "sommer",
+    "ferien",
+    "schwimmen"
+   ],
+   "monate": [
+    6,
+    7,
+    8
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "strassenkreide",
+   "datei": "img/illu/strassenkreide.jpg",
+   "motiv": "Drei Kinder malen mit Straßenkreide Sonne, Regenbogen und Herz",
+   "genau": [
+    "straßenkreide",
+    "kreide",
+    "kreidemalen",
+    "spielstraße"
+   ],
+   "stichworte": [
+    "malen",
+    "draußen",
+    "straßenfest",
+    "spielplatz",
+    "kinderfest",
+    "frühling"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "imker-wabe",
+   "datei": "img/illu/imker-wabe.jpg",
+   "motiv": "Imker im Schutzanzug zeigt Kindern eine Honigwabe am Bienenstock",
+   "genau": [
+    "imker",
+    "bienen",
+    "honig",
+    "wabe",
+    "bienenstock",
+    "weltbienentag"
+   ],
+   "stichworte": [
+    "natur",
+    "insekten",
+    "garten",
+    "umwelt",
+    "stadtbienen",
+    "lehrbienenstand"
+   ],
+   "monate": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "blaskapelle-park",
+   "datei": "img/illu/blaskapelle-park.jpg",
+   "motiv": "Blaskapelle im Musikpavillon, Familie mit Hund auf der Picknickdecke davor",
+   "genau": [
+    "blaskapelle",
+    "musikpavillon",
+    "platzkonzert",
+    "parkkonzert",
+    "blasorchester",
+    "kurkonzert"
+   ],
+   "stichworte": [
+    "konzert",
+    "musik",
+    "park",
+    "sommer",
+    "draußen",
+    "picknick"
+   ],
+   "monate": [
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "erste_ausgabe": "2026-53"
+  },
+  {
+   "id": "prinzessin-erbse",
+   "datei": "img/illu/prinzessin-erbse.jpg",
+   "motiv": "Prinzessin mit Krone liegt oben auf einem hohen Stapel Matratzen",
+   "genau": [
+    "prinzessin auf der erbse",
+    "erbse",
+    "matratzen"
+   ],
+   "stichworte": [
+    "märchen",
+    "prinzessin",
+    "theater",
+    "andersen",
+    "puppentheater"
    ],
    "erste_ausgabe": "2026-53"
   }
