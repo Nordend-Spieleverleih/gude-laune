@@ -20,6 +20,42 @@
       "drinnen": true,
       "link": "https://frankfurt.de/service-und-rathaus/verwaltung/aemter-und-institutionen/stadtbuecherei/veranstaltungen/robotics-und-coding",
       "hinweis": "Vom Nutzer per Aushang-Foto gemeldet (Stadtbücherei, KiBi Arnsburger Str. 24), laut Nutzer kostenlos. Robotik hat Vorrang – als Dienstag-Tipp nehmen, Anmeldung im Text nennen."
+    },
+    {
+      "datum": "2027-02-13",
+      "titel": "Kindersachen-Flohmarkt",
+      "stadtteil": "Bornheim",
+      "text": "Kindersachen-Flohmarkt im Saalbau Bornheim, Arnsburger Str. 24, 13–16 Uhr.",
+      "gratis": true,
+      "drinnen": true,
+      "link": "https://frankfurtmitkind.de/frankfurt/kind/kinderflohmarkt/",
+      "ort": "Saalbau Bornheim",
+      "flohmarkt": true,
+      "hinweis": "Kinderflohmarkt – vom Herausgeber gewünscht (27.12.2026): Kinder-Flohmärkte haben in der Flohmarkt-Ecke hohe Priorität. Termin beim Veranstalter (kinderflohmarkt-frankfurt.de) nochmals prüfen."
+    },
+    {
+      "datum": "2027-03-13",
+      "titel": "Kindersachen-Flohmarkt",
+      "stadtteil": "Bornheim",
+      "text": "Kindersachen-Flohmarkt im Saalbau Bornheim, Arnsburger Str. 24, 13–16 Uhr.",
+      "gratis": true,
+      "drinnen": true,
+      "link": "https://frankfurtmitkind.de/frankfurt/kind/kinderflohmarkt/",
+      "ort": "Saalbau Bornheim",
+      "flohmarkt": true,
+      "hinweis": "Kinderflohmarkt – vom Herausgeber gewünscht (27.12.2026): Kinder-Flohmärkte haben in der Flohmarkt-Ecke hohe Priorität. Termin beim Veranstalter (kinderflohmarkt-frankfurt.de) nochmals prüfen."
+    },
+    {
+      "datum": "2027-06-12",
+      "titel": "Hofflohmarkt im Nordend",
+      "stadtteil": "Nordend",
+      "text": "Viele Höfe im Nordend öffnen zum Stöbern, 10–16 Uhr.",
+      "gratis": true,
+      "drinnen": false,
+      "link": "https://www.hofflohmaerkte.de/pages/hofflohmarkte-frankfurt-main",
+      "ort": "Hofflohmärkte Nordend",
+      "flohmarkt": true,
+      "hinweis": "Hofflohmärkte im Nordend – vom Herausgeber gewünscht (27.12.2026), mit hoher Priorität in die Flohmarkt-Ecke (oder als Wochenend-Tipp)."
     }
   ]
 }

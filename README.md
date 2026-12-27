@@ -58,6 +58,11 @@ Auslöser: Die TechnoTHEK war in 6 von 7 Ausgaben, die KiBi mit bis zu 3 Tipps i
 - Ausnahmen nur für Merkliste, Orangerie und einmalige Sonderprogramme, im Eintrag begründet mit `"ausnahme": "…"`.
 - Prüfung: `python build/abwechslung.py --gesperrt JJJJ-MM-TT` (Montag der neuen Woche) zeigt, was pausiert; `python build/abwechslung.py` prüft die fertige Ausgabe und muss **0 Fehler** melden.
 
+## Flohmarkt-Regel (vom Herausgeber, 27.12.2026)
+- Die Flohmarkt-Ecke soll jede Woche gefüllt sein, gern jede Woche ein anderer Flohmarkt, am besten mit **Fokus auf Kinder** (Kindersachen-Flohmärkte, Kinderkleiderbasare). Dafür im Netz suchen (frankfurtmitkind.de/frankfurt/kind/kinderflohmarkt/, kinderflohmarkt-frankfurt.de, kinderflohmarkt.com, kinderbasar-online.de, kindaling.de, Kitas, Kirchengemeinden).
+- Oft gibt es Kinderflohmärkte im **Saalbau Bornheim** (Arnsburger Str. 24) oder in der **Martin-Luther-Kirche** (Luthergemeinde, Nordend, Kinder-Kleiderbasar). Ebenso **Hofflohmärkte im Nordend** (hofflohmaerkte.de): Diese Termine kommen mit **hoher Priorität** in die Ausgabe.
+- Macht der große Flohmarkt am Mainufer (HFM, Schaumainkai/Lindleystraße) Pause, das in den Text schreiben („pausiert bis …“) und einen anderen Flohmarkt suchen; die Ecke nicht leer lassen.
+
 ## Redaktionelle Leitlinie
 Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster Stelle Robotik, Coding und KI für Kinder, danach Mitmachen, Forschen, Lesen, Kreativ-Workshops, Natur und Sprache. Konzerte, reine Unterhaltung und Dauerangebote, die ohnehin jede Woche stattfinden, nur als Lückenfüller und nur nach der Abwechslungs-Regel.
 
