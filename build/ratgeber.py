@@ -35,7 +35,7 @@ KINDERGEBURTSTAG = f"""
 <p>Wer die großen Outdoor-Spiele nicht selbst kaufen will: Der Nordend-Spieleverleih verleiht Cornhole, Mölkky, Kubb, Riesen-Jenga und mehr als Paket, ab 75 €, mit Abholung im Nordend oder Lieferung in den Park. Welche Spiele in welchem Alter passen und wie der Nachmittag ablaufen kann, steht hier: <a href="{NV}kindergeburtstag-frankfurt/">Spiele mieten für den Kindergeburtstag in Frankfurt</a>.</p>
 
 <h2>Schnitzeljagd im Park</h2>
-<p>Eine Schnitzeljagd ist der Klassiker für Kinder ab etwa 5 Jahren. Für zwei Frankfurter Parks gibt es fertige Hefte zum Ausdrucken, mit Stationen, Rätseln und Lösungen für die Eltern: <a href="{NV}schnitzeljagd/">Schnitzeljagd Günthersburgpark und Wasserpark</a>, je 12,90 € als PDF. Ausdrucken, Stifte einpacken, los geht's.</p>
+<p>Eine Schnitzeljagd ist der Klassiker für Kinder ab etwa 5 Jahren. Für zwei Frankfurter Parks gibt es fertige Hefte zum Ausdrucken, mit Stationen, Rätseln und Lösungen für die Eltern: <a href="{NV}schnitzeljagd/">Schnitzeljagd Günthersburgpark und Wasserpark</a>. Als PDF kostet der Günthersburgpark 12,90 €, der Wasserpark ist kostenlos. Ausdrucken, Stifte einpacken, los geht's.</p>
 
 <h2>Drinnen feiern: Museen und mehr</h2>
 <p>Im Winter oder bei unsicherem Wetter lohnt sich ein Blick auf die Museen mit Kinderprogramm. Mehrere Frankfurter Häuser bieten Führungen oder Workshops für Kindergruppen an, etwa das <a href="stadtteil-altstadt.html">Junge Museum und das Struwwelpeter-Museum in der Altstadt</a> oder das Senckenberg Naturmuseum mit seinen Dinosauriern. Fragen Sie dort direkt nach Geburtstagsangeboten, Terminen und Preisen – beliebte Samstage sind oft Wochen im Voraus vergeben.</p>

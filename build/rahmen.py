@@ -224,7 +224,7 @@ def spalte(aktiv="", ohne=""):
 <section class="gl-orte"><h2>Tipps nach Stadtteil</h2><ul>{orte}</ul><a class="gl-mehr" href="stadtteile.html">Alle Stadtteile im Überblick</a></section>
 <section>{schulweg.kasten()}
 <a class="gl-eigen" href="{NV}kindergeburtstag-frankfurt/"><img src="produkte/cornhole.jpg" alt="Cornhole-Spiel vom Nordend-Spieleverleih" loading="lazy"><div><small>Anzeige</small><b>Kindergeburtstag geplant?</b><p>Cornhole, Mölkky, Kubb und mehr im Paket ab 75 €.</p><em>Spiele ausleihen</em></div></a>
-<a class="gl-eigen" href="{NV}schnitzeljagd/"><img src="produkte/schnitzeljagd-cover.jpg" alt="Titelseite der Schnitzeljagd für den Günthersburgpark" style="object-position:top" loading="lazy"><div><small>Anzeige</small><b>Schnitzeljagd für den Park</b><p>Günthersburgpark und Wasserpark, zum Ausdrucken für 12,90 €.</p><em>Schnitzeljagd ansehen</em></div></a></section>
+<a class="gl-eigen" href="{NV}schnitzeljagd/"><img src="produkte/schnitzeljagd-cover.jpg" alt="Titelseite der Schnitzeljagd für den Günthersburgpark" style="object-position:top" loading="lazy"><div><small>Anzeige</small><b>Schnitzeljagd für den Park</b><p>Günthersburgpark für 12,90 €, Wasserpark kostenlos. Zum Ausdrucken.</p><em>Schnitzeljagd ansehen</em></div></a></section>
 <section class="gl-alt"><h2>Letzte Ausgaben</h2><ul>{alt}</ul><a class="gl-mehr" href="archiv/">Alle Ausgaben ansehen</a></section>
 </aside>"""
 
