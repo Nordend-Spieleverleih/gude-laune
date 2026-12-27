@@ -14,6 +14,8 @@ CSS-Klassen beginnen mit „gl-“, nie mit „ad“, „ads“ oder „werbung�
 import html
 import json
 
+import schulweg
+
 e = lambda s: html.escape(str(s or "")).replace(" €", "\u00a0€")
 B, A, PAPER, LOGO = "#1B3B73", "#E25D4A", "#F5F2EA", "#14452F"
 ROT = "#B93A28"  # dunkleres Korallenrot für kleine Schrift auf hellem Grund (besser lesbar)
@@ -220,7 +222,8 @@ def spalte(aktiv="", ohne=""):
                   for a in [x for x in STAND["ausgaben"] if x["key"] not in (STAND["aktuell"], ohne)][:4])
     return f"""<aside class="gl-sp" aria-label="Stadtteile und ältere Ausgaben">
 <section class="gl-orte"><h2>Tipps nach Stadtteil</h2><ul>{orte}</ul><a class="gl-mehr" href="stadtteile.html">Alle Stadtteile im Überblick</a></section>
-<section><a class="gl-eigen" href="{NV}kindergeburtstag-frankfurt/"><img src="produkte/cornhole.jpg" alt="Cornhole-Spiel vom Nordend-Spieleverleih" loading="lazy"><div><small>Anzeige</small><b>Kindergeburtstag geplant?</b><p>Cornhole, Mölkky, Kubb und mehr im Paket ab 75 €.</p><em>Spiele ausleihen</em></div></a>
+<section>{schulweg.kasten()}
+<a class="gl-eigen" href="{NV}kindergeburtstag-frankfurt/"><img src="produkte/cornhole.jpg" alt="Cornhole-Spiel vom Nordend-Spieleverleih" loading="lazy"><div><small>Anzeige</small><b>Kindergeburtstag geplant?</b><p>Cornhole, Mölkky, Kubb und mehr im Paket ab 75 €.</p><em>Spiele ausleihen</em></div></a>
 <a class="gl-eigen" href="{NV}schnitzeljagd/"><img src="produkte/schnitzeljagd-cover.jpg" alt="Titelseite der Schnitzeljagd für den Günthersburgpark" style="object-position:top" loading="lazy"><div><small>Anzeige</small><b>Schnitzeljagd für den Park</b><p>Günthersburgpark und Wasserpark, zum Ausdrucken für 12,90 €.</p><em>Schnitzeljagd ansehen</em></div></a></section>
 <section class="gl-alt"><h2>Letzte Ausgaben</h2><ul>{alt}</ul><a class="gl-mehr" href="archiv/">Alle Ausgaben ansehen</a></section>
 </aside>"""

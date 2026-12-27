@@ -19,6 +19,7 @@ import ratgeber
 import ferien
 import partner
 import rahmen
+import schulweg
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/ausgabe.json").read_text(encoding="utf-8"))
@@ -791,7 +792,7 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
 .sharemenu small{{display:block;padding:6px 12px 4px;color:#777;font-size:11.5px;line-height:1.35}}
 .anz{{transition:opacity .35s}} .anz.wechsel{{opacity:.15}}
 .wk a:hover,.wh a:hover,.mt a:hover{{text-decoration:underline}}
-{partner.CSS}
+{partner.CSS}{schulweg.CSS}
 @media (max-width:640px){{
  .paper{{padding:18px 14px}} .titel{{font-size:25px}} .paper .dateline{{flex-direction:row}} .dateline span:nth-child(2){{display:none}} .wehead{{flex-direction:column;gap:3px;padding:9px 14px}} .wehead .k{{letter-spacing:0;text-transform:none;font-size:14.5px}} .paper .pic,.paper .pic img,.paper .pic .illu{{height:200px}}
  .dateline{{flex-direction:column;align-items:center;text-align:center}} .weather{{gap:1px}} .wd span{{display:block}}
@@ -803,6 +804,7 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
 {blatt}
 {blaettern}
 <div class="dl"><a class="btn" href="{png}" download>Wochenbild herunterladen</a><a class="btn alt" href="{WHATSAPP}">WhatsApp-Kanal folgen</a>{teilen_menue(canonical, png)}</div>
+{schulweg.banner()}
 {partner.banner()}
 </main></div>
 {rahmen.fuss()}{rotation_js(png)}{partner.JS}{rahmen.JS}{"" if alt else HEUTE_JS}{BEACON}</body></html>'''
