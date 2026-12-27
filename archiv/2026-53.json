@@ -27,10 +27,10 @@
      "ort": "Eiswinter Bad Homburg",
      "motiv": "eis",
      "ausnahme": "Jahreskalender-Highlight (Eiswinter Bad Homburg, läuft bis 10.1.)",
-     "illu": "eislaufen-kinder"
+     "illu": "eisbahn-park"
     }
    ],
-   "illu": "maerchenbuehne"
+   "illu": "rumpelstilzchen-feuer"
   },
   "sonntag": {
    "stadtteil": "Sachsenhausen",
@@ -68,7 +68,7 @@
      "illu": "zirkus-artisten"
     }
    ],
-   "illu": "kunst-abstrakt"
+   "illu": "museum-erzaehler-gemaelde"
   }
  },
  "woche": [
@@ -94,7 +94,7 @@
    "link": "https://museumfrankfurt.senckenberg.de/de/kalender/",
    "ort": "Senckenberg",
    "motiv": "forschen",
-   "illu": "dino-skelett-museum"
+   "illu": "knochen-lupe"
   },
   {
    "datum": "2026-12-30",
@@ -118,7 +118,7 @@
    "link": "https://galli-frankfurt.de/events/kinder-silvester-party-10/",
    "ort": "Galli Theater",
    "motiv": "feuer",
-   "illu": "kinder-spielen-theater"
+   "illu": "kinder-silvester"
   },
   {
    "datum": "2027-01-01",
@@ -130,7 +130,7 @@
    "link": "https://eissporthalle-ffm.de/en/ice-skating",
    "ort": "Eissporthalle",
    "motiv": "eis",
-   "illu": "kinder-silvester"
+   "illu": "eislaufen-kinder"
   }
  ],
  "flohmarkt": [
