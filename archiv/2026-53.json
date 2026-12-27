@@ -26,9 +26,11 @@
      "drinnen": false,
      "ort": "Eiswinter Bad Homburg",
      "motiv": "eis",
-     "ausnahme": "Jahreskalender-Highlight (Eiswinter Bad Homburg, läuft bis 10.1.)"
+     "ausnahme": "Jahreskalender-Highlight (Eiswinter Bad Homburg, läuft bis 10.1.)",
+     "illu": "eislaufen-kinder"
     }
-   ]
+   ],
+   "illu": "maerchenbuehne"
   },
   "sonntag": {
    "stadtteil": "Sachsenhausen",
@@ -65,7 +67,8 @@
      "ausnahme": "Jahreskalender-Highlight (Great Christmas Circus, letzte Vorstellung 3.1.)",
      "illu": "zirkus-artisten"
     }
-   ]
+   ],
+   "illu": "kunst-abstrakt"
   }
  },
  "woche": [
@@ -115,7 +118,7 @@
    "link": "https://galli-frankfurt.de/events/kinder-silvester-party-10/",
    "ort": "Galli Theater",
    "motiv": "feuer",
-   "illu": "kinder-silvester"
+   "illu": "kinder-spielen-theater"
   },
   {
    "datum": "2027-01-01",
@@ -127,10 +130,21 @@
    "link": "https://eissporthalle-ffm.de/en/ice-skating",
    "ort": "Eissporthalle",
    "motiv": "eis",
-   "illu": "eislaufen-kinder"
+   "illu": "kinder-silvester"
   }
  ],
- "flohmarkt": [],
+ "flohmarkt": [
+  {
+   "datum": "2027-01-02",
+   "titel": "Flohmarkt Jahrhunderthalle",
+   "stadtteil": "Unterliederbach",
+   "text": "Trödelmarkt auf Parkplatz B, 8–14 Uhr. Der Mainufer-Flohmarkt pausiert bis 9.1.",
+   "gratis": true,
+   "drinnen": false,
+   "link": "https://www.weiss-maerkte.de/index.php?p=standorte&m=w787s",
+   "ort": "Jahrhunderthalle"
+  }
+ ],
  "wetter": [
   {
    "datum": "2026-12-28",
