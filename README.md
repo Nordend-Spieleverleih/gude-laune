@@ -9,7 +9,8 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
    echtes Wetter von Open-Meteo holen, Bilder laden, `ausgabe.png` und `index.html` erzeugen.
 3. Das Wochenbild liegt danach unter https://gude-laune.de/ausgabe.png
 
-- `data/anzeigen.json` – die Anzeigen für den Spieleverleih (wechseln wöchentlich)
+- **Kein Werbebanner im Wochenbild (Herausgeber, 27.12.2026, gilt dauerhaft):** Der blaue Kasten mit den wechselnden Spielen (Cornhole, Mölkky, STAKK, Schnitzeljagd …) erscheint nicht mehr in `ausgabe.png`, `archiv/JJJJ-NN.png` und den Social-Bildern, also in keinem Post auf WhatsApp, Instagram oder Facebook. Nicht wieder einbauen.
+- `data/anzeigen.json` – Anzeigen für den Spieleverleih, seit 27.12.2026 nur noch auf der Webseite
 - `produkte/` – Produktfotos aus dem Shop (früher `ads/` – umbenannt, weil Werbeblocker mit EasyList Germany/AdGuard Deutsch alles unter `*.de/ads/` blockieren; Ordner- und CSS-Klassennamen deshalb nie mit „ad“/„ads“/„werbung“ beginnen lassen)
 - `img/` – Bilder der Wochenend-Tipps (nur freie Lizenzen oder eigene Fotos, mit Quellenangabe)
 - `build/build.py` – die Vorlage
@@ -26,12 +27,12 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `data/bilder.json` + `img/bib/` – Bildbibliothek: frei lizenzierte Fotos (Wikimedia Commons) von Orten, die oft vorkommen (Museen, Parks, Palmengarten, Zoo, Oper …), mit Urheber und Lizenz. Für die Wochenend-Haupt-Tipps zuerst hier nachsehen.
 - `build/illustrationen.py` + `data/illustrationen.json` + `img/illu/` – Illustrationen der kleinen Tipps, dazu `build/illu_bestand.py` und `data/illu_wunschliste.json` (ab Ausgabe 52/2026, siehe „Bilder-Regel“).
 - `build/motive.py` – Piktogramme (SVG), seit Ausgabe 52 nur noch Rückfall: Jeder Tipp bekommt automatisch ein kleines Motiv (Laterne, Theater, Dino, Teddy …), passend zu Titel und Text. Optional per `"motiv": "<name>"` im Eintrag festlegen. Hat ein Wochenend-Tipp kein Foto, erscheint eine große Illustration.
-- Das Wochenbild ist 800 px breit und mindestens 1130 px hoch; bei viel Text wird es länger (bis 1360 px), damit Anzeige und Fußzeile nie abgeschnitten werden.
+- Das Wochenbild ist 800 px breit und mindestens 1130 px hoch; bei viel Text wird es länger (bis 1360 px), damit die Fußzeile nie abgeschnitten wird.
 
 ## Tages-Posts (vom Herausgeber, 17.12.2026)
 - `build/tage.py` erzeugt nach jedem Bau: Tages-Storys (1080×1920), Karussellbilder (ein Bild je Tag, 1080×1350), `social/tage/plan-JJJJ-NN.json` (was wann mit welchem Text) und `heute.html`.
 - Rhythmus: alles sonntags vorbereiten; sonntags 19 Uhr die Hauptausgabe, täglich 19 Uhr die Story für den NÄCHSTEN Tag, freitags 19 Uhr zusätzlich „Das Wochenende“. WhatsApp postet der Herausgeber selbst.
-- **Die Hauptausgabe wird jeden Sonntag auf Instagram UND Facebook gepostet (Herausgeber, 22.12.2026), nie weglassen.** Instagram: `social/ausgabeNN-seite.png` (ganze Ausgabe auf einer Seite, 4:5, ohne Anzeige, aus `build/social.py`), dahinter die einzelnen Tage. Facebook: `archiv/JJJJ-NN.png` als Einzelbild.
+- **Die Hauptausgabe wird jeden Sonntag auf Instagram UND Facebook gepostet (Herausgeber, 22.12.2026), nie weglassen.** Instagram: `social/ausgabeNN-seite.png` (ganze Ausgabe auf einer Seite, 4:5, aus `build/social.py`), dahinter die einzelnen Tage. Facebook: `archiv/JJJJ-NN.png` als Einzelbild.
 - `https://gude-laune.de/heute` ist der feste Link für die Instagram-Bio (zeigt immer die aktuellen Tage mit allen Links, nie ändern).
 - Meldet `tage.py` „läuft über“: Texte des Tages kürzen.
 

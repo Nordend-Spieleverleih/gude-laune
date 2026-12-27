@@ -3,7 +3,7 @@
   social/ausgabeNN-seite.png – die GANZE Ausgabe auf einer Seite, ohne Anzeige (Hauptbild für Instagram,
                                Wunsch des Herausgebers vom 22.12.2026)
   social/ausgabeNN-1.png  – Kopf, Wetter, Wochenende
-  social/ausgabeNN-2.png  – Kopf, Unter der Woche, Flohmarkt, Anzeige
+  social/ausgabeNN-2.png  – Kopf, Unter der Woche, Flohmarkt
   social/ausgabeNN.txt    – Text für den Post (mit Hashtags)
 
 Aufruf (nach build.py, damit ausgabe.html aktuell ist):  python build/social.py

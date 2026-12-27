@@ -156,6 +156,7 @@ def flohmarkt():
     return f'<div class="floh">{motive.svg("teddy", 30)}<div class="k acc">Flohmarkt-Ecke</div>{rows}<div class="fx">Weitere Flohmärkte auf gude-laune.de</div></div>' if rows else ""
 
 def anzeige():
+    """Werbebanner mit den Spielen: NUR auf der Webseite, nie im Wochenbild/Post (Herausgeber, 27.12.2026)."""
     key = D.get("anzeige") or ADS["reihenfolge"][D["nr"] % len(ADS["reihenfolge"])]
     a = ADS["anzeigen"][key]
     ziel = a.get("link", "https://nordend-spieleverleih.de/")
@@ -196,7 +197,7 @@ def zeitung():
 <div class="weekhead"><span class="h">Unter der Woche</span><span class="k grey">Montag bis Freitag</span></div>
 <div class="wkgrid"><div>{"".join(woche_eintrag(x) for x in woche[:half])}</div><div>{"".join(woche_eintrag(x) for x in woche[half:])}{flohmarkt()}</div></div>
 </div>
-{anzeige()}
+{anzeige() if WEB else ""}
 <div class="foot"><span>Alle Termine: gude-laune.de</span><span>{hinweis_wetter}{ki}Angaben ohne Gewähr</span></div>
 </div>'''
 
@@ -238,6 +239,7 @@ a{{color:inherit;text-decoration:none}}
 .anz{{flex-shrink:0;margin-top:auto;background:{B};color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}}
 .anzbild{{background-size:cover;background-position:center;min-height:118px}}
 .anztx{{padding:12px 16px}} .anzh{{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0}} .anzx{{font-size:13.5px;line-height:1.4}} .anzl{{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}}
+.week+.foot{{margin-top:auto;padding-top:8px}}
 .foot{{margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#555;gap:8px}}
 '''
 GOOGLE_CSS = "https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Fraunces:ital,wght@1,400&family=Libre+Caslon+Text:ital@1&family=Nunito:wght@400;600;700;800;900&display=swap"
