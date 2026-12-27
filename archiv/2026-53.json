@@ -148,7 +148,7 @@
  "wetter": [
   {
    "datum": "2026-12-28",
-   "temp": 10,
+   "temp": 11,
    "symbol": "regen"
   },
   {
@@ -163,22 +163,22 @@
   },
   {
    "datum": "2026-12-31",
-   "temp": 6,
+   "temp": 7,
    "symbol": "regen"
   },
   {
    "datum": "2027-01-01",
-   "temp": 5,
+   "temp": 4,
    "symbol": "regen"
   },
   {
    "datum": "2027-01-02",
-   "temp": 3,
+   "temp": 8,
    "symbol": "regen"
   },
   {
    "datum": "2027-01-03",
-   "temp": 5,
+   "temp": 8,
    "symbol": "regen"
   }
  ],
