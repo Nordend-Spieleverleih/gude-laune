@@ -25,6 +25,11 @@ def bibliothek():
 BIB = bibliothek()
 NACH_ID = {x["id"]: x for x in BIB}
 
+def haupt_tipps(D):
+    """Wochenend-Haupt-Tipps ohne Foto, die per "illu" eine Bibliotheks-Illustration bekommen (Herausgeber, 27.12.2026)."""
+    w = D["wochenende"]
+    return [ev for ev in (w["samstag"], w["sonntag"]) if not ev.get("bild") and ev.get("illu")]
+
 def kleine_tipps(D):
     w = D["wochenende"]
     return w["samstag"].get("weitere", []) + w["sonntag"].get("weitere", []) + D["woche"]
@@ -35,7 +40,7 @@ def verlauf(von):
     for f in sorted((ROOT / "archiv").glob("20*.json")):
         A = json.loads(f.read_text(encoding="utf-8"))
         if A["von"] < von:
-            for ev in kleine_tipps(A):
+            for ev in haupt_tipps(A) + kleine_tipps(A):
                 if ev.get("illu"):
                     out[ev["illu"]] = max(A["von"], out.get(ev["illu"], ""))
     return out
@@ -64,7 +69,7 @@ def zuordnen(D):
     if D["von"] < AB:
         return {}
     tipps, out, benutzt = kleine_tipps(D), {}, set()
-    for ev in tipps:
+    for ev in haupt_tipps(D) + tipps:
         x = NACH_ID.get(ev.get("illu"))
         if x:
             out[id(ev)] = x; benutzt.add(x["id"])

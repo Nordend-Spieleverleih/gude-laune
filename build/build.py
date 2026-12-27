@@ -129,10 +129,18 @@ def wetterleiste():
                    f'<div class="tp">{w["temp"]}°</div>{wicon(w["symbol"])}</div>')
     return "".join(out)
 
+def haupt_illu(ev):
+    """Haupt-Tipp ohne Foto: Bibliotheks-Illustration (per "illu"), sonst die alte große Piktogramm-Illustration."""
+    x = illustrationen.zuordnen(D).get(id(ev))
+    if x:
+        return (f'<div class="pic"><img src="{illustrationen.gross(x)}" alt="" style="object-fit:cover;object-position:center 45%"></div>'
+                f'<div class="credit">Illustration: Gude Laune</div>')
+    return f'<div class="pic">{motive.illustration(ev)}</div><div class="credit">Illustration: Gude Laune</div>'
+
 def wochenend_spalte(tag, ev, dt):
     weitere = "".join(f'<div class="more">{illustrationen.bild(x, D, illustrationen.zuordnen(D), "kl")}<div class="mt">{link(x, e(x["titel"]))}{(" <span style='font-weight:600;color:#666;font-size:13px'>· " + e(x["stadtteil"]) + "</span>") if x.get("stadtteil") else ""}</div><div class="mx">{e(x["text"])}</div></div>' for x in ev.get("weitere", []))
     bild = (f'<div class="pic"><img src="{e(ev["bild"])}" alt="{e(ev["titel"])}"></div><div class="credit">{e(ev.get("bildquelle"))}</div>'
-            if ev.get("bild") else f'<div class="pic">{motive.illustration(ev)}</div><div class="credit">Illustration: Gude Laune</div>')
+            if ev.get("bild") else haupt_illu(ev))
     return (f'<div class="wcol"><div class="k acc">{tag} · {e(ev["stadtteil"])}</div>{bild}'
             f'<div class="wh">{link(ev, e(ev["titel"]))}{gratis(ev.get("gratis"))}</div>'
             f'<div class="t">{e(ev["text"])}</div>{weitere}</div>')

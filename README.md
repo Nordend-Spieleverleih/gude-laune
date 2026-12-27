@@ -40,6 +40,7 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 3. **Abwechslung:** Passen mehrere Motive, nimmt das Programm das, das am längsten nicht zu sehen war. Der Verlauf steht in `archiv/*.json`, deshalb `"illu"` immer fest eintragen (`--setzen`).
 4. **Neu zeichnen nur, was wirklich fehlt.** Canva Pro gibt es nur bis ca. 25.01.2027, das KI-Guthaben ist auch damit begrenzt (am 26.12.2026 gingen rund 20 Bögen am Stück, danach „cooling down“: etwa alle 8 bis 10 Minuten ein Bogen; Vergrößern meldete „Not enough AI credits“). Reihenfolge: Tipp ohne passendes Motiv, dann `data/illu_wunschliste.json` (Feste zuerst). Ohne Guthaben: Bibliothek, sonst zeigt der Bau ein Piktogramm auf einer Farbkachel. Die Ausgabe erscheint immer.
 5. Unten steht automatisch „Illustrationen: mit KI erstellt“. Nicht entfernen.
+6. **Wochenend-Haupt-Tipp ohne passendes Foto (Herausgeber, 27.12.2026):** keine alten Piktogramme mehr, sondern eine Bibliotheks-Illustration per `"illu": "<id>"` im Haupt-Tipp (z. B. Papageno → Theater-/Märchenbühne, Städel → Museums-/Gemälde-Motiv). Wiederkehrende Orte (Papageno, Städel) bekommen bei Gelegenheit ein eigenes Motiv. Haupt-Tipp-Illustrationen zählen für die Abwechslung mit.
 
 **Wo alles liegt:** `img/illu/<id>.jpg` (400 px, Webseite und Wochenbild), `img/illu/gross/<id>.webp` (bis 1080 px, Storys und Karussell, automatisch), `data/illustrationen.json` (Stichworte, Monate, Canva-IDs), Original-Bögen in voller Größe im Branch `illustrationen-originale` und im Canva-Ordner „Gude Laune Illustrationen“.
 
