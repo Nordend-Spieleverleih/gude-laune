@@ -1,6 +1,6 @@
 """Baut die Gude-Laune-Wochenausgabe.
 
-Liest data/ausgabe.json + data/anzeigen.json und erzeugt:
+Liest data/ausgabe.json und erzeugt:
   ausgabe.html  – Zeitungsseite 800 x 1130 (Vorlage für das Bild)
   ausgabe.png   – das WhatsApp-Wochenbild (nur mit --png)
   index.html    – die Webseite gude-laune.de
@@ -24,7 +24,6 @@ import schulweg
 
 ROOT = Path(__file__).resolve().parent.parent
 D = json.loads((ROOT / "data/ausgabe.json").read_text(encoding="utf-8"))
-ADS = json.loads((ROOT / "data/anzeigen.json").read_text(encoding="utf-8"))
 SPIELE = json.loads((ROOT / "data/spiele.json").read_text(encoding="utf-8"))["spiele"] if (ROOT / "data/spiele.json").exists() else []
 ARGS = set(sys.argv[1:])
 
@@ -156,16 +155,6 @@ def flohmarkt():
     rows = "".join(f'<div class="fh">{WDS[d(f["datum"]).weekday()]} {d(f["datum"]).day}.{d(f["datum"]).month}. · {link(f, e(f["titel"]))}</div><div class="fx">{e(f["text"])}</div>' for f in D.get("flohmarkt", []))
     return f'<div class="floh">{motive.svg("teddy", 30)}<div class="k acc">Flohmarkt-Ecke</div>{rows}<div class="fx">Weitere Flohmärkte auf gude-laune.de</div></div>' if rows else ""
 
-def anzeige():
-    """Werbebanner mit den Spielen: NUR auf der Webseite, nie im Wochenbild/Post (Herausgeber, 27.12.2026)."""
-    key = D.get("anzeige") or ADS["reihenfolge"][D["nr"] % len(ADS["reihenfolge"])]
-    a = ADS["anzeigen"][key]
-    ziel = a.get("link", "https://nordend-spieleverleih.de/")
-    return (f'<a class="anz" href="{e(ziel)}"><div class="anzbild" role="img" aria-label="{e(a["alt"])}" style="background-image:url({e(a["bild"])})"></div>'
-            f'<div class="anztx"><div class="k" style="opacity:.8">Anzeige · Nordend-Spieleverleih</div>'
-            f'<div class="anzh">{e(a["titel"])}</div><div class="anzx">{e(a["text"])}</div>'
-            f'<div class="anzl">{e(a.get("linktext", "nordend-spieleverleih.de"))}</div></div></a>')
-
 def zaehlen(a):
     """(Anzahl Tipps, davon gratis) einer Ausgabe."""
     t = alle_termine(a)
@@ -198,7 +187,6 @@ def zeitung():
 <div class="weekhead"><span class="h">Unter der Woche</span><span class="k grey">Montag bis Freitag</span></div>
 <div class="wkgrid"><div>{"".join(woche_eintrag(x) for x in woche[:half])}</div><div>{"".join(woche_eintrag(x) for x in woche[half:])}{flohmarkt()}</div></div>
 </div>
-{anzeige() if WEB else ""}
 <div class="foot"><span>Alle Termine: gude-laune.de</span><span>{hinweis_wetter}{ki}Angaben ohne Gewähr</span></div>
 </div>'''
 
@@ -237,9 +225,6 @@ a{{color:inherit;text-decoration:none}}
 .wkgrid{{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}}
 .wk{{padding:7px 0;border-bottom:1px solid #C9C4B8}} .kh{{font-weight:800;font-size:17px;line-height:1.2;margin:3px 0 2px}} .kx{{font-size:13px;line-height:1.4}}
 .floh{{margin-top:9px;background:#EFEAE0;border-radius:4px;padding:9px 11px}} .fh{{font-weight:800;font-size:15px;line-height:1.25;margin:3px 0 2px}} .fx{{font-size:12.5px;line-height:1.4}}
-.anz{{flex-shrink:0;margin-top:auto;background:{B};color:#fff;border-radius:4px;display:grid;grid-template-columns:150px 1fr;overflow:hidden}}
-.anzbild{{background-size:cover;background-position:center;min-height:118px}}
-.anztx{{padding:12px 16px}} .anzh{{font-weight:800;font-size:23px;line-height:1.1;margin:5px 0}} .anzx{{font-size:13.5px;line-height:1.4}} .anzl{{font-weight:800;font-size:12.5px;margin-top:6px;color:#FFC9BF}}
 .week+.foot{{margin-top:auto;padding-top:8px}}
 .foot{{margin-top:8px;display:flex;justify-content:space-between;font-size:11px;color:#555;gap:8px}}
 '''
@@ -282,7 +267,7 @@ body{{width:800px}} .paper{{width:800px;min-height:1130px}}</style></head><body>
 # Die Zeitungsseite ist 800 px breit und mindestens 1130 px hoch; bei viel Text wächst sie mit
 # (bis 1360 px, ab Ausgabe 52/2026 mit Illustrationen bis 1480 px). Erst darüber werden Bilder flacher und Schriften etwas kleiner.
 EINPASSEN = '''<script>window.einpassen=function(){
-var p=document.querySelector('.paper'),ft=document.querySelector('.foot')||document.querySelector('.anz');
+var p=document.querySelector('.paper'),ft=document.querySelector('.foot');
 function voll(){return p.getBoundingClientRect().height>(p.classList.contains('neu')?1480:1360);}
 var els=[].slice.call(document.querySelectorAll('.t,.mx,.kx,.fx,.mt,.kh,.wh,.fh'));
 var orig=els.map(function(x){if(!x.dataset.fs)x.dataset.fs=parseFloat(getComputedStyle(x).fontSize);return +x.dataset.fs;});
@@ -718,25 +703,10 @@ def teilen_menue(url, png):
 <small>Für Instagram: „Wochenbild herunterladen“ und als Story posten – oder am Handy „Wochenbild teilen“.</small>
 </div></div>"""
 
-def rotation_js(png):
-    """Wechselndes Werbebanner (alle 5 Sekunden ein anderes Spiel) + Teilen-Menü."""
-    spiele = [dict(id=sp["id"], name=sp["name"], text=sp["text"], alt=sp["alt"], bild=f'produkte/spiele/{sp["id"]}.jpg')
-              for sp in SPIELE if (ROOT / "produkte" / "spiele" / f'{sp["id"]}.jpg').exists()]
+def teilen_js(png):
+    """Teilen-Menü."""
     return f"""<script>
 (function(){{
-var SP={json.dumps(spiele, ensure_ascii=False)};
-var ad=document.querySelector('.anz');
-if(ad&&SP.length>1){{
- for(var i=SP.length-1;i>0;i--){{var j=Math.floor(Math.random()*(i+1));var t=SP[i];SP[i]=SP[j];SP[j]=t;}}
- SP.forEach(function(s){{var im=new Image();im.src=s.bild;}});
- var n=0,pause=false;ad.addEventListener('mouseenter',function(){{pause=true}});ad.addEventListener('mouseleave',function(){{pause=false}});
- ad.href='https://nordend-spieleverleih.de/spieleauswahl/';
- setInterval(function(){{
-  if(pause||document.hidden)return;var s=SP[n++%SP.length];ad.classList.add('wechsel');
-  setTimeout(function(){{var b=ad.querySelector('.anzbild');b.style.backgroundImage='url('+s.bild+')';b.setAttribute('aria-label',s.alt);
-   ad.querySelector('.anzh').textContent=s.name;ad.querySelector('.anzx').textContent=s.text+' Im Paket mit weiteren Spielen ab 75 €.';var l=ad.querySelector('.anzl');if(l)l.textContent='nordend-spieleverleih.de/spieleauswahl';ad.classList.remove('wechsel');}},350);
- }},5000);
-}}
 var btn=document.getElementById('teilen'),m=document.getElementById('teilenmenue');
 if(btn){{
  btn.addEventListener('click',function(ev){{ev.stopPropagation();var o=m.classList.toggle('offen');btn.setAttribute('aria-expanded',o);}});
@@ -777,14 +747,13 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
 {FONTS}<style>{CSS}{rahmen.CSS}
 .paper{{padding:26px 36px 30px}} .titel{{font-weight:900;font-size:30px;line-height:1.15;margin:0;text-wrap:balance}}
 .dateline{{font-size:14px}} .k{{font-size:12.5px;letter-spacing:.06em}} .wd{{font-size:14px}} .tp{{font-size:19px}} .credit{{font-size:11.5px;color:#666}}
-.t,.mx,.kx{{font-size:15.5px;line-height:1.45}} .fx{{font-size:14.5px}} .wh{{font-size:24px}} .mt,.kh{{font-size:18px}} .fh{{font-size:16.5px}} .anzx{{font-size:15px}} .foot{{font-size:12.5px}}
+.t,.mx,.kx{{font-size:15.5px;line-height:1.45}} .fx{{font-size:14.5px}} .wh{{font-size:24px}} .mt,.kh{{font-size:18px}} .fh{{font-size:16.5px}} .foot{{font-size:12.5px}}
 .weekend{{overflow:hidden}} .paper .acc{{color:{rahmen.ROT}}} .paper .pic,.paper .pic img,.paper .pic .illu{{height:190px}} .weekhead .h{{font-size:22px}}
 .wt.heute{{background:{B};color:#fff}} .wt.heute .wd{{color:#fff}} .wt.heute .wi{{background:#fff;border-radius:50%;padding:3px}} .vorbei{{opacity:.55}}
 .wk.heute{{background:#fff;margin:0 -12px;padding:12px;border-radius:4px}} .wk.heute .k::before{{content:"Heute";background:{B};color:#fff;border-radius:3px;padding:2px 7px;margin-right:8px;text-transform:none;letter-spacing:0}}
 .aelter{{background:#fff;margin:0 0 14px;padding:12px 18px;border-radius:4px;font-weight:700}} .aelter a{{color:{B}}}
 .blaettern{{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;margin:18px 0 0;font-weight:800}} .blaettern a{{color:{B};padding:8px 0}} .blaettern a:last-child{{text-align:right}} .blaettern a:hover{{text-decoration:underline}}
 .paper{{box-shadow:0 2px 18px rgba(0,0,0,.08)}}
-.anz{{margin-top:16px}}
 .dl{{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 12px 0}}
 .btn{{background:{B};color:#fff;font-weight:800;padding:11px 18px;border-radius:8px;border:0;font:inherit;font-weight:800;font-size:16px;cursor:pointer}} .btn.alt{{background:#1A7F4B}} .btn.share{{background:#fff;color:{B};box-shadow:inset 0 0 0 2px {B}}}
 .sharebox{{position:relative;display:inline-block}}
@@ -793,14 +762,13 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
 .sharemenu a,.sharemenu button{{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:6px;font:inherit;font-weight:700;font-size:15px;color:#161616;background:none;border:0;cursor:pointer}}
 .sharemenu a:hover,.sharemenu button:hover{{background:#F5F2EA}}
 .sharemenu small{{display:block;padding:6px 12px 4px;color:#777;font-size:11.5px;line-height:1.35}}
-.anz{{transition:opacity .35s}} .anz.wechsel{{opacity:.15}}
 .wk a:hover,.wh a:hover,.mt a:hover{{text-decoration:underline}}
 {partner.CSS}{schulweg.CSS}{nordend.CSS}
 @media (max-width:640px){{
  .paper{{padding:18px 14px}} .titel{{font-size:25px}} .paper .dateline{{flex-direction:row}} .dateline span:nth-child(2){{display:none}} .wehead{{flex-direction:column;gap:3px;padding:9px 14px}} .wehead .k{{letter-spacing:0;text-transform:none;font-size:14.5px}} .paper .pic,.paper .pic img,.paper .pic .illu{{height:200px}}
  .dateline{{flex-direction:column;align-items:center;text-align:center}} .weather{{gap:1px}} .wd span{{display:block}}
  .wgrid,.wkgrid{{grid-template-columns:1fr}} .wcol+.wcol{{padding-left:0;border-left:0;border-top:1px solid #D8D2C6;margin-top:12px;padding-top:12px}} .wcol:first-child{{padding-right:0}}
- .anz{{grid-template-columns:110px 1fr}} .wk.heute{{margin:0 -8px;padding:10px 8px}} .dl .btn,.sharebox{{width:100%;text-align:center}} .sharemenu{{left:0;right:0;transform:none}}
+ .wk.heute{{margin:0 -8px;padding:10px 8px}} .dl .btn,.sharebox{{width:100%;text-align:center}} .sharemenu{{left:0;right:0;transform:none}}
 }}
 </style></head><body>{rahmen.kopf("" if base else "./")}
 <div class="gl-in gl-raster">{rahmen.spalte(ohne=key)}<main class="gl-haupt" id="inhalt" tabindex="-1">{rahmen.BAND}{ferien.band() if not alt and D["von"] <= ratgeber.FERIEN_BIS else ""}{hinweis}
@@ -811,7 +779,7 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
 {nordend.banner()}
 {partner.banner()}
 </main></div>
-{rahmen.fuss()}{rotation_js(png)}{partner.JS}{rahmen.JS}{"" if alt else HEUTE_JS}{BEACON}</body></html>'''
+{rahmen.fuss()}{teilen_js(png)}{partner.JS}{rahmen.JS}{"" if alt else HEUTE_JS}{BEACON}</body></html>'''
 
 if __name__ == "__main__":
     if "--wetter" in ARGS:
