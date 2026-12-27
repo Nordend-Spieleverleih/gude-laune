@@ -9,7 +9,7 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
    echtes Wetter von Open-Meteo holen, Bilder laden, `ausgabe.png` und `index.html` erzeugen.
 3. Das Wochenbild liegt danach unter https://gude-laune.de/ausgabe.png
 
-- **Kein Werbebanner mit wechselnden Spielen (Herausgeber, 27.12.2026, gilt dauerhaft):** Der blaue Kasten in der Zeitung (Cornhole, Mölkky, STAKK, Schnitzeljagd …) ist überall entfernt: im Wochenbild, in allen Posts (WhatsApp, Instagram, Facebook) und auf der Webseite, auch in alten Ausgaben. Nicht wieder einbauen. Auf der Webseite bleibt das feste Banner aus `build/nordend.py`.
+- **Kein Werbebanner mit wechselnden Spielen (Herausgeber, 27.12.2026, gilt dauerhaft):** Der blaue Kasten in der Zeitung (Cornhole, Mölkky, STAKK, Schnitzeljagd …) ist überall entfernt: im Wochenbild, in allen Posts (WhatsApp, Instagram, Facebook) und auf der Webseite, auch in alten Ausgaben. Nicht wieder einbauen. Für den Spieleverleih wirbt der Kasten in der linken Spalte.
 - `data/anzeigen.json` und das Feld `anzeige` in `data/ausgabe.json` – ohne Wirkung seit 27.12.2026
 - `produkte/` – Produktfotos aus dem Shop (früher `ads/` – umbenannt, weil Werbeblocker mit EasyList Germany/AdGuard Deutsch alles unter `*.de/ads/` blockieren; Ordner- und CSS-Klassennamen deshalb nie mit „ad“/„ads“/„werbung“ beginnen lassen)
 - `img/` – Bilder der Wochenend-Tipps (nur freie Lizenzen oder eigene Fotos, mit Quellenangabe)
@@ -21,9 +21,9 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `fonts/` – Schriften werden selbst ausgeliefert (keine Verbindung zu Google Fonts)
 - Werbebanner für den Nordend-Spieleverleih auf der Webseite (Kästen in der linken Spalte und Leiste am Handy, `build/rahmen.py`), Link zum WhatsApp-Kanal: `WHATSAPP` in `build/rahmen.py`
 - `data/partner.json` + `build/partner.py` + `produkte/partner/<name>/` – Partner-Banner (Kooperationen, aktuell little raised): rotiert alle 2 Sekunden unter den Nordend-Kacheln, stoppt bei Maus darüber, Links mit `rel="sponsored"` und UTM-Kennung. Die Kennzeichnung „Anzeige“ bleibt drin (Kooperation mit Gegenleistung = Werbung). Produkte ändern = Eintrag in `partner.json` + Bild (ca. 240 px breit) in den Ordner legen.
-- `build/schulweg.py` + `produkte/schulwegposter.jpg` – Eigenanzeige für das Schulwegposter (seit 27.12.2026): Banner unter der Zeitung (gleich groß wie little raised) und Kasten in der linken Spalte. Linkziel, Texte und Bild nur dort ändern.
-- `build/nordend.py` – Banner für den Nordend-Spieleverleih unter der Zeitung (seit 27.12.2026, gleich groß wie Schulwegposter und little raised), nur auf der Webseite. Linkziel, Text, Preis und Foto nur dort ändern.
-- `data/spiele.json` – alle Spiele des Spieleverleihs, der Bau lädt ihre Fotos nach `produkte/spiele/` (genutzt vom festen Banner `build/nordend.py`). Das wechselnde Banner gibt es seit 27.12.2026 nicht mehr.
+- **Aufteilung der Anzeigen (Herausgeber, 27.12.2026, gilt dauerhaft):** Eigene Projekte (Spieleverleih, Schnitzeljagd, Schulwegposter) stehen nur als Kästen in der linken Spalte. Ganz unten unter der Zeitung stehen nur externe Händler, aktuell little raised (`build/partner.py`). Keine waagerechten Eigenbanner unter die Zeitung setzen.
+- `build/schulweg.py` + `produkte/schulwegposter.jpg` – Kasten für das Schulwegposter in der linken Spalte. Linkziel, Text und Bild nur dort ändern.
+- `data/spiele.json` – alle Spiele des Spieleverleihs, der Bau lädt ihre Fotos nach `produkte/spiele/`. Das wechselnde Banner gibt es seit 27.12.2026 nicht mehr.
 - Teilen-Button mit Menü (WhatsApp, Facebook, Telegram, E-Mail, Link kopieren, am Handy: Wochenbild direkt teilen)
 - `data/bilder.json` + `img/bib/` – Bildbibliothek: frei lizenzierte Fotos (Wikimedia Commons) von Orten, die oft vorkommen (Museen, Parks, Palmengarten, Zoo, Oper …), mit Urheber und Lizenz. Für die Wochenend-Haupt-Tipps zuerst hier nachsehen.
 - `build/illustrationen.py` + `data/illustrationen.json` + `img/illu/` – Illustrationen der kleinen Tipps, dazu `build/illu_bestand.py` und `data/illu_wunschliste.json` (ab Ausgabe 52/2026, siehe „Bilder-Regel“).
