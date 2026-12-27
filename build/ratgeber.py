@@ -7,6 +7,8 @@ Neue Seiten: einfach einen Eintrag in SEITEN ergänzen. Saisonseiten 4–6 Woche
 """
 
 import ferien
+import kinderaugen
+import schulweg
 
 NV = "https://nordend-spieleverleih.de/"
 
@@ -66,7 +68,69 @@ WEIHNACHTSFERIEN = f"""
 <p>Mehr Ideen für schlechtes Wetter: <a href="regentag-mit-kind-frankfurt.html">Mit Kind bei Regen in Frankfurt</a> · Kostenlose Angebote: <a href="gratis-kinder-events-frankfurt.html">Gratis-Kinder-Events</a>.</p>
 """
 
+SCHULWEG = f"""
+<p>Bald allein zur Schule: Für Kinder ist das ein großer Schritt, für Eltern oft ein mulmiger. In Hessen geht die Schule nach den Sommerferien am <b>9. August 2027</b> wieder los. Wer den Schulweg jetzt schon ab und zu gemeinsam geht, hat bis dahin viel Zeit zum Üben. Am meisten hilft dabei, den Weg einmal so zu sehen, wie Ihr Kind ihn sieht.</p>
+
+<h2>Den Schulweg mit Kinderaugen sehen</h2>
+<p>Gehen Sie an jeder Stelle, an der Ihr Kind über die Straße muss, in die Hocke. Dazu rät auch die <a href="https://www.zdfheute.de/ratgeber/sicherer-schulweg-grundschule-kinder-tipps-eltern-100.html" rel="noopener">Deutsche Verkehrswacht</a>. Was von oben übersichtlich wirkt, ist auf Kinderhöhe oft eine Wand aus parkenden Autos, Mülltonnen und Hecken.</p>
+{kinderaugen.GRAFIK}
+<p>Es liegt nicht nur an der Größe. Kinder im Schulanfangsalter nehmen den Verkehr anders wahr als Erwachsene:</p>
+<ul class="tipps">
+<li><b>Tempo und Entfernung</b> können sie noch schlecht einschätzen. Ein Auto, das weit weg wirkt, ist schneller da als gedacht.</li>
+<li><b>Von der Seite</b> bemerken sie weniger, weil ihr Blickfeld enger ist. Deshalb den Kopf wirklich drehen, nicht nur schielen.</li>
+<li><b>Geräusche</b> können sie nicht sicher zuordnen. Sie hören ein Auto, wissen aber nicht, woher es kommt.</li>
+<li><b>„Ich sehe das Auto, also sieht es mich auch“:</b> So denken viele Kinder. Üben Sie, auf den Blick des Fahrers zu achten und zu warten, bis das Auto steht.</li>
+</ul>
+
+<h2>Den passenden Weg aussuchen</h2>
+<p>Der kürzeste Weg ist nicht immer der sicherste. Ein kleiner Umweg lohnt sich, wenn Ihr Kind dafür seltener über die Straße muss oder eine Ampel nutzen kann. Die Stadt Frankfurt hat dafür <a href="https://frankfurt.de/themen/arbeit-bildung-und-wissenschaft/bildung/schulen-in-frankfurt-am-main/schulweg-und-schuelerbefoerderung/schulwegplaene" rel="noopener">Schulwegpläne mit empfohlenen Fußwegen</a>. Schauen Sie dort zuerst nach oder fragen Sie im Sekretariat der Schule.</p>
+
+<h2>So üben Sie den Weg</h2>
+<ol class="schritte">
+<li><b>An einem normalen Schulmorgen gehen.</b> Am Wochenende und in den Ferien ist viel weniger los. Die Sommerferien beginnen am 28. Juni 2027, bis dahin sollten Sie den Weg ein paarmal morgens gegangen sein.</li>
+<li><b>Laut mitdenken.</b> „Hier halte ich an. Ich schaue in beide Richtungen. Es kommt kein Auto, jetzt gehe ich.“</li>
+<li><b>Rollen tauschen.</b> Ihr Kind bringt Sie zur Schule und erklärt, worauf es achtet. So merken Sie schnell, was schon sitzt.</li>
+<li><b>Abstand lassen.</b> Erst ein paar Schritte, später eine halbe Straße. Loben hilft mehr als ständiges Ermahnen.</li>
+<li><b>Auch bei Regen und im Dunkeln üben.</b> Mit Kapuze und Schirm sieht der Weg ganz anders aus.</li>
+</ol>
+
+<h2>Diese drei Stellen brauchen besonders viel Übung</h2>
+<p>Die Tipps dazu stammen aus dem <a href="https://frankfurt.de/-/media/frankfurtde/service-und-rathaus/verwaltung/aemter-und-institutionen/strassenverkehrsamt/pdf/36_10-schulweg-training.pdf" rel="noopener">Schulwegtraining der Frankfurter Verkehrserziehung</a>.</p>
+<ul class="tipps">
+<li><b>Einfahrten:</b> Davor stehen bleiben und schauen: in die Einfahrt, zur Straße und über die Schulter. Oft verrät schon ein anderes Pflaster auf dem Gehweg, dass hier Autos kreuzen.</li>
+<li><b>Ampel und Zebrastreifen:</b> Auch bei Grün erst schauen, dann gehen. Am Zebrastreifen warten, bis die Räder stillstehen.</li>
+<li><b>Parkende Autos:</b> Besser eine andere Stelle suchen. Geht es nicht anders, am Bordstein halten und prüfen, ob in den Autos jemand sitzt. Dann bis zur Ecke des Autos vorgehen, noch einmal stehen bleiben, in beide Richtungen schauen und erst bei freier Straße gehen.</li>
+</ul>
+
+<h2>Zu Hause weiterüben</h2>
+<p>Straßennamen sagen einem Kind wenig. Der Bäcker an der Ecke, der Spielplatz und der gelbe Briefkasten schon eher. Suchen Sie unterwegs gemeinsam solche festen Punkte aus und malen Sie zu Hause eine Karte davon. Ihr Kind fährt den Weg mit dem Finger nach und erzählt, was als Nächstes kommt und wo es aufpassen muss.</p>
+<p>Wer es schön gestaltet an die Wand hängen möchte: Auf <a href="{schulweg.link("ratgeber")}" target="_blank" rel="noopener">schulwegposter.de</a>, einem eigenen Projekt von uns, wird aus Ihrer Adresse und der Schule ein kindgerechter Stadtplan mit Bäcker, Spielplatz und Haltestelle. Den Weg können Sie so ändern, wie Sie ihn wirklich gehen. Das Gestalten ist kostenlos, ohne Wasserzeichen kostet die Datei zum Ausdrucken 7,90 €. Den Schulwegplan der Stadt ersetzt das Poster nicht.</p>
+
+<h2>Gesehen werden</h2>
+<p>Im Winter ist es morgens auf dem Schulweg noch dunkel. Ein dunkel gekleidetes Kind erkennen Autofahrer dann erst aus etwa 25 Metern, mit Reflektoren aus bis zu 140 Metern, so der <a href="https://presse.adac.de/regionalclubs/nordrhein-westfalen/adac-nordrhein-reflektoren-koennen-leben-retten.html" rel="noopener">ADAC</a>. Achten Sie auf Reflektoren an Jacke, Schuhen und Ranzen, und zwar rundherum.</p>
+
+<h2>Wann kann mein Kind allein gehen?</h2>
+<p>Das hängt vom Weg und vom Kind ab, die Entscheidung liegt bei Ihnen. Ein gutes Zeichen ist, wenn Sie alle Fragen mit Ja beantworten können:</p>
+<ul class="tipps">
+<li>Findet Ihr Kind den Weg, ohne zu fragen?</li>
+<li>Bleibt es an jedem Bordstein von selbst stehen?</li>
+<li>Klappt das auch, wenn eine Freundin auf der anderen Seite winkt?</li>
+<li>Weiß es, wo es unterwegs Hilfe bekommt, zum Beispiel in der Apotheke?</li>
+</ul>
+<p>Bis dahin gibt es gute Zwischenlösungen: mit Kindern aus der Nachbarschaft gehen, im Wechsel von einem Elternteil begleitet, oder das Kind nur bis zur letzten schwierigen Stelle bringen. Wenn es ohne Auto nicht geht, lassen Sie Ihr Kind ein paar Hundert Meter vor der Schule aussteigen. Direkt vor dem Tor wird es durch die vielen Autos eng und unübersichtlich.</p>
+<p class="klein">Weitere Quelle: <a href="https://www.adac.de/verkehr/verkehrssicherheit/kindersicherheit/schulweg/kinder-als-fussgaenger/" rel="noopener">ADAC, Sicherer Schulweg zu Fuß</a>. Den genauen Tag der Einschulung nennt Ihnen die Schule.</p>
+"""
+
 SEITEN = {
+    "schulweg-ueben-frankfurt.html": {
+        "kurz": "Schulweg üben",
+        "titel": "Schulweg üben in Frankfurt: den Weg mit Kinderaugen sehen",
+        "desc": "Schulweg üben in Frankfurt: was Kinder im Verkehr sehen und was nicht, Schulwegpläne der Stadt, fünf Schritte zum Üben und wann Ihr Kind allein gehen kann.",
+        "stand": "2026-12-27",
+        "css": kinderaugen.CSS,
+        "html": SCHULWEG,
+        "filter": None,
+    },
     "kindergeburtstag-frankfurt.html": {
         "kurz": "Kindergeburtstag",
         "titel": "Kindergeburtstag in Frankfurt – Ideen, Orte und Spiele",

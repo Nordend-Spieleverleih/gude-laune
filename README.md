@@ -76,6 +76,7 @@ Vorrang haben pädagogisch wertvolle Angebote, die Kinder fördern – an erster
 ## SEO-Ausbau (Dezember 2026)
 - `data/stadtteile.json` – dauerhafte Texte für die Stadtteilseiten (Einleitung, feste Orte, Tipp). Nur Dinge, die das ganze Jahr stimmen. Stadtteile mit Text bekommen immer eine Seite.
 - `build/ratgeber.py` – Ratgeberseiten zu Fragen, die Eltern jedes Jahr googeln (Kindergeburtstag, Weihnachtsferien …). Neue Seite = neuer Eintrag in `SEITEN`. Saisonseiten 4–6 Wochen vor der Saison anlegen; Ferientermine jedes Jahr anpassen.
+- `schulweg-ueben-frankfurt.html` (seit 27.12.2026): Text in `build/ratgeber.py`, Zeichnung „Kinderaugen“ in `build/kinderaugen.py`. schulwegposter.de kommt nur einmal nebenbei im Text vor und ist als eigenes Projekt gekennzeichnet. Jedes Jahr im Januar Schulbeginn und Ferienbeginn anpassen, bei Preisänderung auch die 7,90 €.
 - `termin-melden.html` – Formular für Veranstalter, Versand über FormSubmit an info@nordend-spieleverleih.de (beim allerersten Absenden kommt eine Bestätigungsmail von FormSubmit, einmal bestätigen). Danke-Seite `termin-danke.html` (noindex).
 - Sitemap: `lastmod` ist jetzt das echte Änderungsdatum (Ausgabe-Datum bzw. `stand`), nicht mehr das Build-Datum.
 - Alle Themen-, Ratgeber- und Stadtteilseiten verlinken sich gegenseitig („Mehr bei Gude Laune“) und haben einen WhatsApp-Kanal-Hinweis.
