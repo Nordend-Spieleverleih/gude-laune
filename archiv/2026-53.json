@@ -153,12 +153,12 @@
   },
   {
    "datum": "2026-12-29",
-   "temp": 8,
-   "symbol": "wolke"
+   "temp": 9,
+   "symbol": "regen"
   },
   {
    "datum": "2026-12-30",
-   "temp": 7,
+   "temp": 8,
    "symbol": "regen"
   },
   {
@@ -168,17 +168,17 @@
   },
   {
    "datum": "2027-01-01",
-   "temp": 4,
+   "temp": 6,
    "symbol": "regen"
   },
   {
    "datum": "2027-01-02",
-   "temp": 8,
-   "symbol": "regen"
+   "temp": 5,
+   "symbol": "schnee"
   },
   {
    "datum": "2027-01-03",
-   "temp": 8,
+   "temp": 3,
    "symbol": "regen"
   }
  ],
