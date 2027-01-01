@@ -168,7 +168,7 @@
   },
   {
    "datum": "2027-01-01",
-   "temp": 7,
+   "temp": 6,
    "symbol": "regen"
   },
   {
@@ -179,7 +179,7 @@
   {
    "datum": "2027-01-03",
    "temp": 5,
-   "symbol": "schnee"
+   "symbol": "wolke"
   }
  ],
  "wetter_echt": true
