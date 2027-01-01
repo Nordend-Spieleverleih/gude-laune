@@ -30,6 +30,8 @@ Ein Angebot von [Nordend-Spieleverleih](https://nordend-spieleverleih.de/).
 - `build/motive.py` – Piktogramme (SVG), seit Ausgabe 52 nur noch Rückfall: Jeder Tipp bekommt automatisch ein kleines Motiv (Laterne, Theater, Dino, Teddy …), passend zu Titel und Text. Optional per `"motiv": "<name>"` im Eintrag festlegen. Hat ein Wochenend-Tipp kein Foto, erscheint eine große Illustration.
 - Das Wochenbild ist 800 px breit und mindestens 1130 px hoch; bei viel Text wird es länger (bis 1360 px), damit die Fußzeile nie abgeschnitten wird.
 
+- Optionale Felder je Termin: `"bildpos"` = Bildausschnitt des Fotos (CSS-Position, z. B. `"85% 12%"`), `"instagram"` = Konto des Veranstalters (z. B. `"@theateremotion"`), wird in den Instagram-Texten als „Mit dabei: …“ genannt.
+
 ## Tages-Posts (vom Herausgeber, 17.12.2026)
 - `build/tage.py` erzeugt nach jedem Bau: Tages-Storys (1080×1920), Karussellbilder (ein Bild je Tag, 1080×1350), `social/tage/plan-JJJJ-NN.json` (was wann mit welchem Text) und `heute.html`.
 - Rhythmus: alles sonntags vorbereiten; sonntags 19 Uhr die Hauptausgabe, täglich 19 Uhr die Story für den NÄCHSTEN Tag, freitags 19 Uhr zusätzlich „Das Wochenende“. WhatsApp postet der Herausgeber selbst.

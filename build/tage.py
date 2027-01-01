@@ -52,7 +52,7 @@ def tage():
 
 def bild(ev):
     if ev.get("bild"):
-        return f'<div class="foto" style="background-image:url({e(ev["bild"])})"></div>', ev.get("bildquelle", "")
+        return f'<div class="foto" style="background-image:url({e(ev["bild"])});background-position:{e(ev.get("bildpos") or "center")}"></div>', ev.get("bildquelle", "")
     x = ZU.get(id(ev))
     if x:
         return f'<div class="illu"><img src="{illustrationen.gross(x)}" alt=""></div>', "Illustration: mit KI erstellt"
@@ -163,11 +163,15 @@ def plan():
     tags = " ".join((tags.split() if isinstance(tags, str) else tags)[:12])
     zeilen = "\n".join(f'{G.WDS[d(t).weekday()]}: {evs[0]["titel"]} ({evs[0]["stadtteil"]})' for t, evs in alle)
     kopf = f'Gude Laune Nr. {D["nr"]}: die Kinder-Tipps für Frankfurt vom {datum(D["von"], False)} bis {datum(D["bis"], False)}.\n\n{zeilen}\n\n'
+    # Feld "instagram" im Eintrag (z. B. "@theateremotion"): Veranstalter wird in den Instagram-Texten genannt.
+    def dabei(evs):
+        k = list(dict.fromkeys(x["instagram"] for x in evs if x.get("instagram")))
+        return f'Mit dabei: {", ".join(k)}\n\n' if k else ""
     # Sonntags immer die HAUPTAUSGABE (Herausgeber, 22.12.2026): Instagram ganze Seite im 4:5-Format, dahinter die Tage;
     # Facebook die komplette Zeitungsseite als Einzelbild (in einem Album würde sie zur Kachel beschnitten).
     posts = [{"art": "karussell", "kanal": "instagram", "zeit": utc(start),
               "bilder": [f"https://gude-laune.de/social/ausgabe{D['nr']}-seite.png"] + [f"{BASIS}{t}.jpg" for t, _ in alle],
-              "text": kopf + f"Alle Uhrzeiten und Links: gude-laune.de/heute (Link in der Bio). Gern in die Kita-Gruppe weiterleiten!\n\n{tags}"},
+              "text": kopf + f"Alle Uhrzeiten und Links: gude-laune.de/heute (Link in der Bio). Gern in die Kita-Gruppe weiterleiten!\n\n{dabei([x for _, evs in alle for x in evs])}{tags}"},
              {"art": "fotos", "kanal": "facebook", "zeit": utc(start),
               "bilder": [f"https://gude-laune.de/archiv/{KEY}.png"],
               "text": kopf + "Alle Uhrzeiten und Links: https://gude-laune.de/heute"}]
@@ -180,7 +184,7 @@ def plan():
     links = "\n".join(f'{x["titel"]}: {x["link"]}' for _, evs in we for x in evs if x.get("link"))
     fr = utc(d(D["bis"]) - datetime.timedelta(2))
     b = [f"{BASIS}{t}.jpg" for t, _ in we]
-    posts += [{"art": "karussell", "kanal": "instagram", "zeit": fr, "bilder": b, "text": f"{txt}\n\nAlle Links: gude-laune.de/heute (Link in der Bio)\n\n{tags}"},
+    posts += [{"art": "karussell", "kanal": "instagram", "zeit": fr, "bilder": b, "text": f"{txt}\n\nAlle Links: gude-laune.de/heute (Link in der Bio)\n\n{dabei([x for _, evs in we for x in evs])}{tags}"},
               {"art": "fotos", "kanal": "facebook", "zeit": fr, "bilder": b, "text": f"{txt}\n\nLinks:\n{links}"}]
     (OUT / f"plan-{KEY}.json").write_text(json.dumps({"ausgabe": KEY, "posts": posts}, ensure_ascii=False, indent=1), encoding="utf-8")
 

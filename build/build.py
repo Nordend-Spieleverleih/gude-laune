@@ -138,7 +138,8 @@ def haupt_illu(ev):
 
 def wochenend_spalte(tag, ev, dt):
     weitere = "".join(f'<div class="more">{illustrationen.bild(x, D, illustrationen.zuordnen(D), "kl")}<div class="mt">{link(x, e(x["titel"]))}{(" <span style='font-weight:600;color:#666;font-size:13px'>· " + e(x["stadtteil"]) + "</span>") if x.get("stadtteil") else ""}</div><div class="mx">{e(x["text"])}</div></div>' for x in ev.get("weitere", []))
-    bild = (f'<div class="pic"><img src="{e(ev["bild"])}" alt="{e(ev["titel"])}"></div><div class="credit">{e(ev.get("bildquelle"))}</div>'
+    pos = f' style="object-position:{e(ev["bildpos"])}!important"' if ev.get("bildpos") else ""  # Bildausschnitt, z. B. "85% 12%"
+    bild = (f'<div class="pic"><img src="{e(ev["bild"])}" alt="{e(ev["titel"])}"{pos}></div><div class="credit">{e(ev.get("bildquelle"))}</div>'
             if ev.get("bild") else haupt_illu(ev))
     return (f'<div class="wcol"><div class="k acc">{tag} · {e(ev["stadtteil"])}</div>{bild}'
             f'<div class="wh">{link(ev, e(ev["titel"]))}{gratis(ev.get("gratis"))}</div>'
