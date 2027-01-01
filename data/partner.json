@@ -7,7 +7,6 @@
     "utm": "?utm_source=gude-laune&utm_medium=banner&utm_campaign=kooperation",
     "basis": "https://littleraised.de/products/",
     "produkte": [
-      {"bild": "karte_roemer", "titel": "Weihnachtskarte Römer", "text": "Frohe Weihnachten aus Frankfurt – mit Römerberg-Motiv.", "preis": "ab 2,50 €", "slug": "weihnachtskarte-frankfurt-roemer", "alt": "Weihnachtskarte mit Römerberg-Häusern"},
       {"bild": "entdecker", "titel": "Frankfurt-Entdecker-Set", "text": "Malbuch und 84 Sticker im Set – statt 21 € jetzt günstiger.", "preis": "18 €", "slug": "frankfurt-entdecker-set-frankfurt-malbuch-und-frankfurt-sticker-set", "alt": "Frankfurt-Malbuch mit Stickerbögen"},
       {"bild": "playground", "titel": "Pulli „Frankfurt is my playground“", "text": "Aus Bio-Baumwolle, für Babys und Kinder.", "preis": "49 €", "slug": "kinderpullover-frankfurt-is-my-playground", "alt": "Kind in rosa Pullover mit Frankfurt-Aufdruck"},
       {"bild": "holzhausen", "titel": "Print Holzhausenschlösschen", "text": "Das Nordend-Schlösschen als Kinderposter.", "preis": "ab 3 €", "slug": "print-raised-in-frankfurt-holzhause", "alt": "Poster mit dem Holzhausenschlösschen"},
