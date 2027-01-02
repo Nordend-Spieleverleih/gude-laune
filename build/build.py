@@ -630,7 +630,7 @@ def sitemap(archiv_keys, archiv_von):
             (SITE + "stadtteile.html", neu, "weekly", "0.8"), (SITE + "termin-melden.html", TERMIN_STAND, "yearly", "0.5"),
             (SITE + rahmen.PARTNER, PARTNER_STAND, "yearly", "0.5")]
     urls += [(SITE + f, v[1], "weekly", "0.9" if v[2] == "ratgeber" else "0.8") for f, v in THEMEN.items()]
-    urls += [(SITE + f"archiv/{k}.html", archiv_von[k], "yearly", "0.4") for k in archiv_keys]
+    # Einzelne Archiv-Wochen stehen auf noindex,follow (alte Terminlisten, fast gleich aufgebaut) und fehlen deshalb in der Sitemap.
     body = "".join(f"<url><loc>{u}</loc><lastmod>{m}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>" for u, m, c, p in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>', encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /ausgabe.html\nDisallow: /data/\nDisallow: /build/\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
@@ -739,7 +739,7 @@ def seite_web(base='', png='ausgabe.png', canonical=SITE, key='', davor='', dana
                  + '<a href="archiv/">Alle Ausgaben</a>'
                  + (f'<a href="{"./" if danach == rahmen.STAND["aktuell"] else f"archiv/{danach}.html"}">Nächste Woche ›</a>' if danach else "<span></span>") + "</nav>")
     return f'''<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-{f'<base href="{base}">' if base else ""}<title>{e(titel)}</title>
+{f'<base href="{base}">' if base else ""}{'<meta name="robots" content="noindex,follow">' if base else ""}<title>{e(titel)}</title>
 <meta name="description" content="Was ist los mit Kindern in Frankfurt? Die Wochenzeitung für Frankfurter Familien: Kinder-Events, Flohmärkte und Wetter – jede Woche neu, nach Stadtteilen.">
 <link rel="canonical" href="{canonical}"><meta property="og:title" content="{e(titel)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{SITE}{png}">
 <script type="application/ld+json">{jsonld()}</script>
